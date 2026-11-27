@@ -127,6 +127,14 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             );
 
+            CREATE TABLE IF NOT EXISTS notes (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                author TEXT NOT NULL,
+                content TEXT NOT NULL,
+                tag TEXT NOT NULL DEFAULT 'General',
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            );
+
             CREATE INDEX IF NOT EXISTS idx_batches_med_exp ON batches(medicine_id, expiry_date);
             CREATE INDEX IF NOT EXISTS idx_sales_date ON sales(sale_date);
             """
@@ -242,6 +250,32 @@ def delete_user(user_id: int, db_path: Path = DB_PATH) -> tuple[bool, str]:
         if cur.rowcount == 0:
             return False, "User not found."
         return True, "User removed."
+
+
+def list_notes(db_path: Path = DB_PATH) -> list[dict]:
+    """Return recent quick notes and shift comments."""
+    with get_db(db_path) as conn:
+        rows = conn.execute(
+            "SELECT id, author, content, tag, created_at FROM notes ORDER BY id DESC LIMIT 50"
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+
+def add_note(author: str, content: str, tag: str = "General", db_path: Path = DB_PATH) -> int:
+    """Save a quick note or shift comment."""
+    with get_db(db_path) as conn:
+        cur = conn.execute(
+            "INSERT INTO notes (author, content, tag) VALUES (?, ?, ?) RETURNING id",
+            (author.strip(), content.strip(), tag.strip() or "General"),
+        )
+        return int(cur.fetchone()[0])
+
+
+def delete_note(note_id: int, db_path: Path = DB_PATH) -> bool:
+    """Delete a quick note by ID."""
+    with get_db(db_path) as conn:
+        cur = conn.execute("DELETE FROM notes WHERE id = ?", (note_id,))
+        return cur.rowcount > 0
 
 
 def get_medicines_df(db_path: Path = DB_PATH) -> pd.DataFrame:

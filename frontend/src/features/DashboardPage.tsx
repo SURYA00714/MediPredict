@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, Download, Package, ShieldAlert } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Download, Package, Plus, ShieldAlert, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
   CartesianGrid,
@@ -16,6 +16,7 @@ import {
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Button, EmptyState, ErrorState, HeroMetricCard, MetricCard, StatusBadge } from '@/components/ui/Primitives';
 import { apiRequest, downloadCsv } from '@/lib/api';
+import { useAuth } from '@/lib/auth';
 import type { InventoryItem, InventoryKPIs, VelocityPoint } from '@/types';
 
 interface InventoryPayload {
@@ -25,12 +26,36 @@ interface InventoryPayload {
 }
 
 const LINE_COLORS = ['#0A58CA', '#10B981', '#6366F1', '#F59E0B', '#EF4444'];
-const DONUT_COLORS = ['#10B981', '#F59E0B', '#EF4444'];
+const RISK_BUCKETS = [
+  { key: 'Low', label: 'Healthy Stock', color: '#10B981' },
+  { key: 'Medium', label: 'Medium Risk', color: '#F59E0B' },
+  { key: 'High', label: 'High Risk', color: '#EF4444' },
+] as const;
 
 export function DashboardPage() {
+  const { user } = useAuth();
+  const canAddStock = user?.role === 'admin' || user?.role === 'inventory_manager';
+
   const [data, setData] = useState<InventoryPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selectedRisk, setSelectedRisk] = useState<'All' | 'Low' | 'Medium' | 'High'>('All');
+
+  // Add Stock Modal state
+  const [addOpen, setAddOpen] = useState(false);
+  const [savingStock, setSavingStock] = useState(false);
+  const [stockFeedback, setStockFeedback] = useState<string | null>(null);
+  const [formState, setFormState] = useState({
+    medicine: 'Paracetamol',
+    batch_no: '',
+    quantity: 50,
+    expiry_date: new Date(Date.now() + 180 * 86400_000).toISOString().slice(0, 10),
+    category: 'General',
+    unit_price: 5.0,
+    cost_price: 3.0,
+    lead_time_days: 3,
+    supplier: 'Standard Pharma Dist.',
+  });
 
   async function load() {
     setLoading(true);
@@ -49,6 +74,29 @@ export function DashboardPage() {
     void load();
   }, []);
 
+  async function handleAddStock(e: React.FormEvent) {
+    e.preventDefault();
+    if (!formState.medicine.trim() || !formState.batch_no.trim()) {
+      setStockFeedback('Medicine name and Batch Number are required.');
+      return;
+    }
+    setSavingStock(true);
+    setStockFeedback(null);
+    try {
+      await apiRequest('/api/batches', {
+        method: 'POST',
+        body: JSON.stringify(formState),
+      });
+      setAddOpen(false);
+      setFormState((prev) => ({ ...prev, batch_no: '' }));
+      await load();
+    } catch (err) {
+      setStockFeedback(err instanceof Error ? err.message : 'Failed to save stock');
+    } finally {
+      setSavingStock(false);
+    }
+  }
+
   const velocitySeries = (() => {
     if (!data?.velocity.length) return { rows: [], meds: [] as string[] };
     const meds = Array.from(new Set(data.velocity.map((v) => v.medicine)));
@@ -66,14 +114,18 @@ export function DashboardPage() {
 
   const riskDistribution = (() => {
     if (!data?.items.length) return [];
-    const low = data.items.filter((i) => i['Stock-Out Risk'] === 'Low').length;
-    const med = data.items.filter((i) => i['Stock-Out Risk'] === 'Medium').length;
-    const high = data.items.filter((i) => i['Stock-Out Risk'] === 'High').length;
-    return [
-      { name: 'Healthy Stock', value: low },
-      { name: 'Medium Risk', value: med },
-      { name: 'High Risk', value: high },
-    ];
+    return RISK_BUCKETS.map((b) => ({
+      key: b.key,
+      name: b.label,
+      color: b.color,
+      value: data.items.filter((i) => i['Stock-Out Risk'] === b.key).length,
+    }));
+  })();
+
+  const filteredItems = (() => {
+    if (!data?.items) return [];
+    if (selectedRisk === 'All') return data.items;
+    return data.items.filter((i) => i['Stock-Out Risk'] === selectedRisk);
   })();
 
   return (
@@ -94,13 +146,20 @@ export function DashboardPage() {
       {!loading && !error && data && data.items.length === 0 && (
         <EmptyState
           title="No medicines in inventory"
-          description="Add your first medicine batch in Inventory & Batches to begin tracking."
+          description="Add your first medicine batch to begin tracking."
+          action={
+            canAddStock ? (
+              <Button onClick={() => setAddOpen(true)}>
+                <Plus className="h-4 w-4" /> Add Stock
+              </Button>
+            ) : undefined
+          }
         />
       )}
 
       {!loading && !error && data && data.items.length > 0 && (
         <div className="space-y-6">
-          {/* MEDICORE Top Row: 3 Light Icon Cards + 1 Deep Clinical Blue Hero Card */}
+          {/* Top KPI Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <MetricCard
               label="Total Medicines"
@@ -143,23 +202,39 @@ export function DashboardPage() {
             </div>
           )}
 
-          {/* Main Grid: Left = Inventory Table, Right = Stock Distribution Donut + Action List */}
+          {/* Main Grid: Left = Inventory Table with Add Stock, Right = Interactive Stock Risk Donut */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-base font-bold text-slate-900">Medicine Stock &amp; Risk Status</h2>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => downloadCsv(`inventory_audit_${new Date().toISOString().slice(0, 10)}.csv`, data.items as unknown as Record<string, unknown>[])}
-                >
-                  <Download className="h-3.5 w-3.5" /> Export CSV
-                </Button>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-bold text-slate-900">
+                    Medicine Stock &amp; Risk Status
+                    {selectedRisk !== 'All' && (
+                      <span className="ml-2 text-xs font-semibold text-[#0A58CA]">
+                        (Filtered: {RISK_BUCKETS.find((b) => b.key === selectedRisk)?.label})
+                      </span>
+                    )}
+                  </h2>
+                </div>
+                <div className="flex items-center gap-2">
+                  {canAddStock && (
+                    <Button size="sm" onClick={() => setAddOpen(true)}>
+                      <Plus className="h-3.5 w-3.5" /> Add Stock
+                    </Button>
+                  )}
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => downloadCsv(`inventory_audit_${new Date().toISOString().slice(0, 10)}.csv`, filteredItems as unknown as Record<string, unknown>[])}
+                  >
+                    <Download className="h-3.5 w-3.5" /> Export CSV
+                  </Button>
+                </div>
               </div>
 
               {/* Mobile Card Stack */}
               <div className="grid grid-cols-1 gap-3 md:hidden">
-                {data.items.map((item) => (
+                {filteredItems.map((item) => (
                   <div key={item.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
                     <div className="flex justify-between items-start">
                       <div>
@@ -190,7 +265,7 @@ export function DashboardPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {data.items.map((item) => (
+                    {filteredItems.map((item) => (
                       <tr key={item.id} className="hover:bg-slate-50/70">
                         <td className="py-3 px-3">
                           <div className="font-semibold text-slate-900">{item.Medicine}</div>
@@ -208,37 +283,91 @@ export function DashboardPage() {
             </div>
 
             <div className="lg:col-span-4 space-y-6">
-              {/* Stock Distribution Donut */}
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm" role="region" aria-label="Stock Distribution Chart">
-                <h2 className="text-base font-bold text-slate-900 mb-2">Stock Risk Distribution</h2>
-                <div className="h-[210px]">
+              {/* Interactive Stock Risk Distribution Donut (no black focus box!) */}
+              <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-3" role="region" aria-label="Stock Distribution Chart">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-base font-bold text-slate-900">Stock Risk Distribution</h2>
+                  {selectedRisk !== 'All' && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedRisk('All')}
+                      className="text-xs font-semibold text-[#0A58CA] hover:underline"
+                    >
+                      Show All
+                    </button>
+                  )}
+                </div>
+                <p className="text-xs text-slate-500">Click any slice or pill below to list matching medicines.</p>
+
+                <div className="h-[190px]">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
                         data={riskDistribution}
                         dataKey="value"
                         nameKey="name"
-                        innerRadius={52}
-                        outerRadius={78}
+                        innerRadius={48}
+                        outerRadius={74}
                         paddingAngle={3}
+                        isAnimationActive={false}
+                        className="cursor-pointer outline-none"
+                        onClick={(entry) => {
+                          if (entry?.key) {
+                            setSelectedRisk((prev) => (prev === entry.key ? 'All' : entry.key));
+                          }
+                        }}
                       >
-                        {riskDistribution.map((_, idx) => (
-                          <Cell key={idx} fill={DONUT_COLORS[idx % DONUT_COLORS.length]} />
+                        {riskDistribution.map((b) => (
+                          <Cell
+                            key={b.key}
+                            fill={b.color}
+                            opacity={selectedRisk === 'All' || selectedRisk === b.key ? 1 : 0.35}
+                            stroke="none"
+                          />
                         ))}
                       </Pie>
                       <Tooltip />
-                      <Legend verticalAlign="bottom" height={28} />
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
+
+                {/* Clickable Filter Pills */}
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedRisk('All')}
+                    className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                      selectedRisk === 'All'
+                        ? 'bg-slate-900 text-white border-slate-900'
+                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    All ({data.items.length})
+                  </button>
+                  {riskDistribution.map((b) => (
+                    <button
+                      key={b.key}
+                      type="button"
+                      onClick={() => setSelectedRisk((prev) => (prev === b.key ? 'All' : (b.key as 'Low' | 'Medium' | 'High')))}
+                      className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                        selectedRisk === b.key
+                          ? 'bg-[#EFF6FF] text-[#0A58CA] border-[#0A58CA]'
+                          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                      }`}
+                    >
+                      {b.name} ({b.value})
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              {/* Quick Reorder Priority List */}
+              {/* Priority Reorder Queue */}
               <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-3">
-                <h2 className="text-base font-bold text-slate-900">Priority Reorder Queue</h2>
-                {data.items
-                  .filter((i) => i.Status === 'REORDER')
-                  .slice(0, 4)
+                <h2 className="text-base font-bold text-slate-900">
+                  {selectedRisk === 'All' ? 'Priority Reorder Queue' : `${RISK_BUCKETS.find((b) => b.key === selectedRisk)?.label} List`}
+                </h2>
+                {(selectedRisk === 'All' ? data.items.filter((i) => i.Status === 'REORDER') : filteredItems)
+                  .slice(0, 5)
                   .map((item) => (
                     <div key={item.id} className="flex items-center justify-between border-l-4 border-[#0A58CA] pl-3 py-1">
                       <div>
@@ -281,6 +410,143 @@ export function DashboardPage() {
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Manual Stock Entry Modal */}
+      {addOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px]" onClick={() => setAddOpen(false)} />
+          <div className="relative bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-lg p-6 z-10 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <h2 className="font-display font-bold text-lg text-slate-900">Add Medicine Stock / Batch</h2>
+              <button
+                type="button"
+                onClick={() => setAddOpen(false)}
+                aria-label="Close modal"
+                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {stockFeedback && (
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800">{stockFeedback}</div>
+            )}
+
+            <form onSubmit={handleAddStock} className="space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Medicine Name</label>
+                  <input
+                    type="text"
+                    required
+                    value={formState.medicine}
+                    onChange={(e) => setFormState({ ...formState, medicine: e.target.value })}
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Batch Number</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. PCM-2609"
+                    value={formState.batch_no}
+                    onChange={(e) => setFormState({ ...formState, batch_no: e.target.value })}
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Quantity (Units)</label>
+                  <input
+                    type="number"
+                    min={1}
+                    required
+                    value={formState.quantity}
+                    onChange={(e) => setFormState({ ...formState, quantity: Number(e.target.value) })}
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Expiry Date</label>
+                  <input
+                    type="date"
+                    required
+                    value={formState.expiry_date}
+                    onChange={(e) => setFormState({ ...formState, expiry_date: e.target.value })}
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Lead Time (Days)</label>
+                  <input
+                    type="number"
+                    min={1}
+                    value={formState.lead_time_days}
+                    onChange={(e) => setFormState({ ...formState, lead_time_days: Number(e.target.value) })}
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Category</label>
+                  <input
+                    type="text"
+                    value={formState.category}
+                    onChange={(e) => setFormState({ ...formState, category: e.target.value })}
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Cost Price ($)</label>
+                  <input
+                    type="number"
+                    step="0.1"
+                    min={0}
+                    value={formState.cost_price}
+                    onChange={(e) => setFormState({ ...formState, cost_price: Number(e.target.value) })}
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Selling Price ($)</label>
+                  <input
+                    type="number"
+                    step="0.1"
+                    min={0.1}
+                    value={formState.unit_price}
+                    onChange={(e) => setFormState({ ...formState, unit_price: Number(e.target.value) })}
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Supplier</label>
+                <input
+                  type="text"
+                  value={formState.supplier}
+                  onChange={(e) => setFormState({ ...formState, supplier: e.target.value })}
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200"
+                />
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <Button type="button" variant="secondary" onClick={() => setAddOpen(false)}>
+                  Cancel
+                </Button>
+                <Button type="submit" isLoading={savingStock}>
+                  Save Stock Batch
+                </Button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
     </AppLayout>

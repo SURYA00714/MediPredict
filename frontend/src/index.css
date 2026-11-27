@@ -3,17 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --bg-app: #FAFAFC;
+  --bg-app: #F4F7FB;
   --bg-surface: #FFFFFF;
-  --bg-sidebar: #0F172A;
-  --brand-primary: #0F766E;
-  --brand-accent: #14B8A6;
-  --text-primary: #111827;
-  --text-secondary: #6B7280;
-  --border-subtle: #E5E7EB;
+  --bg-sidebar: #FFFFFF;
+  --brand-primary: #0A58CA;
+  --brand-accent: #0E7490;
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --border-subtle: #E2E8F0;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 @layer base {
@@ -28,19 +32,51 @@
   }
 }
 
+/* Remove SVG focus rectangle on Recharts pie/bar clicks */
+.recharts-wrapper,
+.recharts-wrapper svg,
+.recharts-surface,
+.recharts-sector,
+.recharts-layer,
+.recharts-pie-sector path {
+  outline: none !important;
+}
+
+/* Smooth page transition */
+@keyframes pageFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: pageFadeSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .clinical-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 20px -4px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.25s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-transition {
+    animation: none;
+  }
   *, ::before, ::after {
     animation-delay: -1ms !important;
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
     transition-duration: 0s !important;
     transition-delay: 0s !important;
   }

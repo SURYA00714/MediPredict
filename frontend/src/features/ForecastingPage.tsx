@@ -2,6 +2,9 @@ import { Download } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
   Area,
+  AreaChart,
+  Bar,
+  BarChart,
   CartesianGrid,
   ComposedChart,
   Legend,
@@ -16,6 +19,8 @@ import { Button, ErrorState, HeroMetricCard, MetricCard } from '@/components/ui/
 import { apiRequest, downloadCsv } from '@/lib/api';
 import type { ForecastResponse, InventoryItem } from '@/types';
 
+type ChartKind = 'line' | 'bar' | 'area';
+
 export function ForecastingPage() {
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [medicine, setMedicine] = useState('Paracetamol');
@@ -24,6 +29,10 @@ export function ForecastingPage() {
   const [leadTime, setLeadTime] = useState(2);
   const [stock, setStock] = useState(100);
   const [shelfCap, setShelfCap] = useState(0);
+
+  const [chartType, setChartType] = useState<ChartKind>('line');
+  const [showHistory, setShowHistory] = useState(true);
+  const [showConfidence, setShowConfidence] = useState(true);
 
   const [forecast, setForecast] = useState<ForecastResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -81,12 +90,14 @@ export function ForecastingPage() {
 
   const combinedSeries = (() => {
     if (!forecast) return [];
-    const histPts = forecast.history.map((h) => ({
-      date: h.date,
-      actual: h.quantity_sold,
-      predicted: null as number | null,
-      band: null as [number, number] | null,
-    }));
+    const histPts = showHistory
+      ? forecast.history.map((h) => ({
+          date: h.date,
+          actual: h.quantity_sold,
+          predicted: null as number | null,
+          band: null as [number, number] | null,
+        }))
+      : [];
     const fcPts = forecast.schedule.map((s) => ({
       date: s.date,
       actual: null as number | null,
@@ -102,14 +113,15 @@ export function ForecastingPage() {
       subtitle="Predict daily medicine units needed and calculate exact supplier order quantities."
     >
       <div className="space-y-6">
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        {/* Perfectly Baseline-Aligned Controls */}
+        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
           <div>
-            <label htmlFor="fc-med" className="block text-xs font-bold uppercase text-slate-600 mb-1">Medicine</label>
+            <label htmlFor="fc-med" className="block text-xs font-bold uppercase text-slate-600 mb-1.5">Medicine</label>
             <select
               id="fc-med"
               value={medicine}
               onChange={(e) => handleMedicineChange(e.target.value)}
-              className="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-slate-200 bg-white"
+              className="w-full h-10 px-3 text-sm rounded-xl border border-slate-200 bg-white"
             >
               {(items.length ? items.map((i) => i.Medicine) : ['Paracetamol', 'Cough Syrup', 'Antacid', 'Antibiotic', 'Vitamin C']).map((m) => (
                 <option key={m} value={m}>{m}</option>
@@ -117,22 +129,22 @@ export function ForecastingPage() {
             </select>
           </div>
           <div>
-            <label htmlFor="fc-date" className="block text-xs font-bold uppercase text-slate-600 mb-1">Start Date</label>
+            <label htmlFor="fc-date" className="block text-xs font-bold uppercase text-slate-600 mb-1.5">Start Date</label>
             <input
               id="fc-date"
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-slate-200 bg-white"
+              className="w-full h-10 px-3 text-sm rounded-xl border border-slate-200 bg-white"
             />
           </div>
           <div>
-            <label htmlFor="fc-horizon" className="block text-xs font-bold uppercase text-slate-600 mb-1">Forecast Period</label>
+            <label htmlFor="fc-horizon" className="block text-xs font-bold uppercase text-slate-600 mb-1.5">Forecast Days</label>
             <select
               id="fc-horizon"
               value={horizon}
               onChange={(e) => setHorizon(Number(e.target.value))}
-              className="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-slate-200 bg-white"
+              className="w-full h-10 px-3 text-sm rounded-xl border border-slate-200 bg-white"
             >
               {[7, 14, 21, 30].map((d) => (
                 <option key={d} value={d}>{d} Days</option>
@@ -140,7 +152,7 @@ export function ForecastingPage() {
             </select>
           </div>
           <div>
-            <label htmlFor="fc-lead" className="block text-xs font-bold uppercase text-slate-600 mb-1">Delivery Lead Time (Days)</label>
+            <label htmlFor="fc-lead" className="block text-xs font-bold uppercase text-slate-600 mb-1.5">Lead Time (Days)</label>
             <input
               id="fc-lead"
               type="number"
@@ -148,22 +160,22 @@ export function ForecastingPage() {
               max={45}
               value={leadTime}
               onChange={(e) => setLeadTime(Math.max(0, Number(e.target.value)))}
-              className="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-slate-200 bg-white"
+              className="w-full h-10 px-3 text-sm rounded-xl border border-slate-200 bg-white"
             />
           </div>
           <div>
-            <label htmlFor="fc-stock" className="block text-xs font-bold uppercase text-slate-600 mb-1">Current Stock (Units)</label>
+            <label htmlFor="fc-stock" className="block text-xs font-bold uppercase text-slate-600 mb-1.5">Current Stock</label>
             <input
               id="fc-stock"
               type="number"
               min={0}
               value={stock}
               onChange={(e) => setStock(Math.max(0, Number(e.target.value)))}
-              className="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-slate-200 bg-white"
+              className="w-full h-10 px-3 text-sm rounded-xl border border-slate-200 bg-white"
             />
           </div>
           <div>
-            <label htmlFor="fc-cap" className="block text-xs font-bold uppercase text-slate-600 mb-1">Max Shelf Life (Days, 0=Off)</label>
+            <label htmlFor="fc-cap" className="block text-xs font-bold uppercase text-slate-600 mb-1.5">Shelf Cap (Days)</label>
             <input
               id="fc-cap"
               type="number"
@@ -171,7 +183,7 @@ export function ForecastingPage() {
               max={365}
               value={shelfCap}
               onChange={(e) => setShelfCap(Math.max(0, Number(e.target.value)))}
-              className="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-slate-200 bg-white"
+              className="w-full h-10 px-3 text-sm rounded-xl border border-slate-200 bg-white"
             />
           </div>
         </div>
@@ -194,7 +206,7 @@ export function ForecastingPage() {
               <MetricCard
                 label="Forecast Accuracy"
                 value={`±${forecast.summary.rmse.toFixed(1)} units`}
-                sub={`Per day average error`}
+                sub="Per day average error"
               />
               <HeroMetricCard
                 label="Suggested Order Quantity"
@@ -203,31 +215,101 @@ export function ForecastingPage() {
               />
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm" role="region" aria-label="Demand Forecast Chart">
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="text-base font-bold text-slate-900">
-                  {medicine} — Past 30 Days vs. Next {horizon} Days
-                </h2>
-                {loading && <span className="text-xs text-slate-500">Updating…</span>}
+            {/* Multi-Chart Type & Overlay Controls */}
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4" role="region" aria-label="Demand Forecast Chart">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-bold text-slate-900">
+                    {medicine} — {showHistory ? 'Past 30 Days vs. ' : ''}Next {horizon} Days
+                  </h2>
+                  {loading && <span className="text-xs text-slate-500">Updating…</span>}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex rounded-xl border border-slate-200 p-0.5 bg-slate-50">
+                    {([
+                      { id: 'line', label: 'Line' },
+                      { id: 'bar', label: 'Bar' },
+                      { id: 'area', label: 'Area' },
+                    ] as const).map((t) => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setChartType(t.id)}
+                        className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+                          chartType === t.id ? 'bg-white text-[#0A58CA] shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        {t.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowHistory((v) => !v)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
+                      showHistory ? 'bg-[#EFF6FF] text-[#0A58CA] border-[#0A58CA]' : 'bg-white text-slate-600 border-slate-200'
+                    }`}
+                  >
+                    30-Day History
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowConfidence((v) => !v)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
+                      showConfidence ? 'bg-[#EFF6FF] text-[#0A58CA] border-[#0A58CA]' : 'bg-white text-slate-600 border-slate-200'
+                    }`}
+                  >
+                    95% Range
+                  </button>
+                </div>
               </div>
+
               <div className="h-[340px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <ComposedChart data={combinedSeries}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
-                    <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={20} />
-                    <YAxis tick={{ fontSize: 11 }} label={{ value: 'Units', angle: -90, position: 'insideLeft', fontSize: 11 }} />
-                    <Tooltip />
-                    <Legend />
-                    <Area
-                      type="monotone"
-                      dataKey="band"
-                      name="Expected Range (95%)"
-                      fill="rgba(10, 88, 202, 0.12)"
-                      stroke="none"
-                    />
-                    <Line type="monotone" dataKey="actual" name="Past Sales (Units)" stroke="#64748B" strokeWidth={2} dot={false} />
-                    <Line type="monotone" dataKey="predicted" name="Predicted Demand (Units)" stroke="#0A58CA" strokeWidth={2.5} dot={{ r: 3 }} />
-                  </ComposedChart>
+                  {chartType === 'bar' ? (
+                    <BarChart data={combinedSeries}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
+                      <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={20} />
+                      <YAxis tick={{ fontSize: 11 }} />
+                      <Tooltip />
+                      <Legend />
+                      {showHistory && <Bar dataKey="actual" name="Past Sales (Units)" fill="#94A3B8" radius={[4, 4, 0, 0]} />}
+                      <Bar dataKey="predicted" name="Predicted Demand (Units)" fill="#0A58CA" radius={[4, 4, 0, 0]} />
+                    </BarChart>
+                  ) : chartType === 'area' ? (
+                    <AreaChart data={combinedSeries}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
+                      <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={20} />
+                      <YAxis tick={{ fontSize: 11 }} />
+                      <Tooltip />
+                      <Legend />
+                      {showHistory && <Area type="monotone" dataKey="actual" name="Past Sales (Units)" stroke="#64748B" fill="rgba(100, 116, 139, 0.14)" />}
+                      <Area type="monotone" dataKey="predicted" name="Predicted Demand (Units)" stroke="#0A58CA" fill="rgba(10, 88, 202, 0.22)" />
+                    </AreaChart>
+                  ) : (
+                    <ComposedChart data={combinedSeries}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
+                      <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={20} />
+                      <YAxis tick={{ fontSize: 11 }} label={{ value: 'Units', angle: -90, position: 'insideLeft', fontSize: 11 }} />
+                      <Tooltip />
+                      <Legend />
+                      {showConfidence && (
+                        <Area
+                          type="monotone"
+                          dataKey="band"
+                          name="Expected Range (95%)"
+                          fill="rgba(10, 88, 202, 0.12)"
+                          stroke="none"
+                        />
+                      )}
+                      {showHistory && (
+                        <Line type="monotone" dataKey="actual" name="Past Sales (Units)" stroke="#64748B" strokeWidth={2} dot={false} />
+                      )}
+                      <Line type="monotone" dataKey="predicted" name="Predicted Demand (Units)" stroke="#0A58CA" strokeWidth={2.5} dot={{ r: 3 }} />
+                    </ComposedChart>
+                  )}
                 </ResponsiveContainer>
               </div>
             </div>

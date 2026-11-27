@@ -8,9 +8,10 @@ import { HeroScene3D } from '@/components/3d/HeroScene3D';
 gsap.registerPlugin(useGSAP);
 
 const RAIL_ITEMS = [
-  { id: 'intro', num: '01', label: 'Intro', hint: 'Demand intelligence overview' },
+  { id: 'intro', num: '01', label: 'Intro', hint: 'Seasonal demand intelligence' },
   { id: 'methodology', num: '02', label: 'Methodology', hint: 'ML forecasting & FEFO' },
-  { id: 'roles', num: '03', label: 'Access Roles', hint: 'Staff permissions & RBAC' },
+  { id: 'history', num: '03', label: 'Inventory History', hint: 'Batch ledger & audit trail' },
+  { id: 'roles', num: '04', label: 'Access Roles', hint: 'Staff permissions & RBAC' },
 ];
 
 const PILLARS = [
@@ -64,7 +65,7 @@ export function LandingPage() {
           }
         }
       },
-      { rootMargin: '-35% 0px -50% 0px', threshold: 0.05 }
+      { rootMargin: '-30% 0px -55% 0px', threshold: 0.05 }
     );
 
     sections.forEach((sec) => observer.observe(sec));
@@ -90,12 +91,12 @@ export function LandingPage() {
       </header>
 
       <main className="flex-1 max-w-[1360px] w-full mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Sticky Left Editorial Rail (Desktop) */}
-          <aside className="hidden lg:block lg:col-span-3 pt-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          {/* Larger Sticky Left Editorial Rail */}
+          <aside className="hidden lg:block lg:col-span-3 pt-14 pb-16">
             <nav
               aria-label="Section Navigation"
-              className="sticky top-28 space-y-5 border-l-2 border-slate-200 pl-5"
+              className="sticky top-28 space-y-6 border-l-2 border-slate-200 pl-6"
             >
               {RAIL_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
@@ -103,20 +104,20 @@ export function LandingPage() {
                   <a
                     key={item.id}
                     href={`#${item.id}`}
-                    className={`block transition-all ${
+                    className={`block transition-all duration-200 ${
                       isActive ? 'text-[#111827] translate-x-1' : 'text-slate-400 hover:text-slate-700'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 text-sm font-bold">
+                    <div className="flex items-center gap-3 text-base font-bold">
                       <span
-                        className={`h-2 w-2 rounded-full ${
+                        className={`h-2.5 w-2.5 rounded-full transition-colors ${
                           isActive ? 'bg-[#0F766E]' : 'bg-slate-300'
                         }`}
                       />
                       <span className="font-mono text-xs">{item.num}</span>
                       <span>{item.label}</span>
                     </div>
-                    <div className="text-xs text-slate-400 pl-4 mt-0.5">{item.hint}</div>
+                    <div className="text-xs text-slate-500 pl-6 mt-1">{item.hint}</div>
                   </a>
                 );
               })}
@@ -125,8 +126,8 @@ export function LandingPage() {
 
           {/* Right Main Editorial Flow */}
           <div className="lg:col-span-9">
-            {/* Hero */}
-            <section id="intro" className="pt-10 pb-10 lg:pt-14 lg:pb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* 01 Intro */}
+            <section id="intro" className="pt-10 pb-12 lg:pt-14 lg:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6 space-y-5">
                 <div className="ed-reveal text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F766E]">
                   Purpose of MediPredict
@@ -161,7 +162,7 @@ export function LandingPage() {
               </div>
             </section>
 
-            {/* Numbered Editorial Pillars */}
+            {/* 02 Methodology */}
             <section id="methodology" className="py-10 border-t border-[#E5E7EB]">
               {PILLARS.map((item) => (
                 <article
@@ -186,7 +187,46 @@ export function LandingPage() {
               ))}
             </section>
 
-            {/* Access Roles */}
+            {/* 03 Inventory History & Audit Trail */}
+            <section id="history" className="py-12 border-b border-[#E5E7EB]">
+              <div className="mb-8">
+                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F766E]">
+                  Inventory History &amp; Audit
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111827] mt-1">
+                  Complete Traceability From Receipt to Dispense
+                </h2>
+                <p className="text-sm text-slate-600 mt-2 max-w-2xl leading-relaxed">
+                  Every inbound shipment, batch expiry status, and FEFO counter sale is logged in SQLite and synced to your training dataset—giving pharmacists full historical visibility without manual spreadsheets.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div className="p-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFC]">
+                  <div className="text-2xl font-display font-bold text-[#111827]">2+ Years</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mt-1">Daily Sales History</div>
+                  <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                    Captures full seasonal cycles across winter, summer, monsoon, and autumn.
+                  </p>
+                </div>
+                <div className="p-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFC]">
+                  <div className="text-2xl font-display font-bold text-[#111827]">FEFO Ledger</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mt-1">Zero Expired Sales</div>
+                  <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                    Automatically deducts earliest-expiring valid batches and blocks expired lots.
+                  </p>
+                </div>
+                <div className="p-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFC]">
+                  <div className="text-2xl font-display font-bold text-[#111827]">CSV Ready</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mt-1">1-Click Audit Exports</div>
+                  <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                    Export inventory risk matrices, batch expiry reports, and daily forecast schedules.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* 04 Access Roles */}
             <section id="roles" className="py-12">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>

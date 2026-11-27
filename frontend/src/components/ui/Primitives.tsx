@@ -101,7 +101,7 @@ export function MetricCard({
       : 'bg-sky-50 text-[#0A58CA]';
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm transition-transform duration-150 hover:-translate-y-0.5">
+    <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm transition-shadow duration-200 hover:shadow-md">
       {icon && (
         <div className={cn('h-9 w-9 rounded-full flex items-center justify-center mb-3', iconBg)}>
           {icon}
@@ -126,7 +126,7 @@ export function HeroMetricCard({
   sub?: string;
 }) {
   return (
-    <div className="rounded-2xl p-5 bg-gradient-to-br from-[#0A4D8C] to-[#0E7490] text-white shadow-md transition-transform duration-150 hover:-translate-y-0.5">
+    <div className="rounded-2xl p-5 bg-gradient-to-br from-[#0A4D8C] to-[#0E7490] text-white shadow-md transition-shadow duration-200 hover:shadow-lg">
       <div className="text-xs font-semibold text-sky-100">{label}</div>
       <div className="mt-2 text-2xl font-bold tracking-tight font-display">{value}</div>
       {sub && <div className="mt-2 text-xs text-sky-100/90 font-medium">{sub}</div>}

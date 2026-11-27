@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   Boxes,
   Cpu,
   LayoutDashboard,
@@ -6,44 +7,101 @@ import {
   Menu,
   Pill,
   Plus,
+  StickyNote,
+  Trash2,
   TrendingUp,
   Users,
   X,
 } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
-import { cn } from '@/components/ui/Primitives';
+import { useEffect, useState, type ReactNode } from 'react';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Button, cn } from '@/components/ui/Primitives';
+import { apiRequest } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import type { UserRole } from '@/types';
 
 interface NavItem {
   to: string;
   label: string;
+  short: string;
   icon: ReactNode;
   roles: UserRole[];
 }
 
+interface QuickNote {
+  id: number;
+  author: string;
+  content: string;
+  tag: string;
+  created_at: string;
+}
+
 const NAV_ITEMS: NavItem[] = [
-  { to: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard className="h-4 w-4" />, roles: ['admin', 'inventory_manager'] },
-  { to: '/forecasting', label: 'Demand Forecast', icon: <TrendingUp className="h-4 w-4" />, roles: ['admin', 'pharmacist', 'inventory_manager'] },
-  { to: '/inventory', label: 'Inventory & Batches', icon: <Boxes className="h-4 w-4" />, roles: ['admin', 'inventory_manager', 'pharmacist'] },
-  { to: '/dispensing', label: 'Dispensing (FEFO)', icon: <Pill className="h-4 w-4" />, roles: ['admin', 'pharmacist'] },
-  { to: '/analytics', label: 'ML Models', icon: <Cpu className="h-4 w-4" />, roles: ['admin'] },
-  { to: '/users', label: 'Staff & Users', icon: <Users className="h-4 w-4" />, roles: ['admin'] },
+  { to: '/dashboard', label: 'Dashboard', short: 'DB', icon: <LayoutDashboard className="h-4 w-4" />, roles: ['admin', 'inventory_manager'] },
+  { to: '/forecasting', label: 'Demand Forecast', short: 'DF', icon: <TrendingUp className="h-4 w-4" />, roles: ['admin', 'pharmacist', 'inventory_manager'] },
+  { to: '/inventory', label: 'Inventory & Batches', short: 'IB', icon: <Boxes className="h-4 w-4" />, roles: ['admin', 'inventory_manager', 'pharmacist'] },
+  { to: '/dispensing', label: 'Dispensing (FEFO)', short: 'FE', icon: <Pill className="h-4 w-4" />, roles: ['admin', 'pharmacist'] },
+  { to: '/analytics', label: 'ML Models', short: 'ML', icon: <Cpu className="h-4 w-4" />, roles: ['admin'] },
+  { to: '/users', label: 'Staff & Users', short: 'SU', icon: <Users className="h-4 w-4" />, roles: ['admin'] },
 ];
 
 export function AppLayout({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Quick Notes Drawer State
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [notes, setNotes] = useState<QuickNote[]>([]);
+  const [noteText, setNoteText] = useState('');
+  const [noteTag, setNoteTag] = useState('Shift Note');
+  const [savingNote, setSavingNote] = useState(false);
+
   const allowed = NAV_ITEMS.filter((item) => user && item.roles.includes(user.role));
+  const currentIdx = allowed.findIndex((item) => item.to === location.pathname);
+  const nextPage = allowed.length > 1 ? allowed[(currentIdx + 1) % allowed.length] : null;
+
   const initials = (user?.full_name ?? 'MP')
     .split(' ')
     .filter(Boolean)
     .slice(0, 2)
     .map((p) => p[0]?.toUpperCase())
     .join('');
+
+  async function loadNotes() {
+    try {
+      const res = await apiRequest<{ notes: QuickNote[] }>('/api/notes');
+      setNotes(res.notes);
+    } catch {
+      // ignore on initial mount if unauthorized
+    }
+  }
+
+  useEffect(() => {
+    void loadNotes();
+  }, []);
+
+  async function handleSaveNote(e: React.FormEvent) {
+    e.preventDefault();
+    if (!noteText.trim()) return;
+    setSavingNote(true);
+    try {
+      await apiRequest('/api/notes', {
+        method: 'POST',
+        body: JSON.stringify({ content: noteText.trim(), tag: noteTag }),
+      });
+      setNoteText('');
+      await loadNotes();
+    } finally {
+      setSavingNote(false);
+    }
+  }
+
+  async function handleDeleteNote(id: number) {
+    await apiRequest(`/api/notes/${id}`, { method: 'DELETE' });
+    await loadNotes();
+  }
 
   function handleLogout() {
     logout();
@@ -52,9 +110,9 @@ export function AppLayout({ title, subtitle, children }: { title: string; subtit
 
   return (
     <div className="min-h-screen flex bg-[#F4F7FB]">
-      {/* MEDICORE-inspired Crisp Light Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col bg-white shrink-0 border-r border-slate-200/80">
-        <div className="px-5 py-5 flex items-center gap-2.5">
+      {/* Sticky Scrollable Crisp Light Sidebar */}
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col bg-white shrink-0 border-r border-slate-200/80 sticky top-0 h-screen overflow-y-auto">
+        <div className="px-5 py-5 flex items-center gap-2.5 shrink-0">
           <div className="h-8 w-8 rounded-lg bg-[#0A58CA] text-white flex items-center justify-center shadow-sm">
             <Plus className="h-5 w-5 stroke-[2.5]" />
           </div>
@@ -63,14 +121,14 @@ export function AppLayout({ title, subtitle, children }: { title: string; subtit
           </span>
         </div>
 
-        <nav className="flex-1 px-3 py-2 space-y-1" aria-label="Primary Sidebar">
+        <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto" aria-label="Primary Sidebar">
           {allowed.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
                 cn(
-                  'flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors',
+                  'flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors duration-150',
                   isActive
                     ? 'bg-[#EFF6FF] text-[#0A58CA] font-semibold border-l-4 border-[#0A58CA]'
                     : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
@@ -83,7 +141,7 @@ export function AppLayout({ title, subtitle, children }: { title: string; subtit
           ))}
         </nav>
 
-        <div className="p-4 border-t border-slate-100 space-y-3">
+        <div className="p-4 border-t border-slate-100 space-y-3 shrink-0">
           <div className="flex items-center gap-3">
             <div className="h-9 w-9 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">
               {initials}
@@ -108,7 +166,7 @@ export function AppLayout({ title, subtitle, children }: { title: string; subtit
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-slate-900/40" onClick={() => setMobileOpen(false)} />
-          <aside className="relative w-64 max-w-[80vw] bg-white flex flex-col p-4 z-10 shadow-xl">
+          <aside className="relative w-64 max-w-[80vw] bg-white flex flex-col p-4 z-10 shadow-xl overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <span className="font-display font-bold text-base text-slate-900">MEDIPREDICT</span>
               <button
@@ -147,6 +205,82 @@ export function AppLayout({ title, subtitle, children }: { title: string; subtit
         </div>
       )}
 
+      {/* Quick Notes Slide-over Drawer */}
+      {notesOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end">
+          <div className="fixed inset-0 bg-slate-900/30 backdrop-blur-[1px]" onClick={() => setNotesOpen(false)} />
+          <aside className="relative w-full max-w-md bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col p-6 z-10">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div className="flex items-center gap-2">
+                <StickyNote className="h-5 w-5 text-[#0A58CA]" />
+                <h2 className="font-display font-bold text-lg text-slate-900">Pharmacy Quick Notes</h2>
+              </div>
+              <button
+                onClick={() => setNotesOpen(false)}
+                aria-label="Close quick notes"
+                className="p-2 rounded-lg hover:bg-slate-100 text-slate-500"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveNote} className="py-4 border-b border-slate-100 space-y-3">
+              <div className="flex gap-2">
+                <select
+                  aria-label="Note tag"
+                  value={noteTag}
+                  onChange={(e) => setNoteTag(e.target.value)}
+                  className="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-slate-50"
+                >
+                  <option value="Shift Note">Shift Note</option>
+                  <option value="Supplier">Supplier</option>
+                  <option value="Expiry">Expiry</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+                <input
+                  type="text"
+                  value={noteText}
+                  onChange={(e) => setNoteText(e.target.value)}
+                  placeholder="Write a quick comment or stock reminder…"
+                  className="flex-1 px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0A58CA]"
+                />
+              </div>
+              <Button type="submit" size="sm" isLoading={savingNote} className="w-full">
+                Save Note
+              </Button>
+            </form>
+
+            <div className="flex-1 overflow-y-auto py-4 space-y-3">
+              {notes.length === 0 ? (
+                <p className="text-xs text-slate-400 text-center py-8">No notes saved yet. Add a shift reminder above.</p>
+              ) : (
+                notes.map((n) => (
+                  <div key={n.id} className="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/70 space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 text-[#0A58CA] border border-sky-200">
+                        {n.tag}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => void handleDeleteNote(n.id)}
+                        aria-label="Delete note"
+                        className="p-1 rounded text-slate-400 hover:text-rose-600"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    <p className="text-sm text-slate-800">{n.content}</p>
+                    <div className="text-[11px] text-slate-400">
+                      {n.author} • {n.created_at.slice(0, 16)}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </aside>
+        </div>
+      )}
+
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         <header className="px-4 sm:px-8 pt-6 pb-2 flex items-center justify-between gap-4 max-w-[1400px] w-full mx-auto">
@@ -164,13 +298,52 @@ export function AppLayout({ title, subtitle, children }: { title: string; subtit
             </div>
           </div>
 
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shadow-sm">
-            FEFO Dispensing Active
-          </span>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setNotesOpen(true)}
+              aria-label="Open quick notes"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-sm transition-colors"
+            >
+              <StickyNote className="h-4 w-4 text-[#0A58CA]" />
+              <span className="hidden sm:inline">Notes</span>
+              {notes.length > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-[#0A58CA]">
+                  {notes.length}
+                </span>
+              )}
+            </button>
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 shadow-sm">
+              FEFO Active
+            </span>
+          </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-8 pt-4 max-w-[1400px] w-full mx-auto">
-          {children}
+        <main key={location.pathname} className="page-transition flex-1 p-4 sm:p-8 pt-4 max-w-[1400px] w-full mx-auto flex flex-col">
+          <div className="flex-1">{children}</div>
+
+          {/* Bottom Next-Page Circle Preview Transition Dock */}
+          {nextPage && (
+            <div className="mt-10 pt-6 border-t border-slate-200/80 flex items-center justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  navigate(nextPage.to);
+                }}
+                className="group inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-white border border-slate-200 shadow-sm hover:border-[#0A58CA] hover:shadow-md transition-all duration-200"
+              >
+                <div className="h-8 w-8 rounded-full bg-[#EFF6FF] text-[#0A58CA] font-bold text-xs flex items-center justify-center">
+                  {nextPage.short}
+                </div>
+                <div className="text-left">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Next Page</div>
+                  <div className="text-xs font-bold text-slate-800 group-hover:text-[#0A58CA]">{nextPage.label}</div>
+                </div>
+                <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#0A58CA] group-hover:translate-x-0.5 transition-transform" />
+              </button>
+            </div>
+          )}
         </main>
       </div>
     </div>

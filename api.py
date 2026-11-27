@@ -153,6 +153,11 @@ class CreateUserRequest(BaseModel):
     email: str = Field(..., min_length=5, max_length=120)
 
 
+class NoteCreateRequest(BaseModel):
+    content: str = Field(..., min_length=1, max_length=500)
+    tag: str = Field(default="General", max_length=40)
+
+
 # ── Endpoints ────────────────────────────────────────────────────────────────
 @app.get("/api/health")
 def health() -> dict[str, Any]:
@@ -213,6 +218,24 @@ def delete_user_endpoint(
     if not ok:
         raise HTTPException(status_code=404, detail=msg)
     return {"message": msg}
+
+
+@app.get("/api/notes")
+def get_notes(_: dict[str, Any] = Depends(get_current_user)) -> dict[str, Any]:
+    return {"notes": db.list_notes()}
+
+
+@app.post("/api/notes")
+def create_note(req: NoteCreateRequest, user: dict[str, Any] = Depends(get_current_user)) -> dict[str, Any]:
+    note_id = db.add_note(str(user.get("full_name", "Staff")), req.content, req.tag)
+    return {"id": note_id, "message": "Note saved."}
+
+
+@app.delete("/api/notes/{note_id}")
+def remove_note(note_id: int, _: dict[str, Any] = Depends(get_current_user)) -> dict[str, Any]:
+    if not db.delete_note(note_id):
+        raise HTTPException(status_code=404, detail="Note not found.")
+    return {"message": "Note deleted."}
 
 
 @app.get("/api/inventory")
