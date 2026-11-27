@@ -1,0 +1,197 @@
+"""Preprocessing, time-based model training, evaluation, and model.pkl export."""
+
+from __future__ import annotations
+
+import warnings
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, root_mean_squared_error
+from sklearn.model_selection import TimeSeriesSplit
+from statsmodels.tsa.arima.model import ARIMA
+
+from features import FEATURES, add_calendar_features
+
+BASE_DIR = Path(__file__).parent
+RAW_DATA_PATH = BASE_DIR / "data" / "sales.csv"
+CLEAN_DATA_PATH = BASE_DIR / "data" / "clean_data.csv"
+MODEL_PATH = BASE_DIR / "model.pkl"
+RANDOM_STATE = 42
+
+
+def load_and_clean_data(raw_path: Path = RAW_DATA_PATH) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Load raw CSV, clean invalid/duplicate rows, and engineer features."""
+    if not raw_path.exists():
+        raise FileNotFoundError(f"Raw dataset not found at {raw_path}")
+
+    df = pd.read_csv(raw_path)
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    df["quantity_sold"] = pd.to_numeric(df["quantity_sold"], errors="coerce")
+    df = df.dropna(subset=["date", "medicine", "quantity_sold"])
+    df = df[df["quantity_sold"] >= 0].copy()
+    df["medicine"] = df["medicine"].astype(str).str.strip()
+    df = df.drop_duplicates(subset=["date", "medicine"], keep="last")
+    df = df.sort_values(["medicine", "date"]).reset_index(drop=True)
+
+    medicines = sorted(df["medicine"].unique().tolist())
+    medicine_to_code = {med: idx for idx, med in enumerate(medicines)}
+    clean_df = add_calendar_features(df, medicine_to_code)
+
+    CLEAN_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
+    clean_df.to_csv(CLEAN_DATA_PATH, index=False)
+    return clean_df, medicine_to_code
+
+
+def _evaluate(y_true: np.ndarray, y_pred: np.ndarray) -> tuple[float, float]:
+    """Compute MAE and RMSE."""
+    y_pred_clipped = np.clip(y_pred, 0, None)
+    mae = float(mean_absolute_error(y_true, y_pred_clipped))
+    rmse = float(root_mean_squared_error(y_true, y_pred_clipped))
+    return round(mae, 3), round(rmse, 3)
+
+
+def _naive_baseline_predict(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
+    """Predict same day last week (t - 7 days) using full known history up to t-7."""
+    history = pd.concat([train, test], ignore_index=True)
+    lookup = history.set_index(["medicine", "date"])["quantity_sold"].to_dict()
+    med_means = train.groupby("medicine")["quantity_sold"].mean().to_dict()
+
+    preds: list[float] = []
+    for row in test.itertuples(index=False):
+        prev_date = row.date - pd.Timedelta(days=7)
+        val = lookup.get((row.medicine, prev_date), med_means.get(row.medicine, 0.0))
+        preds.append(float(val))
+    return np.array(preds, dtype=float)
+
+
+def _tune_random_forest(X_train: pd.DataFrame, y_train: pd.Series) -> RandomForestRegressor:
+    """Tune Random Forest using TimeSeriesSplit on the training set."""
+    tscv = TimeSeriesSplit(n_splits=3)
+    best_score = float("inf")
+    best_params: dict[str, int] = {"n_estimators": 200, "max_depth": 10}
+
+    for n_est in (100, 200, 300):
+        for depth in (5, 10, 20):
+            scores: list[float] = []
+            for tr_idx, val_idx in tscv.split(X_train):
+                model = RandomForestRegressor(
+                    n_estimators=n_est,
+                    max_depth=depth,
+                    random_state=RANDOM_STATE,
+                    n_jobs=-1,
+                )
+                model.fit(X_train.iloc[tr_idx], y_train.iloc[tr_idx])
+                preds = model.predict(X_train.iloc[val_idx])
+                scores.append(float(root_mean_squared_error(y_train.iloc[val_idx], preds)))
+            mean_rmse = float(np.mean(scores))
+            if mean_rmse < best_score:
+                best_score = mean_rmse
+                best_params = {"n_estimators": n_est, "max_depth": depth}
+
+    final_rf = RandomForestRegressor(
+        n_estimators=best_params["n_estimators"],
+        max_depth=best_params["max_depth"],
+        random_state=RANDOM_STATE,
+        n_jobs=-1,
+    )
+    final_rf.fit(X_train, y_train)
+    return final_rf
+
+
+def _arima_predict(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
+    """Fit ARIMA(1, 1, 1) per medicine on training series and forecast test horizon."""
+    preds = np.zeros(len(test), dtype=float)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        for med in test["medicine"].unique():
+            tr_series = (
+                train[train["medicine"] == med]
+                .sort_values("date")["quantity_sold"]
+                .astype(float)
+                .values
+            )
+            te_mask = (test["medicine"] == med).values
+            n_steps = int(te_mask.sum())
+            try:
+                fitted = ARIMA(tr_series, order=(1, 1, 1)).fit()
+                fc = fitted.forecast(steps=n_steps)
+                preds[te_mask] = np.clip(fc, 0, None)
+            except Exception:
+                preds[te_mask] = float(np.mean(tr_series))
+    return preds
+
+
+def train_and_evaluate(raw_path: Path = RAW_DATA_PATH, model_path: Path = MODEL_PATH) -> dict[str, object]:
+    """Run full time-split training, comparison, and export best model."""
+    df, medicine_to_code = load_and_clean_data(raw_path)
+    df = df.sort_values("date").reset_index(drop=True)
+
+    cut_date = df["date"].max() - pd.DateOffset(months=4)
+    train = df[df["date"] <= cut_date].copy()
+    test = df[df["date"] > cut_date].copy()
+
+    X_train, y_train = train[FEATURES], train["quantity_sold"]
+    X_test, y_test = test[FEATURES], test["quantity_sold"]
+
+    results: list[dict[str, object]] = []
+    tabular_models: dict[str, tuple[object, np.ndarray, float]] = {}
+
+    # 1. Naive Baseline
+    naive_preds = _naive_baseline_predict(train, test)
+    naive_mae, naive_rmse = _evaluate(y_test.values, naive_preds)
+    results.append({"Model": "Naive Baseline (Last Week)", "MAE": naive_mae, "RMSE": naive_rmse})
+
+    # 2. Linear Regression
+    lr = LinearRegression()
+    lr.fit(X_train, y_train)
+    lr_preds = np.clip(lr.predict(X_test), 0, None)
+    lr_mae, lr_rmse = _evaluate(y_test.values, lr_preds)
+    results.append({"Model": "Linear Regression", "MAE": lr_mae, "RMSE": lr_rmse})
+    tabular_models["Linear Regression"] = (lr, lr_preds, lr_rmse)
+
+    # 3. Random Forest (tuned)
+    rf = _tune_random_forest(X_train, y_train)
+    rf_preds = np.clip(rf.predict(X_test), 0, None)
+    rf_mae, rf_rmse = _evaluate(y_test.values, rf_preds)
+    results.append({"Model": "Random Forest (Tuned)", "MAE": rf_mae, "RMSE": rf_rmse})
+    tabular_models["Random Forest (Tuned)"] = (rf, rf_preds, rf_rmse)
+
+    # 4. ARIMA (Time-Series Comparison)
+    arima_preds = _arima_predict(train, test)
+    arima_mae, arima_rmse = _evaluate(y_test.values, arima_preds)
+    results.append({"Model": "ARIMA (1,1,1)", "MAE": arima_mae, "RMSE": arima_rmse})
+
+    metrics_df = pd.DataFrame(results).sort_values("RMSE").reset_index(drop=True)
+
+    # Best tabular model for arbitrary future calendar forecasting in Streamlit
+    best_name = min(tabular_models, key=lambda k: tabular_models[k][2])
+    best_model, best_preds, best_rmse = tabular_models[best_name]
+
+    test_eval = test[["date", "medicine", "quantity_sold"]].copy()
+    test_eval["predicted"] = np.round(best_preds, 2)
+
+    artifact = {
+        "model": best_model,
+        "model_name": best_name,
+        "features": FEATURES,
+        "medicine_to_code": medicine_to_code,
+        "medicines": sorted(medicine_to_code.keys()),
+        "rmse": best_rmse,
+        "naive_rmse": naive_rmse,
+        "metrics_df": metrics_df,
+        "test_eval": test_eval,
+        "data_source": "Temporary Mini Dataset (replace data/sales.csv with real data later)",
+    }
+    joblib.dump(artifact, model_path)
+    return artifact
+
+
+if __name__ == "__main__":
+    bundle = train_and_evaluate()
+    print("=== Model Comparison (Time-Based Split: Last 4 Months) ===")
+    print(bundle["metrics_df"].to_string(index=False))
+    print(f"\nSaved best model ({bundle['model_name']}, RMSE={bundle['rmse']}) to {MODEL_PATH}")

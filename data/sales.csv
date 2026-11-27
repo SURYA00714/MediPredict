@@ -1,0 +1,3658 @@
+date,medicine,quantity_sold
+2024-01-01,Paracetamol,52
+2024-01-01,Cough Syrup,32
+2024-01-01,Antacid,32
+2024-01-01,Antibiotic,25
+2024-01-01,Vitamin C,26
+2024-01-02,Paracetamol,40
+2024-01-02,Cough Syrup,38
+2024-01-02,Antacid,28
+2024-01-02,Antibiotic,22
+2024-01-02,Vitamin C,32
+2024-01-03,Paracetamol,55
+2024-01-03,Cough Syrup,42
+2024-01-03,Antacid,29
+2024-01-03,Antibiotic,26
+2024-01-03,Vitamin C,39
+2024-01-04,Paracetamol,43
+2024-01-04,Cough Syrup,40
+2024-01-04,Antacid,25
+2024-01-04,Antibiotic,25
+2024-01-04,Vitamin C,36
+2024-01-05,Paracetamol,48
+2024-01-05,Cough Syrup,34
+2024-01-05,Antacid,34
+2024-01-05,Antibiotic,22
+2024-01-05,Vitamin C,34
+2024-01-06,Paracetamol,38
+2024-01-06,Cough Syrup,33
+2024-01-06,Antacid,25
+2024-01-06,Antibiotic,19
+2024-01-06,Vitamin C,31
+2024-01-07,Paracetamol,52
+2024-01-07,Cough Syrup,29
+2024-01-07,Antacid,22
+2024-01-07,Antibiotic,16
+2024-01-07,Vitamin C,32
+2024-01-08,Paracetamol,57
+2024-01-08,Cough Syrup,37
+2024-01-08,Antacid,26
+2024-01-08,Antibiotic,20
+2024-01-08,Vitamin C,39
+2024-01-09,Paracetamol,55
+2024-01-09,Cough Syrup,41
+2024-01-09,Antacid,26
+2024-01-09,Antibiotic,23
+2024-01-09,Vitamin C,37
+2024-01-10,Paracetamol,51
+2024-01-10,Cough Syrup,42
+2024-01-10,Antacid,30
+2024-01-10,Antibiotic,25
+2024-01-10,Vitamin C,37
+2024-01-11,Paracetamol,51
+2024-01-11,Cough Syrup,41
+2024-01-11,Antacid,23
+2024-01-11,Antibiotic,21
+2024-01-11,Vitamin C,34
+2024-01-12,Paracetamol,45
+2024-01-12,Cough Syrup,36
+2024-01-12,Antacid,35
+2024-01-12,Antibiotic,20
+2024-01-12,Vitamin C,41
+2024-01-13,Paracetamol,31
+2024-01-13,Cough Syrup,29
+2024-01-13,Antacid,24
+2024-01-13,Antibiotic,20
+2024-01-13,Vitamin C,33
+2024-01-14,Paracetamol,45
+2024-01-14,Cough Syrup,29
+2024-01-14,Antacid,22
+2024-01-14,Antibiotic,21
+2024-01-14,Vitamin C,29
+2024-01-15,Paracetamol,41
+2024-01-15,Cough Syrup,32
+2024-01-15,Antacid,25
+2024-01-15,Antibiotic,24
+2024-01-15,Vitamin C,37
+2024-01-16,Paracetamol,54
+2024-01-16,Cough Syrup,35
+2024-01-16,Antacid,30
+2024-01-16,Antibiotic,24
+2024-01-16,Vitamin C,35
+2024-01-17,Paracetamol,53
+2024-01-17,Cough Syrup,34
+2024-01-17,Antacid,28
+2024-01-17,Antibiotic,21
+2024-01-17,Vitamin C,30
+2024-01-18,Paracetamol,53
+2024-01-18,Cough Syrup,35
+2024-01-18,Antacid,29
+2024-01-18,Antibiotic,24
+2024-01-18,Vitamin C,38
+2024-01-19,Paracetamol,54
+2024-01-19,Cough Syrup,37
+2024-01-19,Antacid,27
+2024-01-19,Antibiotic,22
+2024-01-19,Vitamin C,28
+2024-01-20,Paracetamol,32
+2024-01-20,Cough Syrup,25
+2024-01-20,Antacid,20
+2024-01-20,Antibiotic,19
+2024-01-20,Vitamin C,26
+2024-01-21,Paracetamol,38
+2024-01-21,Cough Syrup,36
+2024-01-21,Antacid,23
+2024-01-21,Antibiotic,20
+2024-01-21,Vitamin C,26
+2024-01-22,Paracetamol,48
+2024-01-22,Cough Syrup,33
+2024-01-22,Antacid,28
+2024-01-22,Antibiotic,25
+2024-01-22,Vitamin C,27
+2024-01-23,Paracetamol,52
+2024-01-23,Cough Syrup,39
+2024-01-23,Antacid,27
+2024-01-23,Antibiotic,18
+2024-01-23,Vitamin C,37
+2024-01-24,Paracetamol,46
+2024-01-24,Cough Syrup,39
+2024-01-24,Antacid,29
+2024-01-24,Antibiotic,28
+2024-01-24,Vitamin C,35
+2024-01-25,Paracetamol,42
+2024-01-25,Cough Syrup,39
+2024-01-25,Antacid,30
+2024-01-25,Antibiotic,27
+2024-01-25,Vitamin C,40
+2024-01-26,Paracetamol,52
+2024-01-26,Cough Syrup,45
+2024-01-26,Antacid,24
+2024-01-26,Antibiotic,20
+2024-01-26,Vitamin C,31
+2024-01-27,Paracetamol,38
+2024-01-27,Cough Syrup,25
+2024-01-27,Antacid,26
+2024-01-27,Antibiotic,18
+2024-01-27,Vitamin C,23
+2024-01-28,Paracetamol,35
+2024-01-28,Cough Syrup,32
+2024-01-28,Antacid,27
+2024-01-28,Antibiotic,23
+2024-01-28,Vitamin C,42
+2024-01-29,Paracetamol,52
+2024-01-29,Cough Syrup,33
+2024-01-29,Antacid,20
+2024-01-29,Antibiotic,23
+2024-01-29,Vitamin C,32
+2024-01-30,Paracetamol,47
+2024-01-30,Cough Syrup,35
+2024-01-30,Antacid,29
+2024-01-30,Antibiotic,26
+2024-01-30,Vitamin C,37
+2024-01-31,Paracetamol,48
+2024-01-31,Cough Syrup,32
+2024-01-31,Antacid,22
+2024-01-31,Antibiotic,21
+2024-01-31,Vitamin C,36
+2024-02-01,Paracetamol,62
+2024-02-01,Cough Syrup,38
+2024-02-01,Antacid,33
+2024-02-01,Antibiotic,21
+2024-02-01,Vitamin C,30
+2024-02-02,Paracetamol,43
+2024-02-02,Cough Syrup,34
+2024-02-02,Antacid,38
+2024-02-02,Antibiotic,20
+2024-02-02,Vitamin C,40
+2024-02-03,Paracetamol,35
+2024-02-03,Cough Syrup,35
+2024-02-03,Antacid,25
+2024-02-03,Antibiotic,18
+2024-02-03,Vitamin C,29
+2024-02-04,Paracetamol,37
+2024-02-04,Cough Syrup,33
+2024-02-04,Antacid,22
+2024-02-04,Antibiotic,15
+2024-02-04,Vitamin C,24
+2024-02-05,Paracetamol,51
+2024-02-05,Cough Syrup,46
+2024-02-05,Antacid,30
+2024-02-05,Antibiotic,22
+2024-02-05,Vitamin C,38
+2024-02-06,Paracetamol,58
+2024-02-06,Cough Syrup,39
+2024-02-06,Antacid,27
+2024-02-06,Antibiotic,26
+2024-02-06,Vitamin C,38
+2024-02-07,Paracetamol,60
+2024-02-07,Cough Syrup,39
+2024-02-07,Antacid,24
+2024-02-07,Antibiotic,18
+2024-02-07,Vitamin C,45
+2024-02-08,Paracetamol,61
+2024-02-08,Cough Syrup,37
+2024-02-08,Antacid,28
+2024-02-08,Antibiotic,27
+2024-02-08,Vitamin C,31
+2024-02-09,Paracetamol,43
+2024-02-09,Cough Syrup,41
+2024-02-09,Antacid,28
+2024-02-09,Antibiotic,22
+2024-02-09,Vitamin C,35
+2024-02-10,Paracetamol,42
+2024-02-10,Cough Syrup,37
+2024-02-10,Antacid,24
+2024-02-10,Antibiotic,20
+2024-02-10,Vitamin C,21
+2024-02-11,Paracetamol,40
+2024-02-11,Cough Syrup,27
+2024-02-11,Antacid,20
+2024-02-11,Antibiotic,16
+2024-02-11,Vitamin C,28
+2024-02-12,Paracetamol,56
+2024-02-12,Cough Syrup,31
+2024-02-12,Antacid,29
+2024-02-12,Antibiotic,21
+2024-02-12,Vitamin C,35
+2024-02-13,Paracetamol,56
+2024-02-13,Cough Syrup,41
+2024-02-13,Antacid,35
+2024-02-13,Antibiotic,22
+2024-02-13,Vitamin C,33
+2024-02-14,Paracetamol,48
+2024-02-14,Cough Syrup,39
+2024-02-14,Antacid,30
+2024-02-14,Antibiotic,19
+2024-02-14,Vitamin C,37
+2024-02-15,Paracetamol,51
+2024-02-15,Cough Syrup,51
+2024-02-15,Antacid,37
+2024-02-15,Antibiotic,20
+2024-02-15,Vitamin C,35
+2024-02-16,Paracetamol,39
+2024-02-16,Cough Syrup,35
+2024-02-16,Antacid,30
+2024-02-16,Antibiotic,26
+2024-02-16,Vitamin C,32
+2024-02-17,Paracetamol,37
+2024-02-17,Cough Syrup,22
+2024-02-17,Antacid,23
+2024-02-17,Antibiotic,16
+2024-02-17,Vitamin C,27
+2024-02-18,Paracetamol,35
+2024-02-18,Cough Syrup,30
+2024-02-18,Antacid,18
+2024-02-18,Antibiotic,15
+2024-02-18,Vitamin C,38
+2024-02-19,Paracetamol,40
+2024-02-19,Cough Syrup,32
+2024-02-19,Antacid,37
+2024-02-19,Antibiotic,32
+2024-02-19,Vitamin C,30
+2024-02-20,Paracetamol,47
+2024-02-20,Cough Syrup,40
+2024-02-20,Antacid,36
+2024-02-20,Antibiotic,19
+2024-02-20,Vitamin C,35
+2024-02-21,Paracetamol,55
+2024-02-21,Cough Syrup,40
+2024-02-21,Antacid,28
+2024-02-21,Antibiotic,22
+2024-02-21,Vitamin C,29
+2024-02-22,Paracetamol,48
+2024-02-22,Cough Syrup,36
+2024-02-22,Antacid,30
+2024-02-22,Antibiotic,21
+2024-02-22,Vitamin C,39
+2024-02-23,Paracetamol,56
+2024-02-23,Cough Syrup,39
+2024-02-23,Antacid,31
+2024-02-23,Antibiotic,23
+2024-02-23,Vitamin C,36
+2024-02-24,Paracetamol,36
+2024-02-24,Cough Syrup,32
+2024-02-24,Antacid,23
+2024-02-24,Antibiotic,24
+2024-02-24,Vitamin C,36
+2024-02-25,Paracetamol,43
+2024-02-25,Cough Syrup,28
+2024-02-25,Antacid,20
+2024-02-25,Antibiotic,21
+2024-02-25,Vitamin C,31
+2024-02-26,Paracetamol,53
+2024-02-26,Cough Syrup,29
+2024-02-26,Antacid,33
+2024-02-26,Antibiotic,24
+2024-02-26,Vitamin C,31
+2024-02-27,Paracetamol,46
+2024-02-27,Cough Syrup,39
+2024-02-27,Antacid,29
+2024-02-27,Antibiotic,22
+2024-02-27,Vitamin C,36
+2024-02-28,Paracetamol,48
+2024-02-28,Cough Syrup,39
+2024-02-28,Antacid,35
+2024-02-28,Antibiotic,14
+2024-02-28,Vitamin C,35
+2024-02-29,Paracetamol,51
+2024-02-29,Cough Syrup,39
+2024-02-29,Antacid,28
+2024-02-29,Antibiotic,17
+2024-02-29,Vitamin C,38
+2024-03-01,Paracetamol,44
+2024-03-01,Cough Syrup,12
+2024-03-01,Antacid,39
+2024-03-01,Antibiotic,15
+2024-03-01,Vitamin C,24
+2024-03-02,Paracetamol,25
+2024-03-02,Cough Syrup,12
+2024-03-02,Antacid,34
+2024-03-02,Antibiotic,14
+2024-03-02,Vitamin C,24
+2024-03-03,Paracetamol,34
+2024-03-03,Cough Syrup,13
+2024-03-03,Antacid,36
+2024-03-03,Antibiotic,14
+2024-03-03,Vitamin C,22
+2024-03-04,Paracetamol,34
+2024-03-04,Cough Syrup,15
+2024-03-04,Antacid,32
+2024-03-04,Antibiotic,18
+2024-03-04,Vitamin C,20
+2024-03-05,Paracetamol,39
+2024-03-05,Cough Syrup,14
+2024-03-05,Antacid,41
+2024-03-05,Antibiotic,18
+2024-03-05,Vitamin C,30
+2024-03-06,Paracetamol,39
+2024-03-06,Cough Syrup,12
+2024-03-06,Antacid,35
+2024-03-06,Antibiotic,13
+2024-03-06,Vitamin C,22
+2024-03-07,Paracetamol,43
+2024-03-07,Cough Syrup,16
+2024-03-07,Antacid,32
+2024-03-07,Antibiotic,14
+2024-03-07,Vitamin C,24
+2024-03-08,Paracetamol,30
+2024-03-08,Cough Syrup,13
+2024-03-08,Antacid,36
+2024-03-08,Antibiotic,18
+2024-03-08,Vitamin C,26
+2024-03-09,Paracetamol,20
+2024-03-09,Cough Syrup,13
+2024-03-09,Antacid,29
+2024-03-09,Antibiotic,14
+2024-03-09,Vitamin C,24
+2024-03-10,Paracetamol,21
+2024-03-10,Cough Syrup,11
+2024-03-10,Antacid,31
+2024-03-10,Antibiotic,10
+2024-03-10,Vitamin C,23
+2024-03-11,Paracetamol,37
+2024-03-11,Cough Syrup,17
+2024-03-11,Antacid,32
+2024-03-11,Antibiotic,18
+2024-03-11,Vitamin C,27
+2024-03-12,Paracetamol,37
+2024-03-12,Cough Syrup,15
+2024-03-12,Antacid,36
+2024-03-12,Antibiotic,14
+2024-03-12,Vitamin C,23
+2024-03-13,Paracetamol,35
+2024-03-13,Cough Syrup,16
+2024-03-13,Antacid,40
+2024-03-13,Antibiotic,14
+2024-03-13,Vitamin C,23
+2024-03-14,Paracetamol,43
+2024-03-14,Cough Syrup,13
+2024-03-14,Antacid,31
+2024-03-14,Antibiotic,16
+2024-03-14,Vitamin C,27
+2024-03-15,Paracetamol,36
+2024-03-15,Cough Syrup,18
+2024-03-15,Antacid,39
+2024-03-15,Antibiotic,18
+2024-03-15,Vitamin C,26
+2024-03-16,Paracetamol,39
+2024-03-16,Cough Syrup,12
+2024-03-16,Antacid,21
+2024-03-16,Antibiotic,16
+2024-03-16,Vitamin C,18
+2024-03-17,Paracetamol,30
+2024-03-17,Cough Syrup,14
+2024-03-17,Antacid,22
+2024-03-17,Antibiotic,11
+2024-03-17,Vitamin C,15
+2024-03-18,Paracetamol,32
+2024-03-18,Cough Syrup,16
+2024-03-18,Antacid,38
+2024-03-18,Antibiotic,17
+2024-03-18,Vitamin C,19
+2024-03-19,Paracetamol,24
+2024-03-19,Cough Syrup,15
+2024-03-19,Antacid,33
+2024-03-19,Antibiotic,17
+2024-03-19,Vitamin C,26
+2024-03-20,Paracetamol,36
+2024-03-20,Cough Syrup,16
+2024-03-20,Antacid,36
+2024-03-20,Antibiotic,17
+2024-03-20,Vitamin C,21
+2024-03-21,Paracetamol,35
+2024-03-21,Cough Syrup,15
+2024-03-21,Antacid,39
+2024-03-21,Antibiotic,15
+2024-03-21,Vitamin C,25
+2024-03-22,Paracetamol,34
+2024-03-22,Cough Syrup,15
+2024-03-22,Antacid,39
+2024-03-22,Antibiotic,11
+2024-03-22,Vitamin C,19
+2024-03-23,Paracetamol,23
+2024-03-23,Cough Syrup,8
+2024-03-23,Antacid,26
+2024-03-23,Antibiotic,14
+2024-03-23,Vitamin C,19
+2024-03-24,Paracetamol,30
+2024-03-24,Cough Syrup,14
+2024-03-24,Antacid,34
+2024-03-24,Antibiotic,13
+2024-03-24,Vitamin C,23
+2024-03-25,Paracetamol,36
+2024-03-25,Cough Syrup,13
+2024-03-25,Antacid,32
+2024-03-25,Antibiotic,13
+2024-03-25,Vitamin C,21
+2024-03-26,Paracetamol,34
+2024-03-26,Cough Syrup,17
+2024-03-26,Antacid,43
+2024-03-26,Antibiotic,13
+2024-03-26,Vitamin C,25
+2024-03-27,Paracetamol,30
+2024-03-27,Cough Syrup,16
+2024-03-27,Antacid,34
+2024-03-27,Antibiotic,12
+2024-03-27,Vitamin C,27
+2024-03-28,Paracetamol,33
+2024-03-28,Cough Syrup,14
+2024-03-28,Antacid,30
+2024-03-28,Antibiotic,14
+2024-03-28,Vitamin C,25
+2024-03-29,Paracetamol,35
+2024-03-29,Cough Syrup,16
+2024-03-29,Antacid,37
+2024-03-29,Antibiotic,19
+2024-03-29,Vitamin C,23
+2024-03-30,Paracetamol,23
+2024-03-30,Cough Syrup,14
+2024-03-30,Antacid,27
+2024-03-30,Antibiotic,15
+2024-03-30,Vitamin C,20
+2024-03-31,Paracetamol,29
+2024-03-31,Cough Syrup,13
+2024-03-31,Antacid,36
+2024-03-31,Antibiotic,17
+2024-03-31,Vitamin C,20
+2024-04-01,Paracetamol,36
+2024-04-01,Cough Syrup,17
+2024-04-01,Antacid,31
+2024-04-01,Antibiotic,17
+2024-04-01,Vitamin C,24
+2024-04-02,Paracetamol,37
+2024-04-02,Cough Syrup,13
+2024-04-02,Antacid,27
+2024-04-02,Antibiotic,11
+2024-04-02,Vitamin C,20
+2024-04-03,Paracetamol,33
+2024-04-03,Cough Syrup,14
+2024-04-03,Antacid,44
+2024-04-03,Antibiotic,18
+2024-04-03,Vitamin C,21
+2024-04-04,Paracetamol,37
+2024-04-04,Cough Syrup,14
+2024-04-04,Antacid,34
+2024-04-04,Antibiotic,16
+2024-04-04,Vitamin C,26
+2024-04-05,Paracetamol,34
+2024-04-05,Cough Syrup,17
+2024-04-05,Antacid,29
+2024-04-05,Antibiotic,16
+2024-04-05,Vitamin C,32
+2024-04-06,Paracetamol,30
+2024-04-06,Cough Syrup,15
+2024-04-06,Antacid,29
+2024-04-06,Antibiotic,14
+2024-04-06,Vitamin C,19
+2024-04-07,Paracetamol,28
+2024-04-07,Cough Syrup,11
+2024-04-07,Antacid,30
+2024-04-07,Antibiotic,11
+2024-04-07,Vitamin C,21
+2024-04-08,Paracetamol,41
+2024-04-08,Cough Syrup,16
+2024-04-08,Antacid,34
+2024-04-08,Antibiotic,17
+2024-04-08,Vitamin C,23
+2024-04-09,Paracetamol,40
+2024-04-09,Cough Syrup,11
+2024-04-09,Antacid,33
+2024-04-09,Antibiotic,11
+2024-04-09,Vitamin C,19
+2024-04-10,Paracetamol,42
+2024-04-10,Cough Syrup,17
+2024-04-10,Antacid,31
+2024-04-10,Antibiotic,13
+2024-04-10,Vitamin C,14
+2024-04-11,Paracetamol,33
+2024-04-11,Cough Syrup,20
+2024-04-11,Antacid,37
+2024-04-11,Antibiotic,15
+2024-04-11,Vitamin C,25
+2024-04-12,Paracetamol,28
+2024-04-12,Cough Syrup,14
+2024-04-12,Antacid,35
+2024-04-12,Antibiotic,16
+2024-04-12,Vitamin C,26
+2024-04-13,Paracetamol,30
+2024-04-13,Cough Syrup,13
+2024-04-13,Antacid,26
+2024-04-13,Antibiotic,15
+2024-04-13,Vitamin C,24
+2024-04-14,Paracetamol,25
+2024-04-14,Cough Syrup,11
+2024-04-14,Antacid,34
+2024-04-14,Antibiotic,13
+2024-04-14,Vitamin C,23
+2024-04-15,Paracetamol,33
+2024-04-15,Cough Syrup,18
+2024-04-15,Antacid,36
+2024-04-15,Antibiotic,16
+2024-04-15,Vitamin C,29
+2024-04-16,Paracetamol,34
+2024-04-16,Cough Syrup,13
+2024-04-16,Antacid,33
+2024-04-16,Antibiotic,17
+2024-04-16,Vitamin C,19
+2024-04-17,Paracetamol,39
+2024-04-17,Cough Syrup,14
+2024-04-17,Antacid,41
+2024-04-17,Antibiotic,11
+2024-04-17,Vitamin C,21
+2024-04-18,Paracetamol,27
+2024-04-18,Cough Syrup,13
+2024-04-18,Antacid,36
+2024-04-18,Antibiotic,16
+2024-04-18,Vitamin C,23
+2024-04-19,Paracetamol,35
+2024-04-19,Cough Syrup,15
+2024-04-19,Antacid,30
+2024-04-19,Antibiotic,17
+2024-04-19,Vitamin C,26
+2024-04-20,Paracetamol,31
+2024-04-20,Cough Syrup,13
+2024-04-20,Antacid,30
+2024-04-20,Antibiotic,17
+2024-04-20,Vitamin C,19
+2024-04-21,Paracetamol,28
+2024-04-21,Cough Syrup,11
+2024-04-21,Antacid,24
+2024-04-21,Antibiotic,11
+2024-04-21,Vitamin C,17
+2024-04-22,Paracetamol,35
+2024-04-22,Cough Syrup,16
+2024-04-22,Antacid,35
+2024-04-22,Antibiotic,14
+2024-04-22,Vitamin C,27
+2024-04-23,Paracetamol,39
+2024-04-23,Cough Syrup,15
+2024-04-23,Antacid,32
+2024-04-23,Antibiotic,17
+2024-04-23,Vitamin C,24
+2024-04-24,Paracetamol,28
+2024-04-24,Cough Syrup,15
+2024-04-24,Antacid,36
+2024-04-24,Antibiotic,14
+2024-04-24,Vitamin C,24
+2024-04-25,Paracetamol,28
+2024-04-25,Cough Syrup,18
+2024-04-25,Antacid,41
+2024-04-25,Antibiotic,15
+2024-04-25,Vitamin C,25
+2024-04-26,Paracetamol,24
+2024-04-26,Cough Syrup,12
+2024-04-26,Antacid,34
+2024-04-26,Antibiotic,14
+2024-04-26,Vitamin C,26
+2024-04-27,Paracetamol,37
+2024-04-27,Cough Syrup,10
+2024-04-27,Antacid,25
+2024-04-27,Antibiotic,13
+2024-04-27,Vitamin C,24
+2024-04-28,Paracetamol,24
+2024-04-28,Cough Syrup,13
+2024-04-28,Antacid,36
+2024-04-28,Antibiotic,10
+2024-04-28,Vitamin C,16
+2024-04-29,Paracetamol,33
+2024-04-29,Cough Syrup,14
+2024-04-29,Antacid,39
+2024-04-29,Antibiotic,16
+2024-04-29,Vitamin C,18
+2024-04-30,Paracetamol,38
+2024-04-30,Cough Syrup,14
+2024-04-30,Antacid,41
+2024-04-30,Antibiotic,15
+2024-04-30,Vitamin C,22
+2024-05-01,Paracetamol,38
+2024-05-01,Cough Syrup,16
+2024-05-01,Antacid,37
+2024-05-01,Antibiotic,12
+2024-05-01,Vitamin C,25
+2024-05-02,Paracetamol,30
+2024-05-02,Cough Syrup,15
+2024-05-02,Antacid,28
+2024-05-02,Antibiotic,17
+2024-05-02,Vitamin C,21
+2024-05-03,Paracetamol,29
+2024-05-03,Cough Syrup,16
+2024-05-03,Antacid,36
+2024-05-03,Antibiotic,15
+2024-05-03,Vitamin C,29
+2024-05-04,Paracetamol,27
+2024-05-04,Cough Syrup,12
+2024-05-04,Antacid,30
+2024-05-04,Antibiotic,12
+2024-05-04,Vitamin C,21
+2024-05-05,Paracetamol,27
+2024-05-05,Cough Syrup,11
+2024-05-05,Antacid,34
+2024-05-05,Antibiotic,11
+2024-05-05,Vitamin C,13
+2024-05-06,Paracetamol,44
+2024-05-06,Cough Syrup,20
+2024-05-06,Antacid,33
+2024-05-06,Antibiotic,12
+2024-05-06,Vitamin C,23
+2024-05-07,Paracetamol,34
+2024-05-07,Cough Syrup,14
+2024-05-07,Antacid,29
+2024-05-07,Antibiotic,17
+2024-05-07,Vitamin C,25
+2024-05-08,Paracetamol,28
+2024-05-08,Cough Syrup,16
+2024-05-08,Antacid,45
+2024-05-08,Antibiotic,16
+2024-05-08,Vitamin C,23
+2024-05-09,Paracetamol,35
+2024-05-09,Cough Syrup,16
+2024-05-09,Antacid,26
+2024-05-09,Antibiotic,16
+2024-05-09,Vitamin C,22
+2024-05-10,Paracetamol,45
+2024-05-10,Cough Syrup,15
+2024-05-10,Antacid,43
+2024-05-10,Antibiotic,13
+2024-05-10,Vitamin C,26
+2024-05-11,Paracetamol,30
+2024-05-11,Cough Syrup,11
+2024-05-11,Antacid,29
+2024-05-11,Antibiotic,15
+2024-05-11,Vitamin C,19
+2024-05-12,Paracetamol,22
+2024-05-12,Cough Syrup,12
+2024-05-12,Antacid,25
+2024-05-12,Antibiotic,12
+2024-05-12,Vitamin C,19
+2024-05-13,Paracetamol,27
+2024-05-13,Cough Syrup,12
+2024-05-13,Antacid,37
+2024-05-13,Antibiotic,15
+2024-05-13,Vitamin C,15
+2024-05-14,Paracetamol,39
+2024-05-14,Cough Syrup,15
+2024-05-14,Antacid,31
+2024-05-14,Antibiotic,13
+2024-05-14,Vitamin C,26
+2024-05-15,Paracetamol,37
+2024-05-15,Cough Syrup,20
+2024-05-15,Antacid,37
+2024-05-15,Antibiotic,17
+2024-05-15,Vitamin C,23
+2024-05-16,Paracetamol,40
+2024-05-16,Cough Syrup,16
+2024-05-16,Antacid,41
+2024-05-16,Antibiotic,15
+2024-05-16,Vitamin C,22
+2024-05-17,Paracetamol,33
+2024-05-17,Cough Syrup,17
+2024-05-17,Antacid,42
+2024-05-17,Antibiotic,15
+2024-05-17,Vitamin C,22
+2024-05-18,Paracetamol,30
+2024-05-18,Cough Syrup,12
+2024-05-18,Antacid,32
+2024-05-18,Antibiotic,9
+2024-05-18,Vitamin C,17
+2024-05-19,Paracetamol,26
+2024-05-19,Cough Syrup,8
+2024-05-19,Antacid,25
+2024-05-19,Antibiotic,11
+2024-05-19,Vitamin C,19
+2024-05-20,Paracetamol,41
+2024-05-20,Cough Syrup,14
+2024-05-20,Antacid,30
+2024-05-20,Antibiotic,16
+2024-05-20,Vitamin C,27
+2024-05-21,Paracetamol,31
+2024-05-21,Cough Syrup,13
+2024-05-21,Antacid,38
+2024-05-21,Antibiotic,15
+2024-05-21,Vitamin C,26
+2024-05-22,Paracetamol,36
+2024-05-22,Cough Syrup,16
+2024-05-22,Antacid,30
+2024-05-22,Antibiotic,16
+2024-05-22,Vitamin C,23
+2024-05-23,Paracetamol,30
+2024-05-23,Cough Syrup,12
+2024-05-23,Antacid,38
+2024-05-23,Antibiotic,15
+2024-05-23,Vitamin C,20
+2024-05-24,Paracetamol,35
+2024-05-24,Cough Syrup,17
+2024-05-24,Antacid,24
+2024-05-24,Antibiotic,13
+2024-05-24,Vitamin C,21
+2024-05-25,Paracetamol,35
+2024-05-25,Cough Syrup,13
+2024-05-25,Antacid,32
+2024-05-25,Antibiotic,11
+2024-05-25,Vitamin C,16
+2024-05-26,Paracetamol,31
+2024-05-26,Cough Syrup,12
+2024-05-26,Antacid,31
+2024-05-26,Antibiotic,13
+2024-05-26,Vitamin C,20
+2024-05-27,Paracetamol,36
+2024-05-27,Cough Syrup,16
+2024-05-27,Antacid,39
+2024-05-27,Antibiotic,12
+2024-05-27,Vitamin C,16
+2024-05-28,Paracetamol,41
+2024-05-28,Cough Syrup,17
+2024-05-28,Antacid,30
+2024-05-28,Antibiotic,12
+2024-05-28,Vitamin C,24
+2024-05-29,Paracetamol,40
+2024-05-29,Cough Syrup,19
+2024-05-29,Antacid,37
+2024-05-29,Antibiotic,15
+2024-05-29,Vitamin C,21
+2024-05-30,Paracetamol,36
+2024-05-30,Cough Syrup,14
+2024-05-30,Antacid,30
+2024-05-30,Antibiotic,20
+2024-05-30,Vitamin C,30
+2024-05-31,Paracetamol,41
+2024-05-31,Cough Syrup,13
+2024-05-31,Antacid,39
+2024-05-31,Antibiotic,17
+2024-05-31,Vitamin C,25
+2024-06-01,Paracetamol,51
+2024-06-01,Cough Syrup,29
+2024-06-01,Antacid,25
+2024-06-01,Antibiotic,24
+2024-06-01,Vitamin C,27
+2024-06-02,Paracetamol,33
+2024-06-02,Cough Syrup,26
+2024-06-02,Antacid,21
+2024-06-02,Antibiotic,18
+2024-06-02,Vitamin C,32
+2024-06-03,Paracetamol,66
+2024-06-03,Cough Syrup,38
+2024-06-03,Antacid,29
+2024-06-03,Antibiotic,32
+2024-06-03,Vitamin C,31
+2024-06-04,Paracetamol,55
+2024-06-04,Cough Syrup,27
+2024-06-04,Antacid,29
+2024-06-04,Antibiotic,27
+2024-06-04,Vitamin C,26
+2024-06-05,Paracetamol,53
+2024-06-05,Cough Syrup,32
+2024-06-05,Antacid,35
+2024-06-05,Antibiotic,31
+2024-06-05,Vitamin C,31
+2024-06-06,Paracetamol,55
+2024-06-06,Cough Syrup,32
+2024-06-06,Antacid,27
+2024-06-06,Antibiotic,23
+2024-06-06,Vitamin C,31
+2024-06-07,Paracetamol,48
+2024-06-07,Cough Syrup,26
+2024-06-07,Antacid,30
+2024-06-07,Antibiotic,29
+2024-06-07,Vitamin C,23
+2024-06-08,Paracetamol,43
+2024-06-08,Cough Syrup,30
+2024-06-08,Antacid,26
+2024-06-08,Antibiotic,25
+2024-06-08,Vitamin C,26
+2024-06-09,Paracetamol,38
+2024-06-09,Cough Syrup,22
+2024-06-09,Antacid,24
+2024-06-09,Antibiotic,23
+2024-06-09,Vitamin C,30
+2024-06-10,Paracetamol,62
+2024-06-10,Cough Syrup,31
+2024-06-10,Antacid,23
+2024-06-10,Antibiotic,26
+2024-06-10,Vitamin C,32
+2024-06-11,Paracetamol,52
+2024-06-11,Cough Syrup,29
+2024-06-11,Antacid,29
+2024-06-11,Antibiotic,25
+2024-06-11,Vitamin C,28
+2024-06-12,Paracetamol,56
+2024-06-12,Cough Syrup,30
+2024-06-12,Antacid,29
+2024-06-12,Antibiotic,28
+2024-06-12,Vitamin C,26
+2024-06-13,Paracetamol,50
+2024-06-13,Cough Syrup,38
+2024-06-13,Antacid,23
+2024-06-13,Antibiotic,19
+2024-06-13,Vitamin C,23
+2024-06-14,Paracetamol,54
+2024-06-14,Cough Syrup,32
+2024-06-14,Antacid,27
+2024-06-14,Antibiotic,32
+2024-06-14,Vitamin C,20
+2024-06-15,Paracetamol,46
+2024-06-15,Cough Syrup,32
+2024-06-15,Antacid,19
+2024-06-15,Antibiotic,21
+2024-06-15,Vitamin C,23
+2024-06-16,Paracetamol,38
+2024-06-16,Cough Syrup,25
+2024-06-16,Antacid,27
+2024-06-16,Antibiotic,28
+2024-06-16,Vitamin C,24
+2024-06-17,Paracetamol,68
+2024-06-17,Cough Syrup,32
+2024-06-17,Antacid,34
+2024-06-17,Antibiotic,27
+2024-06-17,Vitamin C,32
+2024-06-18,Paracetamol,56
+2024-06-18,Cough Syrup,46
+2024-06-18,Antacid,31
+2024-06-18,Antibiotic,24
+2024-06-18,Vitamin C,35
+2024-06-19,Paracetamol,51
+2024-06-19,Cough Syrup,30
+2024-06-19,Antacid,31
+2024-06-19,Antibiotic,27
+2024-06-19,Vitamin C,32
+2024-06-20,Paracetamol,53
+2024-06-20,Cough Syrup,34
+2024-06-20,Antacid,29
+2024-06-20,Antibiotic,20
+2024-06-20,Vitamin C,34
+2024-06-21,Paracetamol,46
+2024-06-21,Cough Syrup,26
+2024-06-21,Antacid,27
+2024-06-21,Antibiotic,27
+2024-06-21,Vitamin C,28
+2024-06-22,Paracetamol,49
+2024-06-22,Cough Syrup,21
+2024-06-22,Antacid,21
+2024-06-22,Antibiotic,20
+2024-06-22,Vitamin C,25
+2024-06-23,Paracetamol,45
+2024-06-23,Cough Syrup,22
+2024-06-23,Antacid,25
+2024-06-23,Antibiotic,22
+2024-06-23,Vitamin C,19
+2024-06-24,Paracetamol,39
+2024-06-24,Cough Syrup,32
+2024-06-24,Antacid,27
+2024-06-24,Antibiotic,27
+2024-06-24,Vitamin C,31
+2024-06-25,Paracetamol,55
+2024-06-25,Cough Syrup,36
+2024-06-25,Antacid,23
+2024-06-25,Antibiotic,23
+2024-06-25,Vitamin C,26
+2024-06-26,Paracetamol,56
+2024-06-26,Cough Syrup,38
+2024-06-26,Antacid,26
+2024-06-26,Antibiotic,18
+2024-06-26,Vitamin C,24
+2024-06-27,Paracetamol,47
+2024-06-27,Cough Syrup,30
+2024-06-27,Antacid,26
+2024-06-27,Antibiotic,27
+2024-06-27,Vitamin C,30
+2024-06-28,Paracetamol,61
+2024-06-28,Cough Syrup,29
+2024-06-28,Antacid,24
+2024-06-28,Antibiotic,29
+2024-06-28,Vitamin C,24
+2024-06-29,Paracetamol,46
+2024-06-29,Cough Syrup,27
+2024-06-29,Antacid,22
+2024-06-29,Antibiotic,27
+2024-06-29,Vitamin C,23
+2024-06-30,Paracetamol,56
+2024-06-30,Cough Syrup,25
+2024-06-30,Antacid,19
+2024-06-30,Antibiotic,22
+2024-06-30,Vitamin C,22
+2024-07-01,Paracetamol,48
+2024-07-01,Cough Syrup,34
+2024-07-01,Antacid,30
+2024-07-01,Antibiotic,25
+2024-07-01,Vitamin C,36
+2024-07-02,Paracetamol,62
+2024-07-02,Cough Syrup,38
+2024-07-02,Antacid,30
+2024-07-02,Antibiotic,32
+2024-07-02,Vitamin C,23
+2024-07-03,Paracetamol,51
+2024-07-03,Cough Syrup,28
+2024-07-03,Antacid,28
+2024-07-03,Antibiotic,25
+2024-07-03,Vitamin C,30
+2024-07-04,Paracetamol,67
+2024-07-04,Cough Syrup,31
+2024-07-04,Antacid,29
+2024-07-04,Antibiotic,26
+2024-07-04,Vitamin C,32
+2024-07-05,Paracetamol,53
+2024-07-05,Cough Syrup,34
+2024-07-05,Antacid,32
+2024-07-05,Antibiotic,33
+2024-07-05,Vitamin C,33
+2024-07-06,Paracetamol,47
+2024-07-06,Cough Syrup,22
+2024-07-06,Antacid,22
+2024-07-06,Antibiotic,25
+2024-07-06,Vitamin C,29
+2024-07-07,Paracetamol,45
+2024-07-07,Cough Syrup,29
+2024-07-07,Antacid,24
+2024-07-07,Antibiotic,26
+2024-07-07,Vitamin C,27
+2024-07-08,Paracetamol,51
+2024-07-08,Cough Syrup,34
+2024-07-08,Antacid,16
+2024-07-08,Antibiotic,29
+2024-07-08,Vitamin C,15
+2024-07-09,Paracetamol,40
+2024-07-09,Cough Syrup,34
+2024-07-09,Antacid,30
+2024-07-09,Antibiotic,23
+2024-07-09,Vitamin C,28
+2024-07-10,Paracetamol,64
+2024-07-10,Cough Syrup,30
+2024-07-10,Antacid,36
+2024-07-10,Antibiotic,27
+2024-07-10,Vitamin C,33
+2024-07-11,Paracetamol,65
+2024-07-11,Cough Syrup,33
+2024-07-11,Antacid,24
+2024-07-11,Antibiotic,27
+2024-07-11,Vitamin C,31
+2024-07-12,Paracetamol,43
+2024-07-12,Cough Syrup,31
+2024-07-12,Antacid,25
+2024-07-12,Antibiotic,31
+2024-07-12,Vitamin C,31
+2024-07-13,Paracetamol,42
+2024-07-13,Cough Syrup,26
+2024-07-13,Antacid,23
+2024-07-13,Antibiotic,24
+2024-07-13,Vitamin C,22
+2024-07-14,Paracetamol,37
+2024-07-14,Cough Syrup,30
+2024-07-14,Antacid,21
+2024-07-14,Antibiotic,18
+2024-07-14,Vitamin C,27
+2024-07-15,Paracetamol,57
+2024-07-15,Cough Syrup,25
+2024-07-15,Antacid,29
+2024-07-15,Antibiotic,30
+2024-07-15,Vitamin C,33
+2024-07-16,Paracetamol,58
+2024-07-16,Cough Syrup,26
+2024-07-16,Antacid,29
+2024-07-16,Antibiotic,26
+2024-07-16,Vitamin C,29
+2024-07-17,Paracetamol,60
+2024-07-17,Cough Syrup,39
+2024-07-17,Antacid,35
+2024-07-17,Antibiotic,32
+2024-07-17,Vitamin C,31
+2024-07-18,Paracetamol,56
+2024-07-18,Cough Syrup,35
+2024-07-18,Antacid,28
+2024-07-18,Antibiotic,28
+2024-07-18,Vitamin C,35
+2024-07-19,Paracetamol,53
+2024-07-19,Cough Syrup,29
+2024-07-19,Antacid,26
+2024-07-19,Antibiotic,30
+2024-07-19,Vitamin C,31
+2024-07-20,Paracetamol,46
+2024-07-20,Cough Syrup,29
+2024-07-20,Antacid,21
+2024-07-20,Antibiotic,25
+2024-07-20,Vitamin C,27
+2024-07-21,Paracetamol,36
+2024-07-21,Cough Syrup,31
+2024-07-21,Antacid,21
+2024-07-21,Antibiotic,17
+2024-07-21,Vitamin C,22
+2024-07-22,Paracetamol,46
+2024-07-22,Cough Syrup,32
+2024-07-22,Antacid,27
+2024-07-22,Antibiotic,26
+2024-07-22,Vitamin C,34
+2024-07-23,Paracetamol,56
+2024-07-23,Cough Syrup,33
+2024-07-23,Antacid,29
+2024-07-23,Antibiotic,29
+2024-07-23,Vitamin C,22
+2024-07-24,Paracetamol,51
+2024-07-24,Cough Syrup,22
+2024-07-24,Antacid,28
+2024-07-24,Antibiotic,27
+2024-07-24,Vitamin C,36
+2024-07-25,Paracetamol,62
+2024-07-25,Cough Syrup,33
+2024-07-25,Antacid,26
+2024-07-25,Antibiotic,29
+2024-07-25,Vitamin C,29
+2024-07-26,Paracetamol,53
+2024-07-26,Cough Syrup,36
+2024-07-26,Antacid,26
+2024-07-26,Antibiotic,30
+2024-07-26,Vitamin C,34
+2024-07-27,Paracetamol,38
+2024-07-27,Cough Syrup,30
+2024-07-27,Antacid,25
+2024-07-27,Antibiotic,23
+2024-07-27,Vitamin C,23
+2024-07-28,Paracetamol,38
+2024-07-28,Cough Syrup,24
+2024-07-28,Antacid,24
+2024-07-28,Antibiotic,19
+2024-07-28,Vitamin C,27
+2024-07-29,Paracetamol,44
+2024-07-29,Cough Syrup,31
+2024-07-29,Antacid,28
+2024-07-29,Antibiotic,36
+2024-07-29,Vitamin C,25
+2024-07-30,Paracetamol,64
+2024-07-30,Cough Syrup,33
+2024-07-30,Antacid,29
+2024-07-30,Antibiotic,28
+2024-07-30,Vitamin C,33
+2024-07-31,Paracetamol,52
+2024-07-31,Cough Syrup,39
+2024-07-31,Antacid,26
+2024-07-31,Antibiotic,31
+2024-07-31,Vitamin C,28
+2024-08-01,Paracetamol,53
+2024-08-01,Cough Syrup,27
+2024-08-01,Antacid,29
+2024-08-01,Antibiotic,33
+2024-08-01,Vitamin C,31
+2024-08-02,Paracetamol,52
+2024-08-02,Cough Syrup,27
+2024-08-02,Antacid,27
+2024-08-02,Antibiotic,21
+2024-08-02,Vitamin C,27
+2024-08-03,Paracetamol,45
+2024-08-03,Cough Syrup,31
+2024-08-03,Antacid,32
+2024-08-03,Antibiotic,20
+2024-08-03,Vitamin C,31
+2024-08-04,Paracetamol,45
+2024-08-04,Cough Syrup,26
+2024-08-04,Antacid,24
+2024-08-04,Antibiotic,22
+2024-08-04,Vitamin C,26
+2024-08-05,Paracetamol,50
+2024-08-05,Cough Syrup,26
+2024-08-05,Antacid,22
+2024-08-05,Antibiotic,30
+2024-08-05,Vitamin C,30
+2024-08-06,Paracetamol,49
+2024-08-06,Cough Syrup,32
+2024-08-06,Antacid,31
+2024-08-06,Antibiotic,28
+2024-08-06,Vitamin C,28
+2024-08-07,Paracetamol,63
+2024-08-07,Cough Syrup,39
+2024-08-07,Antacid,30
+2024-08-07,Antibiotic,31
+2024-08-07,Vitamin C,37
+2024-08-08,Paracetamol,62
+2024-08-08,Cough Syrup,35
+2024-08-08,Antacid,30
+2024-08-08,Antibiotic,29
+2024-08-08,Vitamin C,26
+2024-08-09,Paracetamol,59
+2024-08-09,Cough Syrup,26
+2024-08-09,Antacid,25
+2024-08-09,Antibiotic,32
+2024-08-09,Vitamin C,35
+2024-08-10,Paracetamol,53
+2024-08-10,Cough Syrup,25
+2024-08-10,Antacid,19
+2024-08-10,Antibiotic,21
+2024-08-10,Vitamin C,26
+2024-08-11,Paracetamol,44
+2024-08-11,Cough Syrup,30
+2024-08-11,Antacid,21
+2024-08-11,Antibiotic,23
+2024-08-11,Vitamin C,22
+2024-08-12,Paracetamol,57
+2024-08-12,Cough Syrup,32
+2024-08-12,Antacid,25
+2024-08-12,Antibiotic,26
+2024-08-12,Vitamin C,30
+2024-08-13,Paracetamol,51
+2024-08-13,Cough Syrup,40
+2024-08-13,Antacid,27
+2024-08-13,Antibiotic,26
+2024-08-13,Vitamin C,22
+2024-08-14,Paracetamol,47
+2024-08-14,Cough Syrup,31
+2024-08-14,Antacid,25
+2024-08-14,Antibiotic,32
+2024-08-14,Vitamin C,30
+2024-08-15,Paracetamol,63
+2024-08-15,Cough Syrup,32
+2024-08-15,Antacid,28
+2024-08-15,Antibiotic,27
+2024-08-15,Vitamin C,31
+2024-08-16,Paracetamol,66
+2024-08-16,Cough Syrup,22
+2024-08-16,Antacid,20
+2024-08-16,Antibiotic,25
+2024-08-16,Vitamin C,31
+2024-08-17,Paracetamol,48
+2024-08-17,Cough Syrup,28
+2024-08-17,Antacid,21
+2024-08-17,Antibiotic,25
+2024-08-17,Vitamin C,29
+2024-08-18,Paracetamol,45
+2024-08-18,Cough Syrup,30
+2024-08-18,Antacid,23
+2024-08-18,Antibiotic,20
+2024-08-18,Vitamin C,28
+2024-08-19,Paracetamol,54
+2024-08-19,Cough Syrup,32
+2024-08-19,Antacid,33
+2024-08-19,Antibiotic,18
+2024-08-19,Vitamin C,25
+2024-08-20,Paracetamol,44
+2024-08-20,Cough Syrup,30
+2024-08-20,Antacid,27
+2024-08-20,Antibiotic,21
+2024-08-20,Vitamin C,27
+2024-08-21,Paracetamol,47
+2024-08-21,Cough Syrup,43
+2024-08-21,Antacid,35
+2024-08-21,Antibiotic,26
+2024-08-21,Vitamin C,30
+2024-08-22,Paracetamol,45
+2024-08-22,Cough Syrup,23
+2024-08-22,Antacid,27
+2024-08-22,Antibiotic,23
+2024-08-22,Vitamin C,31
+2024-08-23,Paracetamol,41
+2024-08-23,Cough Syrup,29
+2024-08-23,Antacid,28
+2024-08-23,Antibiotic,29
+2024-08-23,Vitamin C,33
+2024-08-24,Paracetamol,36
+2024-08-24,Cough Syrup,29
+2024-08-24,Antacid,20
+2024-08-24,Antibiotic,24
+2024-08-24,Vitamin C,25
+2024-08-25,Paracetamol,35
+2024-08-25,Cough Syrup,25
+2024-08-25,Antacid,24
+2024-08-25,Antibiotic,24
+2024-08-25,Vitamin C,25
+2024-08-26,Paracetamol,65
+2024-08-26,Cough Syrup,37
+2024-08-26,Antacid,27
+2024-08-26,Antibiotic,30
+2024-08-26,Vitamin C,40
+2024-08-27,Paracetamol,68
+2024-08-27,Cough Syrup,27
+2024-08-27,Antacid,24
+2024-08-27,Antibiotic,33
+2024-08-27,Vitamin C,27
+2024-08-28,Paracetamol,43
+2024-08-28,Cough Syrup,30
+2024-08-28,Antacid,29
+2024-08-28,Antibiotic,27
+2024-08-28,Vitamin C,28
+2024-08-29,Paracetamol,48
+2024-08-29,Cough Syrup,29
+2024-08-29,Antacid,24
+2024-08-29,Antibiotic,36
+2024-08-29,Vitamin C,32
+2024-08-30,Paracetamol,60
+2024-08-30,Cough Syrup,30
+2024-08-30,Antacid,27
+2024-08-30,Antibiotic,24
+2024-08-30,Vitamin C,20
+2024-08-31,Paracetamol,35
+2024-08-31,Cough Syrup,20
+2024-08-31,Antacid,15
+2024-08-31,Antibiotic,18
+2024-08-31,Vitamin C,30
+2024-09-01,Paracetamol,43
+2024-09-01,Cough Syrup,31
+2024-09-01,Antacid,24
+2024-09-01,Antibiotic,25
+2024-09-01,Vitamin C,22
+2024-09-02,Paracetamol,57
+2024-09-02,Cough Syrup,35
+2024-09-02,Antacid,25
+2024-09-02,Antibiotic,29
+2024-09-02,Vitamin C,34
+2024-09-03,Paracetamol,49
+2024-09-03,Cough Syrup,27
+2024-09-03,Antacid,23
+2024-09-03,Antibiotic,27
+2024-09-03,Vitamin C,33
+2024-09-04,Paracetamol,47
+2024-09-04,Cough Syrup,32
+2024-09-04,Antacid,30
+2024-09-04,Antibiotic,29
+2024-09-04,Vitamin C,38
+2024-09-05,Paracetamol,63
+2024-09-05,Cough Syrup,28
+2024-09-05,Antacid,34
+2024-09-05,Antibiotic,25
+2024-09-05,Vitamin C,36
+2024-09-06,Paracetamol,54
+2024-09-06,Cough Syrup,30
+2024-09-06,Antacid,21
+2024-09-06,Antibiotic,26
+2024-09-06,Vitamin C,24
+2024-09-07,Paracetamol,50
+2024-09-07,Cough Syrup,32
+2024-09-07,Antacid,20
+2024-09-07,Antibiotic,23
+2024-09-07,Vitamin C,23
+2024-09-08,Paracetamol,40
+2024-09-08,Cough Syrup,29
+2024-09-08,Antacid,22
+2024-09-08,Antibiotic,28
+2024-09-08,Vitamin C,24
+2024-09-09,Paracetamol,61
+2024-09-09,Cough Syrup,32
+2024-09-09,Antacid,31
+2024-09-09,Antibiotic,25
+2024-09-09,Vitamin C,31
+2024-09-10,Paracetamol,52
+2024-09-10,Cough Syrup,28
+2024-09-10,Antacid,30
+2024-09-10,Antibiotic,30
+2024-09-10,Vitamin C,34
+2024-09-11,Paracetamol,65
+2024-09-11,Cough Syrup,39
+2024-09-11,Antacid,26
+2024-09-11,Antibiotic,29
+2024-09-11,Vitamin C,28
+2024-09-12,Paracetamol,54
+2024-09-12,Cough Syrup,29
+2024-09-12,Antacid,34
+2024-09-12,Antibiotic,29
+2024-09-12,Vitamin C,30
+2024-09-13,Paracetamol,62
+2024-09-13,Cough Syrup,22
+2024-09-13,Antacid,20
+2024-09-13,Antibiotic,30
+2024-09-13,Vitamin C,31
+2024-09-14,Paracetamol,45
+2024-09-14,Cough Syrup,21
+2024-09-14,Antacid,23
+2024-09-14,Antibiotic,28
+2024-09-14,Vitamin C,28
+2024-09-15,Paracetamol,45
+2024-09-15,Cough Syrup,25
+2024-09-15,Antacid,21
+2024-09-15,Antibiotic,16
+2024-09-15,Vitamin C,26
+2024-09-16,Paracetamol,60
+2024-09-16,Cough Syrup,25
+2024-09-16,Antacid,25
+2024-09-16,Antibiotic,23
+2024-09-16,Vitamin C,27
+2024-09-17,Paracetamol,54
+2024-09-17,Cough Syrup,23
+2024-09-17,Antacid,30
+2024-09-17,Antibiotic,30
+2024-09-17,Vitamin C,30
+2024-09-18,Paracetamol,35
+2024-09-18,Cough Syrup,28
+2024-09-18,Antacid,32
+2024-09-18,Antibiotic,17
+2024-09-18,Vitamin C,30
+2024-09-19,Paracetamol,45
+2024-09-19,Cough Syrup,36
+2024-09-19,Antacid,25
+2024-09-19,Antibiotic,29
+2024-09-19,Vitamin C,34
+2024-09-20,Paracetamol,67
+2024-09-20,Cough Syrup,31
+2024-09-20,Antacid,29
+2024-09-20,Antibiotic,22
+2024-09-20,Vitamin C,36
+2024-09-21,Paracetamol,39
+2024-09-21,Cough Syrup,24
+2024-09-21,Antacid,23
+2024-09-21,Antibiotic,17
+2024-09-21,Vitamin C,26
+2024-09-22,Paracetamol,50
+2024-09-22,Cough Syrup,27
+2024-09-22,Antacid,18
+2024-09-22,Antibiotic,22
+2024-09-22,Vitamin C,28
+2024-09-23,Paracetamol,39
+2024-09-23,Cough Syrup,27
+2024-09-23,Antacid,31
+2024-09-23,Antibiotic,28
+2024-09-23,Vitamin C,33
+2024-09-24,Paracetamol,67
+2024-09-24,Cough Syrup,34
+2024-09-24,Antacid,30
+2024-09-24,Antibiotic,37
+2024-09-24,Vitamin C,30
+2024-09-25,Paracetamol,47
+2024-09-25,Cough Syrup,34
+2024-09-25,Antacid,29
+2024-09-25,Antibiotic,25
+2024-09-25,Vitamin C,27
+2024-09-26,Paracetamol,71
+2024-09-26,Cough Syrup,33
+2024-09-26,Antacid,25
+2024-09-26,Antibiotic,31
+2024-09-26,Vitamin C,31
+2024-09-27,Paracetamol,51
+2024-09-27,Cough Syrup,35
+2024-09-27,Antacid,23
+2024-09-27,Antibiotic,28
+2024-09-27,Vitamin C,40
+2024-09-28,Paracetamol,46
+2024-09-28,Cough Syrup,25
+2024-09-28,Antacid,21
+2024-09-28,Antibiotic,21
+2024-09-28,Vitamin C,25
+2024-09-29,Paracetamol,41
+2024-09-29,Cough Syrup,30
+2024-09-29,Antacid,17
+2024-09-29,Antibiotic,25
+2024-09-29,Vitamin C,24
+2024-09-30,Paracetamol,56
+2024-09-30,Cough Syrup,27
+2024-09-30,Antacid,33
+2024-09-30,Antibiotic,32
+2024-09-30,Vitamin C,35
+2024-10-01,Paracetamol,31
+2024-10-01,Cough Syrup,27
+2024-10-01,Antacid,34
+2024-10-01,Antibiotic,15
+2024-10-01,Vitamin C,26
+2024-10-02,Paracetamol,42
+2024-10-02,Cough Syrup,26
+2024-10-02,Antacid,33
+2024-10-02,Antibiotic,19
+2024-10-02,Vitamin C,32
+2024-10-03,Paracetamol,46
+2024-10-03,Cough Syrup,14
+2024-10-03,Antacid,31
+2024-10-03,Antibiotic,18
+2024-10-03,Vitamin C,20
+2024-10-04,Paracetamol,40
+2024-10-04,Cough Syrup,28
+2024-10-04,Antacid,27
+2024-10-04,Antibiotic,20
+2024-10-04,Vitamin C,23
+2024-10-05,Paracetamol,29
+2024-10-05,Cough Syrup,24
+2024-10-05,Antacid,24
+2024-10-05,Antibiotic,16
+2024-10-05,Vitamin C,16
+2024-10-06,Paracetamol,41
+2024-10-06,Cough Syrup,21
+2024-10-06,Antacid,26
+2024-10-06,Antibiotic,17
+2024-10-06,Vitamin C,17
+2024-10-07,Paracetamol,46
+2024-10-07,Cough Syrup,23
+2024-10-07,Antacid,31
+2024-10-07,Antibiotic,17
+2024-10-07,Vitamin C,24
+2024-10-08,Paracetamol,43
+2024-10-08,Cough Syrup,25
+2024-10-08,Antacid,35
+2024-10-08,Antibiotic,19
+2024-10-08,Vitamin C,28
+2024-10-09,Paracetamol,37
+2024-10-09,Cough Syrup,32
+2024-10-09,Antacid,25
+2024-10-09,Antibiotic,22
+2024-10-09,Vitamin C,31
+2024-10-10,Paracetamol,35
+2024-10-10,Cough Syrup,32
+2024-10-10,Antacid,36
+2024-10-10,Antibiotic,21
+2024-10-10,Vitamin C,26
+2024-10-11,Paracetamol,38
+2024-10-11,Cough Syrup,23
+2024-10-11,Antacid,34
+2024-10-11,Antibiotic,22
+2024-10-11,Vitamin C,27
+2024-10-12,Paracetamol,28
+2024-10-12,Cough Syrup,22
+2024-10-12,Antacid,30
+2024-10-12,Antibiotic,17
+2024-10-12,Vitamin C,24
+2024-10-13,Paracetamol,31
+2024-10-13,Cough Syrup,17
+2024-10-13,Antacid,23
+2024-10-13,Antibiotic,12
+2024-10-13,Vitamin C,22
+2024-10-14,Paracetamol,39
+2024-10-14,Cough Syrup,23
+2024-10-14,Antacid,19
+2024-10-14,Antibiotic,15
+2024-10-14,Vitamin C,30
+2024-10-15,Paracetamol,36
+2024-10-15,Cough Syrup,25
+2024-10-15,Antacid,26
+2024-10-15,Antibiotic,22
+2024-10-15,Vitamin C,26
+2024-10-16,Paracetamol,41
+2024-10-16,Cough Syrup,32
+2024-10-16,Antacid,39
+2024-10-16,Antibiotic,18
+2024-10-16,Vitamin C,24
+2024-10-17,Paracetamol,38
+2024-10-17,Cough Syrup,26
+2024-10-17,Antacid,32
+2024-10-17,Antibiotic,18
+2024-10-17,Vitamin C,32
+2024-10-18,Paracetamol,39
+2024-10-18,Cough Syrup,32
+2024-10-18,Antacid,32
+2024-10-18,Antibiotic,23
+2024-10-18,Vitamin C,28
+2024-10-19,Paracetamol,37
+2024-10-19,Cough Syrup,18
+2024-10-19,Antacid,23
+2024-10-19,Antibiotic,16
+2024-10-19,Vitamin C,24
+2024-10-20,Paracetamol,32
+2024-10-20,Cough Syrup,16
+2024-10-20,Antacid,21
+2024-10-20,Antibiotic,12
+2024-10-20,Vitamin C,16
+2024-10-21,Paracetamol,40
+2024-10-21,Cough Syrup,28
+2024-10-21,Antacid,32
+2024-10-21,Antibiotic,13
+2024-10-21,Vitamin C,26
+2024-10-22,Paracetamol,39
+2024-10-22,Cough Syrup,31
+2024-10-22,Antacid,25
+2024-10-22,Antibiotic,18
+2024-10-22,Vitamin C,32
+2024-10-23,Paracetamol,42
+2024-10-23,Cough Syrup,26
+2024-10-23,Antacid,33
+2024-10-23,Antibiotic,20
+2024-10-23,Vitamin C,29
+2024-10-24,Paracetamol,35
+2024-10-24,Cough Syrup,27
+2024-10-24,Antacid,26
+2024-10-24,Antibiotic,20
+2024-10-24,Vitamin C,27
+2024-10-25,Paracetamol,36
+2024-10-25,Cough Syrup,24
+2024-10-25,Antacid,29
+2024-10-25,Antibiotic,16
+2024-10-25,Vitamin C,25
+2024-10-26,Paracetamol,27
+2024-10-26,Cough Syrup,21
+2024-10-26,Antacid,22
+2024-10-26,Antibiotic,17
+2024-10-26,Vitamin C,18
+2024-10-27,Paracetamol,30
+2024-10-27,Cough Syrup,18
+2024-10-27,Antacid,31
+2024-10-27,Antibiotic,16
+2024-10-27,Vitamin C,21
+2024-10-28,Paracetamol,42
+2024-10-28,Cough Syrup,17
+2024-10-28,Antacid,32
+2024-10-28,Antibiotic,24
+2024-10-28,Vitamin C,27
+2024-10-29,Paracetamol,40
+2024-10-29,Cough Syrup,26
+2024-10-29,Antacid,36
+2024-10-29,Antibiotic,13
+2024-10-29,Vitamin C,20
+2024-10-30,Paracetamol,41
+2024-10-30,Cough Syrup,22
+2024-10-30,Antacid,38
+2024-10-30,Antibiotic,18
+2024-10-30,Vitamin C,19
+2024-10-31,Paracetamol,33
+2024-10-31,Cough Syrup,15
+2024-10-31,Antacid,31
+2024-10-31,Antibiotic,18
+2024-10-31,Vitamin C,25
+2024-11-01,Paracetamol,45
+2024-11-01,Cough Syrup,28
+2024-11-01,Antacid,31
+2024-11-01,Antibiotic,13
+2024-11-01,Vitamin C,28
+2024-11-02,Paracetamol,35
+2024-11-02,Cough Syrup,20
+2024-11-02,Antacid,30
+2024-11-02,Antibiotic,13
+2024-11-02,Vitamin C,27
+2024-11-03,Paracetamol,28
+2024-11-03,Cough Syrup,22
+2024-11-03,Antacid,20
+2024-11-03,Antibiotic,13
+2024-11-03,Vitamin C,26
+2024-11-04,Paracetamol,38
+2024-11-04,Cough Syrup,27
+2024-11-04,Antacid,33
+2024-11-04,Antibiotic,18
+2024-11-04,Vitamin C,31
+2024-11-05,Paracetamol,38
+2024-11-05,Cough Syrup,18
+2024-11-05,Antacid,28
+2024-11-05,Antibiotic,20
+2024-11-05,Vitamin C,28
+2024-11-06,Paracetamol,31
+2024-11-06,Cough Syrup,22
+2024-11-06,Antacid,29
+2024-11-06,Antibiotic,18
+2024-11-06,Vitamin C,21
+2024-11-07,Paracetamol,36
+2024-11-07,Cough Syrup,22
+2024-11-07,Antacid,35
+2024-11-07,Antibiotic,21
+2024-11-07,Vitamin C,26
+2024-11-08,Paracetamol,37
+2024-11-08,Cough Syrup,24
+2024-11-08,Antacid,28
+2024-11-08,Antibiotic,16
+2024-11-08,Vitamin C,23
+2024-11-09,Paracetamol,29
+2024-11-09,Cough Syrup,16
+2024-11-09,Antacid,27
+2024-11-09,Antibiotic,17
+2024-11-09,Vitamin C,17
+2024-11-10,Paracetamol,32
+2024-11-10,Cough Syrup,19
+2024-11-10,Antacid,27
+2024-11-10,Antibiotic,15
+2024-11-10,Vitamin C,17
+2024-11-11,Paracetamol,33
+2024-11-11,Cough Syrup,24
+2024-11-11,Antacid,37
+2024-11-11,Antibiotic,13
+2024-11-11,Vitamin C,27
+2024-11-12,Paracetamol,46
+2024-11-12,Cough Syrup,24
+2024-11-12,Antacid,34
+2024-11-12,Antibiotic,17
+2024-11-12,Vitamin C,26
+2024-11-13,Paracetamol,31
+2024-11-13,Cough Syrup,16
+2024-11-13,Antacid,36
+2024-11-13,Antibiotic,16
+2024-11-13,Vitamin C,25
+2024-11-14,Paracetamol,32
+2024-11-14,Cough Syrup,19
+2024-11-14,Antacid,31
+2024-11-14,Antibiotic,17
+2024-11-14,Vitamin C,28
+2024-11-15,Paracetamol,42
+2024-11-15,Cough Syrup,25
+2024-11-15,Antacid,33
+2024-11-15,Antibiotic,23
+2024-11-15,Vitamin C,22
+2024-11-16,Paracetamol,32
+2024-11-16,Cough Syrup,23
+2024-11-16,Antacid,31
+2024-11-16,Antibiotic,12
+2024-11-16,Vitamin C,20
+2024-11-17,Paracetamol,38
+2024-11-17,Cough Syrup,21
+2024-11-17,Antacid,27
+2024-11-17,Antibiotic,15
+2024-11-17,Vitamin C,20
+2024-11-18,Paracetamol,41
+2024-11-18,Cough Syrup,23
+2024-11-18,Antacid,32
+2024-11-18,Antibiotic,19
+2024-11-18,Vitamin C,24
+2024-11-19,Paracetamol,42
+2024-11-19,Cough Syrup,34
+2024-11-19,Antacid,24
+2024-11-19,Antibiotic,20
+2024-11-19,Vitamin C,23
+2024-11-20,Paracetamol,43
+2024-11-20,Cough Syrup,24
+2024-11-20,Antacid,35
+2024-11-20,Antibiotic,22
+2024-11-20,Vitamin C,27
+2024-11-21,Paracetamol,46
+2024-11-21,Cough Syrup,16
+2024-11-21,Antacid,39
+2024-11-21,Antibiotic,20
+2024-11-21,Vitamin C,30
+2024-11-22,Paracetamol,33
+2024-11-22,Cough Syrup,21
+2024-11-22,Antacid,33
+2024-11-22,Antibiotic,19
+2024-11-22,Vitamin C,27
+2024-11-23,Paracetamol,37
+2024-11-23,Cough Syrup,15
+2024-11-23,Antacid,30
+2024-11-23,Antibiotic,15
+2024-11-23,Vitamin C,21
+2024-11-24,Paracetamol,26
+2024-11-24,Cough Syrup,21
+2024-11-24,Antacid,17
+2024-11-24,Antibiotic,17
+2024-11-24,Vitamin C,17
+2024-11-25,Paracetamol,40
+2024-11-25,Cough Syrup,24
+2024-11-25,Antacid,37
+2024-11-25,Antibiotic,18
+2024-11-25,Vitamin C,24
+2024-11-26,Paracetamol,37
+2024-11-26,Cough Syrup,28
+2024-11-26,Antacid,34
+2024-11-26,Antibiotic,18
+2024-11-26,Vitamin C,25
+2024-11-27,Paracetamol,31
+2024-11-27,Cough Syrup,25
+2024-11-27,Antacid,24
+2024-11-27,Antibiotic,21
+2024-11-27,Vitamin C,27
+2024-11-28,Paracetamol,53
+2024-11-28,Cough Syrup,20
+2024-11-28,Antacid,32
+2024-11-28,Antibiotic,23
+2024-11-28,Vitamin C,31
+2024-11-29,Paracetamol,36
+2024-11-29,Cough Syrup,25
+2024-11-29,Antacid,32
+2024-11-29,Antibiotic,19
+2024-11-29,Vitamin C,24
+2024-11-30,Paracetamol,32
+2024-11-30,Cough Syrup,15
+2024-11-30,Antacid,27
+2024-11-30,Antibiotic,16
+2024-11-30,Vitamin C,21
+2024-12-01,Paracetamol,31
+2024-12-01,Cough Syrup,35
+2024-12-01,Antacid,25
+2024-12-01,Antibiotic,16
+2024-12-01,Vitamin C,28
+2024-12-02,Paracetamol,39
+2024-12-02,Cough Syrup,32
+2024-12-02,Antacid,27
+2024-12-02,Antibiotic,26
+2024-12-02,Vitamin C,33
+2024-12-03,Paracetamol,54
+2024-12-03,Cough Syrup,35
+2024-12-03,Antacid,30
+2024-12-03,Antibiotic,22
+2024-12-03,Vitamin C,41
+2024-12-04,Paracetamol,46
+2024-12-04,Cough Syrup,29
+2024-12-04,Antacid,23
+2024-12-04,Antibiotic,21
+2024-12-04,Vitamin C,30
+2024-12-05,Paracetamol,52
+2024-12-05,Cough Syrup,35
+2024-12-05,Antacid,39
+2024-12-05,Antibiotic,17
+2024-12-05,Vitamin C,37
+2024-12-06,Paracetamol,42
+2024-12-06,Cough Syrup,35
+2024-12-06,Antacid,30
+2024-12-06,Antibiotic,15
+2024-12-06,Vitamin C,37
+2024-12-07,Paracetamol,51
+2024-12-07,Cough Syrup,29
+2024-12-07,Antacid,25
+2024-12-07,Antibiotic,21
+2024-12-07,Vitamin C,29
+2024-12-08,Paracetamol,37
+2024-12-08,Cough Syrup,21
+2024-12-08,Antacid,26
+2024-12-08,Antibiotic,18
+2024-12-08,Vitamin C,25
+2024-12-09,Paracetamol,50
+2024-12-09,Cough Syrup,35
+2024-12-09,Antacid,27
+2024-12-09,Antibiotic,24
+2024-12-09,Vitamin C,29
+2024-12-10,Paracetamol,57
+2024-12-10,Cough Syrup,30
+2024-12-10,Antacid,26
+2024-12-10,Antibiotic,29
+2024-12-10,Vitamin C,42
+2024-12-11,Paracetamol,50
+2024-12-11,Cough Syrup,33
+2024-12-11,Antacid,27
+2024-12-11,Antibiotic,23
+2024-12-11,Vitamin C,36
+2024-12-12,Paracetamol,49
+2024-12-12,Cough Syrup,38
+2024-12-12,Antacid,28
+2024-12-12,Antibiotic,18
+2024-12-12,Vitamin C,34
+2024-12-13,Paracetamol,56
+2024-12-13,Cough Syrup,31
+2024-12-13,Antacid,28
+2024-12-13,Antibiotic,20
+2024-12-13,Vitamin C,37
+2024-12-14,Paracetamol,38
+2024-12-14,Cough Syrup,37
+2024-12-14,Antacid,25
+2024-12-14,Antibiotic,15
+2024-12-14,Vitamin C,32
+2024-12-15,Paracetamol,36
+2024-12-15,Cough Syrup,28
+2024-12-15,Antacid,25
+2024-12-15,Antibiotic,17
+2024-12-15,Vitamin C,33
+2024-12-16,Paracetamol,44
+2024-12-16,Cough Syrup,34
+2024-12-16,Antacid,26
+2024-12-16,Antibiotic,21
+2024-12-16,Vitamin C,42
+2024-12-17,Paracetamol,54
+2024-12-17,Cough Syrup,47
+2024-12-17,Antacid,38
+2024-12-17,Antibiotic,19
+2024-12-17,Vitamin C,37
+2024-12-18,Paracetamol,41
+2024-12-18,Cough Syrup,34
+2024-12-18,Antacid,27
+2024-12-18,Antibiotic,19
+2024-12-18,Vitamin C,31
+2024-12-19,Paracetamol,48
+2024-12-19,Cough Syrup,31
+2024-12-19,Antacid,33
+2024-12-19,Antibiotic,20
+2024-12-19,Vitamin C,50
+2024-12-20,Paracetamol,46
+2024-12-20,Cough Syrup,38
+2024-12-20,Antacid,24
+2024-12-20,Antibiotic,28
+2024-12-20,Vitamin C,42
+2024-12-21,Paracetamol,42
+2024-12-21,Cough Syrup,25
+2024-12-21,Antacid,25
+2024-12-21,Antibiotic,15
+2024-12-21,Vitamin C,36
+2024-12-22,Paracetamol,45
+2024-12-22,Cough Syrup,31
+2024-12-22,Antacid,16
+2024-12-22,Antibiotic,16
+2024-12-22,Vitamin C,32
+2024-12-23,Paracetamol,58
+2024-12-23,Cough Syrup,44
+2024-12-23,Antacid,23
+2024-12-23,Antibiotic,23
+2024-12-23,Vitamin C,41
+2024-12-24,Paracetamol,38
+2024-12-24,Cough Syrup,38
+2024-12-24,Antacid,30
+2024-12-24,Antibiotic,22
+2024-12-24,Vitamin C,27
+2024-12-25,Paracetamol,47
+2024-12-25,Cough Syrup,36
+2024-12-25,Antacid,29
+2024-12-25,Antibiotic,21
+2024-12-25,Vitamin C,34
+2024-12-26,Paracetamol,49
+2024-12-26,Cough Syrup,40
+2024-12-26,Antacid,28
+2024-12-26,Antibiotic,21
+2024-12-26,Vitamin C,37
+2024-12-27,Paracetamol,36
+2024-12-27,Cough Syrup,40
+2024-12-27,Antacid,29
+2024-12-27,Antibiotic,23
+2024-12-27,Vitamin C,41
+2024-12-28,Paracetamol,29
+2024-12-28,Cough Syrup,22
+2024-12-28,Antacid,25
+2024-12-28,Antibiotic,18
+2024-12-28,Vitamin C,30
+2024-12-29,Paracetamol,38
+2024-12-29,Cough Syrup,34
+2024-12-29,Antacid,27
+2024-12-29,Antibiotic,20
+2024-12-29,Vitamin C,28
+2024-12-30,Paracetamol,35
+2024-12-30,Cough Syrup,42
+2024-12-30,Antacid,34
+2024-12-30,Antibiotic,24
+2024-12-30,Vitamin C,32
+2024-12-31,Paracetamol,54
+2024-12-31,Cough Syrup,42
+2024-12-31,Antacid,35
+2024-12-31,Antibiotic,20
+2024-12-31,Vitamin C,35
+2025-01-01,Paracetamol,55
+2025-01-01,Cough Syrup,38
+2025-01-01,Antacid,25
+2025-01-01,Antibiotic,24
+2025-01-01,Vitamin C,39
+2025-01-02,Paracetamol,50
+2025-01-02,Cough Syrup,39
+2025-01-02,Antacid,28
+2025-01-02,Antibiotic,27
+2025-01-02,Vitamin C,32
+2025-01-03,Paracetamol,45
+2025-01-03,Cough Syrup,38
+2025-01-03,Antacid,33
+2025-01-03,Antibiotic,18
+2025-01-03,Vitamin C,30
+2025-01-04,Paracetamol,29
+2025-01-04,Cough Syrup,31
+2025-01-04,Antacid,20
+2025-01-04,Antibiotic,17
+2025-01-04,Vitamin C,32
+2025-01-05,Paracetamol,37
+2025-01-05,Cough Syrup,32
+2025-01-05,Antacid,23
+2025-01-05,Antibiotic,20
+2025-01-05,Vitamin C,32
+2025-01-06,Paracetamol,45
+2025-01-06,Cough Syrup,37
+2025-01-06,Antacid,33
+2025-01-06,Antibiotic,24
+2025-01-06,Vitamin C,29
+2025-01-07,Paracetamol,54
+2025-01-07,Cough Syrup,32
+2025-01-07,Antacid,35
+2025-01-07,Antibiotic,26
+2025-01-07,Vitamin C,38
+2025-01-08,Paracetamol,50
+2025-01-08,Cough Syrup,37
+2025-01-08,Antacid,32
+2025-01-08,Antibiotic,21
+2025-01-08,Vitamin C,37
+2025-01-09,Paracetamol,55
+2025-01-09,Cough Syrup,35
+2025-01-09,Antacid,27
+2025-01-09,Antibiotic,19
+2025-01-09,Vitamin C,31
+2025-01-10,Paracetamol,37
+2025-01-10,Cough Syrup,42
+2025-01-10,Antacid,36
+2025-01-10,Antibiotic,27
+2025-01-10,Vitamin C,28
+2025-01-11,Paracetamol,44
+2025-01-11,Cough Syrup,37
+2025-01-11,Antacid,22
+2025-01-11,Antibiotic,19
+2025-01-11,Vitamin C,21
+2025-01-12,Paracetamol,42
+2025-01-12,Cough Syrup,26
+2025-01-12,Antacid,24
+2025-01-12,Antibiotic,14
+2025-01-12,Vitamin C,32
+2025-01-13,Paracetamol,56
+2025-01-13,Cough Syrup,34
+2025-01-13,Antacid,24
+2025-01-13,Antibiotic,16
+2025-01-13,Vitamin C,35
+2025-01-14,Paracetamol,45
+2025-01-14,Cough Syrup,30
+2025-01-14,Antacid,31
+2025-01-14,Antibiotic,21
+2025-01-14,Vitamin C,31
+2025-01-15,Paracetamol,46
+2025-01-15,Cough Syrup,43
+2025-01-15,Antacid,32
+2025-01-15,Antibiotic,22
+2025-01-15,Vitamin C,39
+2025-01-16,Paracetamol,41
+2025-01-16,Cough Syrup,38
+2025-01-16,Antacid,30
+2025-01-16,Antibiotic,21
+2025-01-16,Vitamin C,38
+2025-01-17,Paracetamol,44
+2025-01-17,Cough Syrup,40
+2025-01-17,Antacid,31
+2025-01-17,Antibiotic,13
+2025-01-17,Vitamin C,42
+2025-01-18,Paracetamol,23
+2025-01-18,Cough Syrup,28
+2025-01-18,Antacid,27
+2025-01-18,Antibiotic,18
+2025-01-18,Vitamin C,24
+2025-01-19,Paracetamol,34
+2025-01-19,Cough Syrup,35
+2025-01-19,Antacid,17
+2025-01-19,Antibiotic,21
+2025-01-19,Vitamin C,29
+2025-01-20,Paracetamol,41
+2025-01-20,Cough Syrup,35
+2025-01-20,Antacid,25
+2025-01-20,Antibiotic,25
+2025-01-20,Vitamin C,40
+2025-01-21,Paracetamol,38
+2025-01-21,Cough Syrup,36
+2025-01-21,Antacid,26
+2025-01-21,Antibiotic,27
+2025-01-21,Vitamin C,29
+2025-01-22,Paracetamol,60
+2025-01-22,Cough Syrup,38
+2025-01-22,Antacid,24
+2025-01-22,Antibiotic,20
+2025-01-22,Vitamin C,32
+2025-01-23,Paracetamol,41
+2025-01-23,Cough Syrup,38
+2025-01-23,Antacid,24
+2025-01-23,Antibiotic,16
+2025-01-23,Vitamin C,34
+2025-01-24,Paracetamol,37
+2025-01-24,Cough Syrup,34
+2025-01-24,Antacid,25
+2025-01-24,Antibiotic,20
+2025-01-24,Vitamin C,46
+2025-01-25,Paracetamol,41
+2025-01-25,Cough Syrup,32
+2025-01-25,Antacid,18
+2025-01-25,Antibiotic,17
+2025-01-25,Vitamin C,30
+2025-01-26,Paracetamol,35
+2025-01-26,Cough Syrup,35
+2025-01-26,Antacid,20
+2025-01-26,Antibiotic,18
+2025-01-26,Vitamin C,27
+2025-01-27,Paracetamol,51
+2025-01-27,Cough Syrup,34
+2025-01-27,Antacid,28
+2025-01-27,Antibiotic,22
+2025-01-27,Vitamin C,32
+2025-01-28,Paracetamol,53
+2025-01-28,Cough Syrup,39
+2025-01-28,Antacid,29
+2025-01-28,Antibiotic,21
+2025-01-28,Vitamin C,40
+2025-01-29,Paracetamol,48
+2025-01-29,Cough Syrup,36
+2025-01-29,Antacid,30
+2025-01-29,Antibiotic,28
+2025-01-29,Vitamin C,29
+2025-01-30,Paracetamol,55
+2025-01-30,Cough Syrup,28
+2025-01-30,Antacid,30
+2025-01-30,Antibiotic,27
+2025-01-30,Vitamin C,39
+2025-01-31,Paracetamol,51
+2025-01-31,Cough Syrup,35
+2025-01-31,Antacid,29
+2025-01-31,Antibiotic,22
+2025-01-31,Vitamin C,32
+2025-02-01,Paracetamol,39
+2025-02-01,Cough Syrup,32
+2025-02-01,Antacid,21
+2025-02-01,Antibiotic,16
+2025-02-01,Vitamin C,24
+2025-02-02,Paracetamol,43
+2025-02-02,Cough Syrup,33
+2025-02-02,Antacid,25
+2025-02-02,Antibiotic,21
+2025-02-02,Vitamin C,30
+2025-02-03,Paracetamol,52
+2025-02-03,Cough Syrup,39
+2025-02-03,Antacid,29
+2025-02-03,Antibiotic,21
+2025-02-03,Vitamin C,47
+2025-02-04,Paracetamol,46
+2025-02-04,Cough Syrup,34
+2025-02-04,Antacid,31
+2025-02-04,Antibiotic,23
+2025-02-04,Vitamin C,29
+2025-02-05,Paracetamol,57
+2025-02-05,Cough Syrup,37
+2025-02-05,Antacid,25
+2025-02-05,Antibiotic,26
+2025-02-05,Vitamin C,39
+2025-02-06,Paracetamol,41
+2025-02-06,Cough Syrup,47
+2025-02-06,Antacid,32
+2025-02-06,Antibiotic,22
+2025-02-06,Vitamin C,44
+2025-02-07,Paracetamol,51
+2025-02-07,Cough Syrup,38
+2025-02-07,Antacid,26
+2025-02-07,Antibiotic,24
+2025-02-07,Vitamin C,39
+2025-02-08,Paracetamol,40
+2025-02-08,Cough Syrup,27
+2025-02-08,Antacid,24
+2025-02-08,Antibiotic,18
+2025-02-08,Vitamin C,24
+2025-02-09,Paracetamol,32
+2025-02-09,Cough Syrup,33
+2025-02-09,Antacid,15
+2025-02-09,Antibiotic,19
+2025-02-09,Vitamin C,28
+2025-02-10,Paracetamol,58
+2025-02-10,Cough Syrup,35
+2025-02-10,Antacid,32
+2025-02-10,Antibiotic,21
+2025-02-10,Vitamin C,37
+2025-02-11,Paracetamol,54
+2025-02-11,Cough Syrup,35
+2025-02-11,Antacid,33
+2025-02-11,Antibiotic,19
+2025-02-11,Vitamin C,38
+2025-02-12,Paracetamol,56
+2025-02-12,Cough Syrup,41
+2025-02-12,Antacid,37
+2025-02-12,Antibiotic,20
+2025-02-12,Vitamin C,29
+2025-02-13,Paracetamol,43
+2025-02-13,Cough Syrup,41
+2025-02-13,Antacid,31
+2025-02-13,Antibiotic,23
+2025-02-13,Vitamin C,31
+2025-02-14,Paracetamol,55
+2025-02-14,Cough Syrup,31
+2025-02-14,Antacid,34
+2025-02-14,Antibiotic,31
+2025-02-14,Vitamin C,38
+2025-02-15,Paracetamol,44
+2025-02-15,Cough Syrup,29
+2025-02-15,Antacid,18
+2025-02-15,Antibiotic,17
+2025-02-15,Vitamin C,25
+2025-02-16,Paracetamol,32
+2025-02-16,Cough Syrup,38
+2025-02-16,Antacid,25
+2025-02-16,Antibiotic,19
+2025-02-16,Vitamin C,28
+2025-02-17,Paracetamol,48
+2025-02-17,Cough Syrup,43
+2025-02-17,Antacid,29
+2025-02-17,Antibiotic,24
+2025-02-17,Vitamin C,35
+2025-02-18,Paracetamol,47
+2025-02-18,Cough Syrup,30
+2025-02-18,Antacid,21
+2025-02-18,Antibiotic,22
+2025-02-18,Vitamin C,36
+2025-02-19,Paracetamol,41
+2025-02-19,Cough Syrup,38
+2025-02-19,Antacid,29
+2025-02-19,Antibiotic,16
+2025-02-19,Vitamin C,32
+2025-02-20,Paracetamol,52
+2025-02-20,Cough Syrup,40
+2025-02-20,Antacid,24
+2025-02-20,Antibiotic,23
+2025-02-20,Vitamin C,41
+2025-02-21,Paracetamol,55
+2025-02-21,Cough Syrup,37
+2025-02-21,Antacid,27
+2025-02-21,Antibiotic,20
+2025-02-21,Vitamin C,39
+2025-02-22,Paracetamol,41
+2025-02-22,Cough Syrup,34
+2025-02-22,Antacid,24
+2025-02-22,Antibiotic,20
+2025-02-22,Vitamin C,30
+2025-02-23,Paracetamol,45
+2025-02-23,Cough Syrup,35
+2025-02-23,Antacid,21
+2025-02-23,Antibiotic,14
+2025-02-23,Vitamin C,36
+2025-02-24,Paracetamol,51
+2025-02-24,Cough Syrup,29
+2025-02-24,Antacid,26
+2025-02-24,Antibiotic,25
+2025-02-24,Vitamin C,35
+2025-02-25,Paracetamol,46
+2025-02-25,Cough Syrup,45
+2025-02-25,Antacid,25
+2025-02-25,Antibiotic,20
+2025-02-25,Vitamin C,37
+2025-02-26,Paracetamol,52
+2025-02-26,Cough Syrup,40
+2025-02-26,Antacid,33
+2025-02-26,Antibiotic,23
+2025-02-26,Vitamin C,39
+2025-02-27,Paracetamol,48
+2025-02-27,Cough Syrup,38
+2025-02-27,Antacid,30
+2025-02-27,Antibiotic,23
+2025-02-27,Vitamin C,40
+2025-02-28,Paracetamol,53
+2025-02-28,Cough Syrup,38
+2025-02-28,Antacid,26
+2025-02-28,Antibiotic,23
+2025-02-28,Vitamin C,36
+2025-03-01,Paracetamol,30
+2025-03-01,Cough Syrup,16
+2025-03-01,Antacid,26
+2025-03-01,Antibiotic,14
+2025-03-01,Vitamin C,22
+2025-03-02,Paracetamol,29
+2025-03-02,Cough Syrup,16
+2025-03-02,Antacid,27
+2025-03-02,Antibiotic,14
+2025-03-02,Vitamin C,17
+2025-03-03,Paracetamol,34
+2025-03-03,Cough Syrup,15
+2025-03-03,Antacid,39
+2025-03-03,Antibiotic,17
+2025-03-03,Vitamin C,28
+2025-03-04,Paracetamol,35
+2025-03-04,Cough Syrup,14
+2025-03-04,Antacid,48
+2025-03-04,Antibiotic,17
+2025-03-04,Vitamin C,21
+2025-03-05,Paracetamol,32
+2025-03-05,Cough Syrup,13
+2025-03-05,Antacid,40
+2025-03-05,Antibiotic,15
+2025-03-05,Vitamin C,24
+2025-03-06,Paracetamol,35
+2025-03-06,Cough Syrup,16
+2025-03-06,Antacid,31
+2025-03-06,Antibiotic,14
+2025-03-06,Vitamin C,24
+2025-03-07,Paracetamol,39
+2025-03-07,Cough Syrup,16
+2025-03-07,Antacid,31
+2025-03-07,Antibiotic,17
+2025-03-07,Vitamin C,21
+2025-03-08,Paracetamol,27
+2025-03-08,Cough Syrup,11
+2025-03-08,Antacid,34
+2025-03-08,Antibiotic,14
+2025-03-08,Vitamin C,21
+2025-03-09,Paracetamol,34
+2025-03-09,Cough Syrup,17
+2025-03-09,Antacid,22
+2025-03-09,Antibiotic,12
+2025-03-09,Vitamin C,18
+2025-03-10,Paracetamol,31
+2025-03-10,Cough Syrup,13
+2025-03-10,Antacid,33
+2025-03-10,Antibiotic,13
+2025-03-10,Vitamin C,25
+2025-03-11,Paracetamol,36
+2025-03-11,Cough Syrup,16
+2025-03-11,Antacid,37
+2025-03-11,Antibiotic,17
+2025-03-11,Vitamin C,22
+2025-03-12,Paracetamol,46
+2025-03-12,Cough Syrup,15
+2025-03-12,Antacid,26
+2025-03-12,Antibiotic,14
+2025-03-12,Vitamin C,18
+2025-03-13,Paracetamol,36
+2025-03-13,Cough Syrup,15
+2025-03-13,Antacid,33
+2025-03-13,Antibiotic,20
+2025-03-13,Vitamin C,26
+2025-03-14,Paracetamol,39
+2025-03-14,Cough Syrup,13
+2025-03-14,Antacid,30
+2025-03-14,Antibiotic,16
+2025-03-14,Vitamin C,24
+2025-03-15,Paracetamol,22
+2025-03-15,Cough Syrup,12
+2025-03-15,Antacid,29
+2025-03-15,Antibiotic,13
+2025-03-15,Vitamin C,17
+2025-03-16,Paracetamol,27
+2025-03-16,Cough Syrup,12
+2025-03-16,Antacid,29
+2025-03-16,Antibiotic,14
+2025-03-16,Vitamin C,22
+2025-03-17,Paracetamol,34
+2025-03-17,Cough Syrup,14
+2025-03-17,Antacid,37
+2025-03-17,Antibiotic,17
+2025-03-17,Vitamin C,22
+2025-03-18,Paracetamol,40
+2025-03-18,Cough Syrup,17
+2025-03-18,Antacid,41
+2025-03-18,Antibiotic,20
+2025-03-18,Vitamin C,21
+2025-03-19,Paracetamol,36
+2025-03-19,Cough Syrup,15
+2025-03-19,Antacid,34
+2025-03-19,Antibiotic,14
+2025-03-19,Vitamin C,19
+2025-03-20,Paracetamol,36
+2025-03-20,Cough Syrup,13
+2025-03-20,Antacid,35
+2025-03-20,Antibiotic,14
+2025-03-20,Vitamin C,20
+2025-03-21,Paracetamol,37
+2025-03-21,Cough Syrup,15
+2025-03-21,Antacid,38
+2025-03-21,Antibiotic,21
+2025-03-21,Vitamin C,25
+2025-03-22,Paracetamol,31
+2025-03-22,Cough Syrup,10
+2025-03-22,Antacid,23
+2025-03-22,Antibiotic,16
+2025-03-22,Vitamin C,17
+2025-03-23,Paracetamol,25
+2025-03-23,Cough Syrup,12
+2025-03-23,Antacid,28
+2025-03-23,Antibiotic,11
+2025-03-23,Vitamin C,19
+2025-03-24,Paracetamol,42
+2025-03-24,Cough Syrup,13
+2025-03-24,Antacid,28
+2025-03-24,Antibiotic,18
+2025-03-24,Vitamin C,25
+2025-03-25,Paracetamol,32
+2025-03-25,Cough Syrup,12
+2025-03-25,Antacid,31
+2025-03-25,Antibiotic,16
+2025-03-25,Vitamin C,28
+2025-03-26,Paracetamol,30
+2025-03-26,Cough Syrup,15
+2025-03-26,Antacid,38
+2025-03-26,Antibiotic,11
+2025-03-26,Vitamin C,27
+2025-03-27,Paracetamol,30
+2025-03-27,Cough Syrup,16
+2025-03-27,Antacid,36
+2025-03-27,Antibiotic,18
+2025-03-27,Vitamin C,26
+2025-03-28,Paracetamol,24
+2025-03-28,Cough Syrup,13
+2025-03-28,Antacid,36
+2025-03-28,Antibiotic,15
+2025-03-28,Vitamin C,25
+2025-03-29,Paracetamol,32
+2025-03-29,Cough Syrup,13
+2025-03-29,Antacid,28
+2025-03-29,Antibiotic,10
+2025-03-29,Vitamin C,18
+2025-03-30,Paracetamol,31
+2025-03-30,Cough Syrup,10
+2025-03-30,Antacid,31
+2025-03-30,Antibiotic,15
+2025-03-30,Vitamin C,20
+2025-03-31,Paracetamol,20
+2025-03-31,Cough Syrup,12
+2025-03-31,Antacid,44
+2025-03-31,Antibiotic,15
+2025-03-31,Vitamin C,17
+2025-04-01,Paracetamol,42
+2025-04-01,Cough Syrup,15
+2025-04-01,Antacid,40
+2025-04-01,Antibiotic,17
+2025-04-01,Vitamin C,25
+2025-04-02,Paracetamol,37
+2025-04-02,Cough Syrup,16
+2025-04-02,Antacid,46
+2025-04-02,Antibiotic,18
+2025-04-02,Vitamin C,18
+2025-04-03,Paracetamol,38
+2025-04-03,Cough Syrup,17
+2025-04-03,Antacid,41
+2025-04-03,Antibiotic,15
+2025-04-03,Vitamin C,28
+2025-04-04,Paracetamol,40
+2025-04-04,Cough Syrup,20
+2025-04-04,Antacid,31
+2025-04-04,Antibiotic,15
+2025-04-04,Vitamin C,23
+2025-04-05,Paracetamol,27
+2025-04-05,Cough Syrup,11
+2025-04-05,Antacid,18
+2025-04-05,Antibiotic,12
+2025-04-05,Vitamin C,20
+2025-04-06,Paracetamol,27
+2025-04-06,Cough Syrup,15
+2025-04-06,Antacid,29
+2025-04-06,Antibiotic,15
+2025-04-06,Vitamin C,20
+2025-04-07,Paracetamol,40
+2025-04-07,Cough Syrup,15
+2025-04-07,Antacid,42
+2025-04-07,Antibiotic,16
+2025-04-07,Vitamin C,25
+2025-04-08,Paracetamol,37
+2025-04-08,Cough Syrup,14
+2025-04-08,Antacid,37
+2025-04-08,Antibiotic,21
+2025-04-08,Vitamin C,23
+2025-04-09,Paracetamol,38
+2025-04-09,Cough Syrup,17
+2025-04-09,Antacid,41
+2025-04-09,Antibiotic,16
+2025-04-09,Vitamin C,16
+2025-04-10,Paracetamol,38
+2025-04-10,Cough Syrup,10
+2025-04-10,Antacid,42
+2025-04-10,Antibiotic,16
+2025-04-10,Vitamin C,27
+2025-04-11,Paracetamol,31
+2025-04-11,Cough Syrup,12
+2025-04-11,Antacid,36
+2025-04-11,Antibiotic,16
+2025-04-11,Vitamin C,22
+2025-04-12,Paracetamol,29
+2025-04-12,Cough Syrup,17
+2025-04-12,Antacid,32
+2025-04-12,Antibiotic,15
+2025-04-12,Vitamin C,22
+2025-04-13,Paracetamol,35
+2025-04-13,Cough Syrup,12
+2025-04-13,Antacid,20
+2025-04-13,Antibiotic,13
+2025-04-13,Vitamin C,22
+2025-04-14,Paracetamol,31
+2025-04-14,Cough Syrup,15
+2025-04-14,Antacid,32
+2025-04-14,Antibiotic,19
+2025-04-14,Vitamin C,26
+2025-04-15,Paracetamol,39
+2025-04-15,Cough Syrup,16
+2025-04-15,Antacid,35
+2025-04-15,Antibiotic,16
+2025-04-15,Vitamin C,20
+2025-04-16,Paracetamol,25
+2025-04-16,Cough Syrup,15
+2025-04-16,Antacid,37
+2025-04-16,Antibiotic,19
+2025-04-16,Vitamin C,29
+2025-04-17,Paracetamol,43
+2025-04-17,Cough Syrup,13
+2025-04-17,Antacid,33
+2025-04-17,Antibiotic,17
+2025-04-17,Vitamin C,32
+2025-04-18,Paracetamol,43
+2025-04-18,Cough Syrup,17
+2025-04-18,Antacid,33
+2025-04-18,Antibiotic,14
+2025-04-18,Vitamin C,26
+2025-04-19,Paracetamol,25
+2025-04-19,Cough Syrup,12
+2025-04-19,Antacid,28
+2025-04-19,Antibiotic,16
+2025-04-19,Vitamin C,18
+2025-04-20,Paracetamol,19
+2025-04-20,Cough Syrup,13
+2025-04-20,Antacid,26
+2025-04-20,Antibiotic,13
+2025-04-20,Vitamin C,19
+2025-04-21,Paracetamol,34
+2025-04-21,Cough Syrup,17
+2025-04-21,Antacid,27
+2025-04-21,Antibiotic,15
+2025-04-21,Vitamin C,26
+2025-04-22,Paracetamol,33
+2025-04-22,Cough Syrup,12
+2025-04-22,Antacid,38
+2025-04-22,Antibiotic,18
+2025-04-22,Vitamin C,24
+2025-04-23,Paracetamol,26
+2025-04-23,Cough Syrup,16
+2025-04-23,Antacid,27
+2025-04-23,Antibiotic,17
+2025-04-23,Vitamin C,21
+2025-04-24,Paracetamol,30
+2025-04-24,Cough Syrup,14
+2025-04-24,Antacid,34
+2025-04-24,Antibiotic,14
+2025-04-24,Vitamin C,26
+2025-04-25,Paracetamol,33
+2025-04-25,Cough Syrup,17
+2025-04-25,Antacid,36
+2025-04-25,Antibiotic,14
+2025-04-25,Vitamin C,21
+2025-04-26,Paracetamol,22
+2025-04-26,Cough Syrup,13
+2025-04-26,Antacid,27
+2025-04-26,Antibiotic,9
+2025-04-26,Vitamin C,18
+2025-04-27,Paracetamol,25
+2025-04-27,Cough Syrup,15
+2025-04-27,Antacid,22
+2025-04-27,Antibiotic,10
+2025-04-27,Vitamin C,22
+2025-04-28,Paracetamol,42
+2025-04-28,Cough Syrup,13
+2025-04-28,Antacid,32
+2025-04-28,Antibiotic,17
+2025-04-28,Vitamin C,16
+2025-04-29,Paracetamol,26
+2025-04-29,Cough Syrup,14
+2025-04-29,Antacid,43
+2025-04-29,Antibiotic,15
+2025-04-29,Vitamin C,24
+2025-04-30,Paracetamol,41
+2025-04-30,Cough Syrup,19
+2025-04-30,Antacid,32
+2025-04-30,Antibiotic,16
+2025-04-30,Vitamin C,30
+2025-05-01,Paracetamol,28
+2025-05-01,Cough Syrup,17
+2025-05-01,Antacid,30
+2025-05-01,Antibiotic,16
+2025-05-01,Vitamin C,23
+2025-05-02,Paracetamol,31
+2025-05-02,Cough Syrup,13
+2025-05-02,Antacid,36
+2025-05-02,Antibiotic,18
+2025-05-02,Vitamin C,23
+2025-05-03,Paracetamol,29
+2025-05-03,Cough Syrup,13
+2025-05-03,Antacid,25
+2025-05-03,Antibiotic,14
+2025-05-03,Vitamin C,22
+2025-05-04,Paracetamol,40
+2025-05-04,Cough Syrup,12
+2025-05-04,Antacid,27
+2025-05-04,Antibiotic,14
+2025-05-04,Vitamin C,22
+2025-05-05,Paracetamol,33
+2025-05-05,Cough Syrup,14
+2025-05-05,Antacid,38
+2025-05-05,Antibiotic,14
+2025-05-05,Vitamin C,22
+2025-05-06,Paracetamol,36
+2025-05-06,Cough Syrup,17
+2025-05-06,Antacid,32
+2025-05-06,Antibiotic,12
+2025-05-06,Vitamin C,17
+2025-05-07,Paracetamol,29
+2025-05-07,Cough Syrup,12
+2025-05-07,Antacid,34
+2025-05-07,Antibiotic,13
+2025-05-07,Vitamin C,21
+2025-05-08,Paracetamol,32
+2025-05-08,Cough Syrup,14
+2025-05-08,Antacid,41
+2025-05-08,Antibiotic,17
+2025-05-08,Vitamin C,24
+2025-05-09,Paracetamol,33
+2025-05-09,Cough Syrup,14
+2025-05-09,Antacid,37
+2025-05-09,Antibiotic,17
+2025-05-09,Vitamin C,21
+2025-05-10,Paracetamol,29
+2025-05-10,Cough Syrup,9
+2025-05-10,Antacid,29
+2025-05-10,Antibiotic,14
+2025-05-10,Vitamin C,19
+2025-05-11,Paracetamol,36
+2025-05-11,Cough Syrup,11
+2025-05-11,Antacid,29
+2025-05-11,Antibiotic,13
+2025-05-11,Vitamin C,19
+2025-05-12,Paracetamol,35
+2025-05-12,Cough Syrup,15
+2025-05-12,Antacid,39
+2025-05-12,Antibiotic,19
+2025-05-12,Vitamin C,24
+2025-05-13,Paracetamol,40
+2025-05-13,Cough Syrup,13
+2025-05-13,Antacid,39
+2025-05-13,Antibiotic,14
+2025-05-13,Vitamin C,27
+2025-05-14,Paracetamol,47
+2025-05-14,Cough Syrup,15
+2025-05-14,Antacid,24
+2025-05-14,Antibiotic,15
+2025-05-14,Vitamin C,28
+2025-05-15,Paracetamol,38
+2025-05-15,Cough Syrup,15
+2025-05-15,Antacid,40
+2025-05-15,Antibiotic,17
+2025-05-15,Vitamin C,28
+2025-05-16,Paracetamol,40
+2025-05-16,Cough Syrup,18
+2025-05-16,Antacid,37
+2025-05-16,Antibiotic,18
+2025-05-16,Vitamin C,23
+2025-05-17,Paracetamol,27
+2025-05-17,Cough Syrup,15
+2025-05-17,Antacid,29
+2025-05-17,Antibiotic,14
+2025-05-17,Vitamin C,20
+2025-05-18,Paracetamol,27
+2025-05-18,Cough Syrup,12
+2025-05-18,Antacid,34
+2025-05-18,Antibiotic,14
+2025-05-18,Vitamin C,15
+2025-05-19,Paracetamol,34
+2025-05-19,Cough Syrup,19
+2025-05-19,Antacid,34
+2025-05-19,Antibiotic,12
+2025-05-19,Vitamin C,30
+2025-05-20,Paracetamol,39
+2025-05-20,Cough Syrup,15
+2025-05-20,Antacid,33
+2025-05-20,Antibiotic,18
+2025-05-20,Vitamin C,22
+2025-05-21,Paracetamol,41
+2025-05-21,Cough Syrup,16
+2025-05-21,Antacid,36
+2025-05-21,Antibiotic,16
+2025-05-21,Vitamin C,23
+2025-05-22,Paracetamol,41
+2025-05-22,Cough Syrup,13
+2025-05-22,Antacid,27
+2025-05-22,Antibiotic,17
+2025-05-22,Vitamin C,26
+2025-05-23,Paracetamol,38
+2025-05-23,Cough Syrup,16
+2025-05-23,Antacid,33
+2025-05-23,Antibiotic,18
+2025-05-23,Vitamin C,24
+2025-05-24,Paracetamol,27
+2025-05-24,Cough Syrup,12
+2025-05-24,Antacid,37
+2025-05-24,Antibiotic,10
+2025-05-24,Vitamin C,21
+2025-05-25,Paracetamol,22
+2025-05-25,Cough Syrup,12
+2025-05-25,Antacid,27
+2025-05-25,Antibiotic,9
+2025-05-25,Vitamin C,20
+2025-05-26,Paracetamol,34
+2025-05-26,Cough Syrup,11
+2025-05-26,Antacid,39
+2025-05-26,Antibiotic,19
+2025-05-26,Vitamin C,29
+2025-05-27,Paracetamol,37
+2025-05-27,Cough Syrup,15
+2025-05-27,Antacid,41
+2025-05-27,Antibiotic,20
+2025-05-27,Vitamin C,27
+2025-05-28,Paracetamol,31
+2025-05-28,Cough Syrup,15
+2025-05-28,Antacid,37
+2025-05-28,Antibiotic,12
+2025-05-28,Vitamin C,25
+2025-05-29,Paracetamol,47
+2025-05-29,Cough Syrup,16
+2025-05-29,Antacid,42
+2025-05-29,Antibiotic,16
+2025-05-29,Vitamin C,23
+2025-05-30,Paracetamol,37
+2025-05-30,Cough Syrup,13
+2025-05-30,Antacid,30
+2025-05-30,Antibiotic,19
+2025-05-30,Vitamin C,28
+2025-05-31,Paracetamol,25
+2025-05-31,Cough Syrup,14
+2025-05-31,Antacid,28
+2025-05-31,Antibiotic,14
+2025-05-31,Vitamin C,21
+2025-06-01,Paracetamol,50
+2025-06-01,Cough Syrup,26
+2025-06-01,Antacid,27
+2025-06-01,Antibiotic,23
+2025-06-01,Vitamin C,28
+2025-06-02,Paracetamol,47
+2025-06-02,Cough Syrup,42
+2025-06-02,Antacid,29
+2025-06-02,Antibiotic,30
+2025-06-02,Vitamin C,24
+2025-06-03,Paracetamol,47
+2025-06-03,Cough Syrup,38
+2025-06-03,Antacid,29
+2025-06-03,Antibiotic,20
+2025-06-03,Vitamin C,36
+2025-06-04,Paracetamol,49
+2025-06-04,Cough Syrup,38
+2025-06-04,Antacid,27
+2025-06-04,Antibiotic,28
+2025-06-04,Vitamin C,36
+2025-06-05,Paracetamol,47
+2025-06-05,Cough Syrup,28
+2025-06-05,Antacid,27
+2025-06-05,Antibiotic,30
+2025-06-05,Vitamin C,25
+2025-06-06,Paracetamol,41
+2025-06-06,Cough Syrup,36
+2025-06-06,Antacid,25
+2025-06-06,Antibiotic,26
+2025-06-06,Vitamin C,23
+2025-06-07,Paracetamol,39
+2025-06-07,Cough Syrup,26
+2025-06-07,Antacid,26
+2025-06-07,Antibiotic,20
+2025-06-07,Vitamin C,31
+2025-06-08,Paracetamol,39
+2025-06-08,Cough Syrup,24
+2025-06-08,Antacid,27
+2025-06-08,Antibiotic,23
+2025-06-08,Vitamin C,24
+2025-06-09,Paracetamol,52
+2025-06-09,Cough Syrup,38
+2025-06-09,Antacid,33
+2025-06-09,Antibiotic,24
+2025-06-09,Vitamin C,31
+2025-06-10,Paracetamol,54
+2025-06-10,Cough Syrup,28
+2025-06-10,Antacid,27
+2025-06-10,Antibiotic,27
+2025-06-10,Vitamin C,36
+2025-06-11,Paracetamol,62
+2025-06-11,Cough Syrup,31
+2025-06-11,Antacid,27
+2025-06-11,Antibiotic,30
+2025-06-11,Vitamin C,29
+2025-06-12,Paracetamol,58
+2025-06-12,Cough Syrup,32
+2025-06-12,Antacid,24
+2025-06-12,Antibiotic,24
+2025-06-12,Vitamin C,38
+2025-06-13,Paracetamol,52
+2025-06-13,Cough Syrup,39
+2025-06-13,Antacid,26
+2025-06-13,Antibiotic,28
+2025-06-13,Vitamin C,42
+2025-06-14,Paracetamol,37
+2025-06-14,Cough Syrup,19
+2025-06-14,Antacid,27
+2025-06-14,Antibiotic,20
+2025-06-14,Vitamin C,25
+2025-06-15,Paracetamol,40
+2025-06-15,Cough Syrup,27
+2025-06-15,Antacid,20
+2025-06-15,Antibiotic,22
+2025-06-15,Vitamin C,27
+2025-06-16,Paracetamol,46
+2025-06-16,Cough Syrup,29
+2025-06-16,Antacid,26
+2025-06-16,Antibiotic,22
+2025-06-16,Vitamin C,29
+2025-06-17,Paracetamol,54
+2025-06-17,Cough Syrup,30
+2025-06-17,Antacid,27
+2025-06-17,Antibiotic,27
+2025-06-17,Vitamin C,28
+2025-06-18,Paracetamol,59
+2025-06-18,Cough Syrup,38
+2025-06-18,Antacid,26
+2025-06-18,Antibiotic,29
+2025-06-18,Vitamin C,30
+2025-06-19,Paracetamol,56
+2025-06-19,Cough Syrup,39
+2025-06-19,Antacid,30
+2025-06-19,Antibiotic,20
+2025-06-19,Vitamin C,33
+2025-06-20,Paracetamol,63
+2025-06-20,Cough Syrup,31
+2025-06-20,Antacid,32
+2025-06-20,Antibiotic,25
+2025-06-20,Vitamin C,25
+2025-06-21,Paracetamol,44
+2025-06-21,Cough Syrup,20
+2025-06-21,Antacid,22
+2025-06-21,Antibiotic,26
+2025-06-21,Vitamin C,19
+2025-06-22,Paracetamol,36
+2025-06-22,Cough Syrup,22
+2025-06-22,Antacid,22
+2025-06-22,Antibiotic,21
+2025-06-22,Vitamin C,30
+2025-06-23,Paracetamol,60
+2025-06-23,Cough Syrup,34
+2025-06-23,Antacid,28
+2025-06-23,Antibiotic,29
+2025-06-23,Vitamin C,27
+2025-06-24,Paracetamol,60
+2025-06-24,Cough Syrup,27
+2025-06-24,Antacid,31
+2025-06-24,Antibiotic,32
+2025-06-24,Vitamin C,32
+2025-06-25,Paracetamol,52
+2025-06-25,Cough Syrup,34
+2025-06-25,Antacid,17
+2025-06-25,Antibiotic,28
+2025-06-25,Vitamin C,31
+2025-06-26,Paracetamol,53
+2025-06-26,Cough Syrup,35
+2025-06-26,Antacid,27
+2025-06-26,Antibiotic,23
+2025-06-26,Vitamin C,31
+2025-06-27,Paracetamol,54
+2025-06-27,Cough Syrup,33
+2025-06-27,Antacid,28
+2025-06-27,Antibiotic,31
+2025-06-27,Vitamin C,26
+2025-06-28,Paracetamol,45
+2025-06-28,Cough Syrup,31
+2025-06-28,Antacid,17
+2025-06-28,Antibiotic,23
+2025-06-28,Vitamin C,23
+2025-06-29,Paracetamol,41
+2025-06-29,Cough Syrup,23
+2025-06-29,Antacid,22
+2025-06-29,Antibiotic,28
+2025-06-29,Vitamin C,21
+2025-06-30,Paracetamol,45
+2025-06-30,Cough Syrup,26
+2025-06-30,Antacid,34
+2025-06-30,Antibiotic,25
+2025-06-30,Vitamin C,31
+2025-07-01,Paracetamol,50
+2025-07-01,Cough Syrup,28
+2025-07-01,Antacid,27
+2025-07-01,Antibiotic,36
+2025-07-01,Vitamin C,37
+2025-07-02,Paracetamol,47
+2025-07-02,Cough Syrup,35
+2025-07-02,Antacid,24
+2025-07-02,Antibiotic,20
+2025-07-02,Vitamin C,36
+2025-07-03,Paracetamol,62
+2025-07-03,Cough Syrup,37
+2025-07-03,Antacid,26
+2025-07-03,Antibiotic,27
+2025-07-03,Vitamin C,34
+2025-07-04,Paracetamol,56
+2025-07-04,Cough Syrup,30
+2025-07-04,Antacid,21
+2025-07-04,Antibiotic,28
+2025-07-04,Vitamin C,36
+2025-07-05,Paracetamol,36
+2025-07-05,Cough Syrup,29
+2025-07-05,Antacid,24
+2025-07-05,Antibiotic,25
+2025-07-05,Vitamin C,29
+2025-07-06,Paracetamol,39
+2025-07-06,Cough Syrup,20
+2025-07-06,Antacid,21
+2025-07-06,Antibiotic,25
+2025-07-06,Vitamin C,24
+2025-07-07,Paracetamol,48
+2025-07-07,Cough Syrup,24
+2025-07-07,Antacid,34
+2025-07-07,Antibiotic,30
+2025-07-07,Vitamin C,35
+2025-07-08,Paracetamol,61
+2025-07-08,Cough Syrup,35
+2025-07-08,Antacid,27
+2025-07-08,Antibiotic,27
+2025-07-08,Vitamin C,29
+2025-07-09,Paracetamol,73
+2025-07-09,Cough Syrup,35
+2025-07-09,Antacid,26
+2025-07-09,Antibiotic,29
+2025-07-09,Vitamin C,27
+2025-07-10,Paracetamol,65
+2025-07-10,Cough Syrup,29
+2025-07-10,Antacid,30
+2025-07-10,Antibiotic,31
+2025-07-10,Vitamin C,33
+2025-07-11,Paracetamol,54
+2025-07-11,Cough Syrup,32
+2025-07-11,Antacid,27
+2025-07-11,Antibiotic,25
+2025-07-11,Vitamin C,29
+2025-07-12,Paracetamol,53
+2025-07-12,Cough Syrup,26
+2025-07-12,Antacid,20
+2025-07-12,Antibiotic,21
+2025-07-12,Vitamin C,29
+2025-07-13,Paracetamol,48
+2025-07-13,Cough Syrup,28
+2025-07-13,Antacid,22
+2025-07-13,Antibiotic,24
+2025-07-13,Vitamin C,23
+2025-07-14,Paracetamol,51
+2025-07-14,Cough Syrup,36
+2025-07-14,Antacid,31
+2025-07-14,Antibiotic,23
+2025-07-14,Vitamin C,27
+2025-07-15,Paracetamol,54
+2025-07-15,Cough Syrup,40
+2025-07-15,Antacid,20
+2025-07-15,Antibiotic,28
+2025-07-15,Vitamin C,25
+2025-07-16,Paracetamol,49
+2025-07-16,Cough Syrup,30
+2025-07-16,Antacid,26
+2025-07-16,Antibiotic,25
+2025-07-16,Vitamin C,31
+2025-07-17,Paracetamol,49
+2025-07-17,Cough Syrup,25
+2025-07-17,Antacid,31
+2025-07-17,Antibiotic,30
+2025-07-17,Vitamin C,35
+2025-07-18,Paracetamol,42
+2025-07-18,Cough Syrup,33
+2025-07-18,Antacid,30
+2025-07-18,Antibiotic,23
+2025-07-18,Vitamin C,31
+2025-07-19,Paracetamol,43
+2025-07-19,Cough Syrup,33
+2025-07-19,Antacid,29
+2025-07-19,Antibiotic,17
+2025-07-19,Vitamin C,34
+2025-07-20,Paracetamol,38
+2025-07-20,Cough Syrup,30
+2025-07-20,Antacid,26
+2025-07-20,Antibiotic,19
+2025-07-20,Vitamin C,27
+2025-07-21,Paracetamol,53
+2025-07-21,Cough Syrup,35
+2025-07-21,Antacid,29
+2025-07-21,Antibiotic,32
+2025-07-21,Vitamin C,32
+2025-07-22,Paracetamol,52
+2025-07-22,Cough Syrup,37
+2025-07-22,Antacid,30
+2025-07-22,Antibiotic,30
+2025-07-22,Vitamin C,28
+2025-07-23,Paracetamol,46
+2025-07-23,Cough Syrup,29
+2025-07-23,Antacid,25
+2025-07-23,Antibiotic,30
+2025-07-23,Vitamin C,35
+2025-07-24,Paracetamol,52
+2025-07-24,Cough Syrup,38
+2025-07-24,Antacid,33
+2025-07-24,Antibiotic,28
+2025-07-24,Vitamin C,28
+2025-07-25,Paracetamol,65
+2025-07-25,Cough Syrup,32
+2025-07-25,Antacid,28
+2025-07-25,Antibiotic,26
+2025-07-25,Vitamin C,27
+2025-07-26,Paracetamol,35
+2025-07-26,Cough Syrup,28
+2025-07-26,Antacid,20
+2025-07-26,Antibiotic,32
+2025-07-26,Vitamin C,22
+2025-07-27,Paracetamol,36
+2025-07-27,Cough Syrup,28
+2025-07-27,Antacid,27
+2025-07-27,Antibiotic,22
+2025-07-27,Vitamin C,28
+2025-07-28,Paracetamol,40
+2025-07-28,Cough Syrup,29
+2025-07-28,Antacid,24
+2025-07-28,Antibiotic,20
+2025-07-28,Vitamin C,32
+2025-07-29,Paracetamol,37
+2025-07-29,Cough Syrup,26
+2025-07-29,Antacid,26
+2025-07-29,Antibiotic,24
+2025-07-29,Vitamin C,33
+2025-07-30,Paracetamol,56
+2025-07-30,Cough Syrup,36
+2025-07-30,Antacid,31
+2025-07-30,Antibiotic,31
+2025-07-30,Vitamin C,31
+2025-07-31,Paracetamol,56
+2025-07-31,Cough Syrup,34
+2025-07-31,Antacid,28
+2025-07-31,Antibiotic,26
+2025-07-31,Vitamin C,30
+2025-08-01,Paracetamol,47
+2025-08-01,Cough Syrup,34
+2025-08-01,Antacid,27
+2025-08-01,Antibiotic,25
+2025-08-01,Vitamin C,28
+2025-08-02,Paracetamol,36
+2025-08-02,Cough Syrup,30
+2025-08-02,Antacid,23
+2025-08-02,Antibiotic,20
+2025-08-02,Vitamin C,28
+2025-08-03,Paracetamol,40
+2025-08-03,Cough Syrup,21
+2025-08-03,Antacid,26
+2025-08-03,Antibiotic,21
+2025-08-03,Vitamin C,24
+2025-08-04,Paracetamol,54
+2025-08-04,Cough Syrup,37
+2025-08-04,Antacid,28
+2025-08-04,Antibiotic,23
+2025-08-04,Vitamin C,34
+2025-08-05,Paracetamol,50
+2025-08-05,Cough Syrup,40
+2025-08-05,Antacid,28
+2025-08-05,Antibiotic,19
+2025-08-05,Vitamin C,33
+2025-08-06,Paracetamol,68
+2025-08-06,Cough Syrup,39
+2025-08-06,Antacid,35
+2025-08-06,Antibiotic,23
+2025-08-06,Vitamin C,35
+2025-08-07,Paracetamol,48
+2025-08-07,Cough Syrup,33
+2025-08-07,Antacid,23
+2025-08-07,Antibiotic,25
+2025-08-07,Vitamin C,28
+2025-08-08,Paracetamol,60
+2025-08-08,Cough Syrup,36
+2025-08-08,Antacid,29
+2025-08-08,Antibiotic,22
+2025-08-08,Vitamin C,30
+2025-08-09,Paracetamol,39
+2025-08-09,Cough Syrup,29
+2025-08-09,Antacid,26
+2025-08-09,Antibiotic,25
+2025-08-09,Vitamin C,23
+2025-08-10,Paracetamol,27
+2025-08-10,Cough Syrup,20
+2025-08-10,Antacid,27
+2025-08-10,Antibiotic,21
+2025-08-10,Vitamin C,23
+2025-08-11,Paracetamol,66
+2025-08-11,Cough Syrup,38
+2025-08-11,Antacid,28
+2025-08-11,Antibiotic,26
+2025-08-11,Vitamin C,31
+2025-08-12,Paracetamol,55
+2025-08-12,Cough Syrup,39
+2025-08-12,Antacid,29
+2025-08-12,Antibiotic,30
+2025-08-12,Vitamin C,36
+2025-08-13,Paracetamol,45
+2025-08-13,Cough Syrup,35
+2025-08-13,Antacid,27
+2025-08-13,Antibiotic,18
+2025-08-13,Vitamin C,22
+2025-08-14,Paracetamol,46
+2025-08-14,Cough Syrup,34
+2025-08-14,Antacid,28
+2025-08-14,Antibiotic,28
+2025-08-14,Vitamin C,40
+2025-08-15,Paracetamol,44
+2025-08-15,Cough Syrup,32
+2025-08-15,Antacid,29
+2025-08-15,Antibiotic,24
+2025-08-15,Vitamin C,31
+2025-08-16,Paracetamol,34
+2025-08-16,Cough Syrup,31
+2025-08-16,Antacid,20
+2025-08-16,Antibiotic,28
+2025-08-16,Vitamin C,25
+2025-08-17,Paracetamol,50
+2025-08-17,Cough Syrup,26
+2025-08-17,Antacid,23
+2025-08-17,Antibiotic,20
+2025-08-17,Vitamin C,26
+2025-08-18,Paracetamol,56
+2025-08-18,Cough Syrup,29
+2025-08-18,Antacid,27
+2025-08-18,Antibiotic,25
+2025-08-18,Vitamin C,41
+2025-08-19,Paracetamol,53
+2025-08-19,Cough Syrup,39
+2025-08-19,Antacid,27
+2025-08-19,Antibiotic,28
+2025-08-19,Vitamin C,25
+2025-08-20,Paracetamol,50
+2025-08-20,Cough Syrup,33
+2025-08-20,Antacid,34
+2025-08-20,Antibiotic,28
+2025-08-20,Vitamin C,37
+2025-08-21,Paracetamol,58
+2025-08-21,Cough Syrup,39
+2025-08-21,Antacid,27
+2025-08-21,Antibiotic,36
+2025-08-21,Vitamin C,29
+2025-08-22,Paracetamol,48
+2025-08-22,Cough Syrup,27
+2025-08-22,Antacid,37
+2025-08-22,Antibiotic,30
+2025-08-22,Vitamin C,30
+2025-08-23,Paracetamol,51
+2025-08-23,Cough Syrup,29
+2025-08-23,Antacid,29
+2025-08-23,Antibiotic,17
+2025-08-23,Vitamin C,25
+2025-08-24,Paracetamol,41
+2025-08-24,Cough Syrup,19
+2025-08-24,Antacid,26
+2025-08-24,Antibiotic,21
+2025-08-24,Vitamin C,28
+2025-08-25,Paracetamol,71
+2025-08-25,Cough Syrup,30
+2025-08-25,Antacid,26
+2025-08-25,Antibiotic,28
+2025-08-25,Vitamin C,36
+2025-08-26,Paracetamol,49
+2025-08-26,Cough Syrup,29
+2025-08-26,Antacid,32
+2025-08-26,Antibiotic,29
+2025-08-26,Vitamin C,22
+2025-08-27,Paracetamol,44
+2025-08-27,Cough Syrup,39
+2025-08-27,Antacid,29
+2025-08-27,Antibiotic,24
+2025-08-27,Vitamin C,30
+2025-08-28,Paracetamol,53
+2025-08-28,Cough Syrup,35
+2025-08-28,Antacid,22
+2025-08-28,Antibiotic,24
+2025-08-28,Vitamin C,32
+2025-08-29,Paracetamol,53
+2025-08-29,Cough Syrup,35
+2025-08-29,Antacid,23
+2025-08-29,Antibiotic,29
+2025-08-29,Vitamin C,36
+2025-08-30,Paracetamol,47
+2025-08-30,Cough Syrup,27
+2025-08-30,Antacid,22
+2025-08-30,Antibiotic,20
+2025-08-30,Vitamin C,25
+2025-08-31,Paracetamol,51
+2025-08-31,Cough Syrup,26
+2025-08-31,Antacid,20
+2025-08-31,Antibiotic,21
+2025-08-31,Vitamin C,26
+2025-09-01,Paracetamol,51
+2025-09-01,Cough Syrup,34
+2025-09-01,Antacid,30
+2025-09-01,Antibiotic,31
+2025-09-01,Vitamin C,37
+2025-09-02,Paracetamol,61
+2025-09-02,Cough Syrup,28
+2025-09-02,Antacid,24
+2025-09-02,Antibiotic,27
+2025-09-02,Vitamin C,29
+2025-09-03,Paracetamol,45
+2025-09-03,Cough Syrup,30
+2025-09-03,Antacid,26
+2025-09-03,Antibiotic,25
+2025-09-03,Vitamin C,30
+2025-09-04,Paracetamol,62
+2025-09-04,Cough Syrup,33
+2025-09-04,Antacid,37
+2025-09-04,Antibiotic,28
+2025-09-04,Vitamin C,30
+2025-09-05,Paracetamol,53
+2025-09-05,Cough Syrup,33
+2025-09-05,Antacid,29
+2025-09-05,Antibiotic,35
+2025-09-05,Vitamin C,28
+2025-09-06,Paracetamol,49
+2025-09-06,Cough Syrup,27
+2025-09-06,Antacid,18
+2025-09-06,Antibiotic,25
+2025-09-06,Vitamin C,30
+2025-09-07,Paracetamol,38
+2025-09-07,Cough Syrup,26
+2025-09-07,Antacid,17
+2025-09-07,Antibiotic,18
+2025-09-07,Vitamin C,29
+2025-09-08,Paracetamol,50
+2025-09-08,Cough Syrup,27
+2025-09-08,Antacid,29
+2025-09-08,Antibiotic,25
+2025-09-08,Vitamin C,29
+2025-09-09,Paracetamol,59
+2025-09-09,Cough Syrup,27
+2025-09-09,Antacid,24
+2025-09-09,Antibiotic,28
+2025-09-09,Vitamin C,35
+2025-09-10,Paracetamol,63
+2025-09-10,Cough Syrup,29
+2025-09-10,Antacid,31
+2025-09-10,Antibiotic,24
+2025-09-10,Vitamin C,39
+2025-09-11,Paracetamol,45
+2025-09-11,Cough Syrup,38
+2025-09-11,Antacid,25
+2025-09-11,Antibiotic,35
+2025-09-11,Vitamin C,34
+2025-09-12,Paracetamol,46
+2025-09-12,Cough Syrup,30
+2025-09-12,Antacid,31
+2025-09-12,Antibiotic,31
+2025-09-12,Vitamin C,31
+2025-09-13,Paracetamol,44
+2025-09-13,Cough Syrup,29
+2025-09-13,Antacid,23
+2025-09-13,Antibiotic,18
+2025-09-13,Vitamin C,23
+2025-09-14,Paracetamol,45
+2025-09-14,Cough Syrup,31
+2025-09-14,Antacid,28
+2025-09-14,Antibiotic,25
+2025-09-14,Vitamin C,27
+2025-09-15,Paracetamol,59
+2025-09-15,Cough Syrup,29
+2025-09-15,Antacid,27
+2025-09-15,Antibiotic,24
+2025-09-15,Vitamin C,26
+2025-09-16,Paracetamol,56
+2025-09-16,Cough Syrup,33
+2025-09-16,Antacid,30
+2025-09-16,Antibiotic,29
+2025-09-16,Vitamin C,32
+2025-09-17,Paracetamol,58
+2025-09-17,Cough Syrup,32
+2025-09-17,Antacid,29
+2025-09-17,Antibiotic,24
+2025-09-17,Vitamin C,33
+2025-09-18,Paracetamol,58
+2025-09-18,Cough Syrup,29
+2025-09-18,Antacid,28
+2025-09-18,Antibiotic,25
+2025-09-18,Vitamin C,29
+2025-09-19,Paracetamol,45
+2025-09-19,Cough Syrup,38
+2025-09-19,Antacid,32
+2025-09-19,Antibiotic,29
+2025-09-19,Vitamin C,40
+2025-09-20,Paracetamol,42
+2025-09-20,Cough Syrup,37
+2025-09-20,Antacid,22
+2025-09-20,Antibiotic,23
+2025-09-20,Vitamin C,24
+2025-09-21,Paracetamol,46
+2025-09-21,Cough Syrup,29
+2025-09-21,Antacid,22
+2025-09-21,Antibiotic,28
+2025-09-21,Vitamin C,26
+2025-09-22,Paracetamol,55
+2025-09-22,Cough Syrup,28
+2025-09-22,Antacid,29
+2025-09-22,Antibiotic,27
+2025-09-22,Vitamin C,29
+2025-09-23,Paracetamol,48
+2025-09-23,Cough Syrup,44
+2025-09-23,Antacid,27
+2025-09-23,Antibiotic,22
+2025-09-23,Vitamin C,28
+2025-09-24,Paracetamol,53
+2025-09-24,Cough Syrup,34
+2025-09-24,Antacid,30
+2025-09-24,Antibiotic,30
+2025-09-24,Vitamin C,28
+2025-09-25,Paracetamol,56
+2025-09-25,Cough Syrup,28
+2025-09-25,Antacid,25
+2025-09-25,Antibiotic,24
+2025-09-25,Vitamin C,26
+2025-09-26,Paracetamol,61
+2025-09-26,Cough Syrup,35
+2025-09-26,Antacid,31
+2025-09-26,Antibiotic,27
+2025-09-26,Vitamin C,35
+2025-09-27,Paracetamol,33
+2025-09-27,Cough Syrup,29
+2025-09-27,Antacid,23
+2025-09-27,Antibiotic,24
+2025-09-27,Vitamin C,27
+2025-09-28,Paracetamol,38
+2025-09-28,Cough Syrup,21
+2025-09-28,Antacid,20
+2025-09-28,Antibiotic,24
+2025-09-28,Vitamin C,28
+2025-09-29,Paracetamol,43
+2025-09-29,Cough Syrup,28
+2025-09-29,Antacid,25
+2025-09-29,Antibiotic,26
+2025-09-29,Vitamin C,25
+2025-09-30,Paracetamol,43
+2025-09-30,Cough Syrup,28
+2025-09-30,Antacid,28
+2025-09-30,Antibiotic,23
+2025-09-30,Vitamin C,31
+2025-10-01,Paracetamol,45
+2025-10-01,Cough Syrup,20
+2025-10-01,Antacid,31
+2025-10-01,Antibiotic,21
+2025-10-01,Vitamin C,25
+2025-10-02,Paracetamol,36
+2025-10-02,Cough Syrup,28
+2025-10-02,Antacid,31
+2025-10-02,Antibiotic,22
+2025-10-02,Vitamin C,28
+2025-10-03,Paracetamol,38
+2025-10-03,Cough Syrup,26
+2025-10-03,Antacid,33
+2025-10-03,Antibiotic,21
+2025-10-03,Vitamin C,24
+2025-10-04,Paracetamol,32
+2025-10-04,Cough Syrup,19
+2025-10-04,Antacid,29
+2025-10-04,Antibiotic,13
+2025-10-04,Vitamin C,24
+2025-10-05,Paracetamol,34
+2025-10-05,Cough Syrup,16
+2025-10-05,Antacid,31
+2025-10-05,Antibiotic,20
+2025-10-05,Vitamin C,24
+2025-10-06,Paracetamol,47
+2025-10-06,Cough Syrup,24
+2025-10-06,Antacid,25
+2025-10-06,Antibiotic,14
+2025-10-06,Vitamin C,27
+2025-10-07,Paracetamol,36
+2025-10-07,Cough Syrup,21
+2025-10-07,Antacid,32
+2025-10-07,Antibiotic,20
+2025-10-07,Vitamin C,21
+2025-10-08,Paracetamol,37
+2025-10-08,Cough Syrup,29
+2025-10-08,Antacid,27
+2025-10-08,Antibiotic,21
+2025-10-08,Vitamin C,24
+2025-10-09,Paracetamol,43
+2025-10-09,Cough Syrup,28
+2025-10-09,Antacid,35
+2025-10-09,Antibiotic,21
+2025-10-09,Vitamin C,22
+2025-10-10,Paracetamol,46
+2025-10-10,Cough Syrup,21
+2025-10-10,Antacid,33
+2025-10-10,Antibiotic,19
+2025-10-10,Vitamin C,28
+2025-10-11,Paracetamol,34
+2025-10-11,Cough Syrup,17
+2025-10-11,Antacid,21
+2025-10-11,Antibiotic,17
+2025-10-11,Vitamin C,22
+2025-10-12,Paracetamol,37
+2025-10-12,Cough Syrup,20
+2025-10-12,Antacid,21
+2025-10-12,Antibiotic,17
+2025-10-12,Vitamin C,20
+2025-10-13,Paracetamol,41
+2025-10-13,Cough Syrup,22
+2025-10-13,Antacid,39
+2025-10-13,Antibiotic,16
+2025-10-13,Vitamin C,25
+2025-10-14,Paracetamol,40
+2025-10-14,Cough Syrup,20
+2025-10-14,Antacid,34
+2025-10-14,Antibiotic,23
+2025-10-14,Vitamin C,24
+2025-10-15,Paracetamol,42
+2025-10-15,Cough Syrup,15
+2025-10-15,Antacid,32
+2025-10-15,Antibiotic,18
+2025-10-15,Vitamin C,23
+2025-10-16,Paracetamol,46
+2025-10-16,Cough Syrup,23
+2025-10-16,Antacid,31
+2025-10-16,Antibiotic,18
+2025-10-16,Vitamin C,19
+2025-10-17,Paracetamol,33
+2025-10-17,Cough Syrup,27
+2025-10-17,Antacid,23
+2025-10-17,Antibiotic,17
+2025-10-17,Vitamin C,25
+2025-10-18,Paracetamol,40
+2025-10-18,Cough Syrup,22
+2025-10-18,Antacid,24
+2025-10-18,Antibiotic,18
+2025-10-18,Vitamin C,19
+2025-10-19,Paracetamol,37
+2025-10-19,Cough Syrup,16
+2025-10-19,Antacid,30
+2025-10-19,Antibiotic,14
+2025-10-19,Vitamin C,18
+2025-10-20,Paracetamol,38
+2025-10-20,Cough Syrup,25
+2025-10-20,Antacid,30
+2025-10-20,Antibiotic,20
+2025-10-20,Vitamin C,24
+2025-10-21,Paracetamol,43
+2025-10-21,Cough Syrup,26
+2025-10-21,Antacid,32
+2025-10-21,Antibiotic,18
+2025-10-21,Vitamin C,27
+2025-10-22,Paracetamol,43
+2025-10-22,Cough Syrup,31
+2025-10-22,Antacid,36
+2025-10-22,Antibiotic,21
+2025-10-22,Vitamin C,38
+2025-10-23,Paracetamol,42
+2025-10-23,Cough Syrup,26
+2025-10-23,Antacid,35
+2025-10-23,Antibiotic,16
+2025-10-23,Vitamin C,25
+2025-10-24,Paracetamol,37
+2025-10-24,Cough Syrup,26
+2025-10-24,Antacid,31
+2025-10-24,Antibiotic,19
+2025-10-24,Vitamin C,30
+2025-10-25,Paracetamol,36
+2025-10-25,Cough Syrup,19
+2025-10-25,Antacid,24
+2025-10-25,Antibiotic,18
+2025-10-25,Vitamin C,24
+2025-10-26,Paracetamol,25
+2025-10-26,Cough Syrup,19
+2025-10-26,Antacid,27
+2025-10-26,Antibiotic,17
+2025-10-26,Vitamin C,24
+2025-10-27,Paracetamol,41
+2025-10-27,Cough Syrup,26
+2025-10-27,Antacid,32
+2025-10-27,Antibiotic,17
+2025-10-27,Vitamin C,25
+2025-10-28,Paracetamol,40
+2025-10-28,Cough Syrup,24
+2025-10-28,Antacid,24
+2025-10-28,Antibiotic,18
+2025-10-28,Vitamin C,26
+2025-10-29,Paracetamol,38
+2025-10-29,Cough Syrup,23
+2025-10-29,Antacid,34
+2025-10-29,Antibiotic,16
+2025-10-29,Vitamin C,20
+2025-10-30,Paracetamol,38
+2025-10-30,Cough Syrup,27
+2025-10-30,Antacid,40
+2025-10-30,Antibiotic,21
+2025-10-30,Vitamin C,21
+2025-10-31,Paracetamol,38
+2025-10-31,Cough Syrup,25
+2025-10-31,Antacid,33
+2025-10-31,Antibiotic,20
+2025-10-31,Vitamin C,23
+2025-11-01,Paracetamol,33
+2025-11-01,Cough Syrup,21
+2025-11-01,Antacid,29
+2025-11-01,Antibiotic,14
+2025-11-01,Vitamin C,20
+2025-11-02,Paracetamol,20
+2025-11-02,Cough Syrup,18
+2025-11-02,Antacid,24
+2025-11-02,Antibiotic,13
+2025-11-02,Vitamin C,22
+2025-11-03,Paracetamol,39
+2025-11-03,Cough Syrup,16
+2025-11-03,Antacid,33
+2025-11-03,Antibiotic,16
+2025-11-03,Vitamin C,28
+2025-11-04,Paracetamol,32
+2025-11-04,Cough Syrup,24
+2025-11-04,Antacid,31
+2025-11-04,Antibiotic,20
+2025-11-04,Vitamin C,27
+2025-11-05,Paracetamol,38
+2025-11-05,Cough Syrup,19
+2025-11-05,Antacid,25
+2025-11-05,Antibiotic,17
+2025-11-05,Vitamin C,26
+2025-11-06,Paracetamol,36
+2025-11-06,Cough Syrup,26
+2025-11-06,Antacid,31
+2025-11-06,Antibiotic,16
+2025-11-06,Vitamin C,25
+2025-11-07,Paracetamol,41
+2025-11-07,Cough Syrup,25
+2025-11-07,Antacid,40
+2025-11-07,Antibiotic,17
+2025-11-07,Vitamin C,26
+2025-11-08,Paracetamol,34
+2025-11-08,Cough Syrup,20
+2025-11-08,Antacid,24
+2025-11-08,Antibiotic,12
+2025-11-08,Vitamin C,20
+2025-11-09,Paracetamol,27
+2025-11-09,Cough Syrup,15
+2025-11-09,Antacid,23
+2025-11-09,Antibiotic,13
+2025-11-09,Vitamin C,23
+2025-11-10,Paracetamol,43
+2025-11-10,Cough Syrup,21
+2025-11-10,Antacid,31
+2025-11-10,Antibiotic,14
+2025-11-10,Vitamin C,24
+2025-11-11,Paracetamol,42
+2025-11-11,Cough Syrup,27
+2025-11-11,Antacid,29
+2025-11-11,Antibiotic,21
+2025-11-11,Vitamin C,21
+2025-11-12,Paracetamol,33
+2025-11-12,Cough Syrup,26
+2025-11-12,Antacid,40
+2025-11-12,Antibiotic,20
+2025-11-12,Vitamin C,26
+2025-11-13,Paracetamol,27
+2025-11-13,Cough Syrup,17
+2025-11-13,Antacid,33
+2025-11-13,Antibiotic,18
+2025-11-13,Vitamin C,22
+2025-11-14,Paracetamol,40
+2025-11-14,Cough Syrup,24
+2025-11-14,Antacid,36
+2025-11-14,Antibiotic,19
+2025-11-14,Vitamin C,31
+2025-11-15,Paracetamol,32
+2025-11-15,Cough Syrup,19
+2025-11-15,Antacid,30
+2025-11-15,Antibiotic,13
+2025-11-15,Vitamin C,30
+2025-11-16,Paracetamol,34
+2025-11-16,Cough Syrup,21
+2025-11-16,Antacid,28
+2025-11-16,Antibiotic,19
+2025-11-16,Vitamin C,24
+2025-11-17,Paracetamol,31
+2025-11-17,Cough Syrup,29
+2025-11-17,Antacid,31
+2025-11-17,Antibiotic,19
+2025-11-17,Vitamin C,22
+2025-11-18,Paracetamol,42
+2025-11-18,Cough Syrup,22
+2025-11-18,Antacid,32
+2025-11-18,Antibiotic,18
+2025-11-18,Vitamin C,33
+2025-11-19,Paracetamol,50
+2025-11-19,Cough Syrup,24
+2025-11-19,Antacid,32
+2025-11-19,Antibiotic,18
+2025-11-19,Vitamin C,30
+2025-11-20,Paracetamol,38
+2025-11-20,Cough Syrup,23
+2025-11-20,Antacid,36
+2025-11-20,Antibiotic,17
+2025-11-20,Vitamin C,26
+2025-11-21,Paracetamol,31
+2025-11-21,Cough Syrup,26
+2025-11-21,Antacid,41
+2025-11-21,Antibiotic,21
+2025-11-21,Vitamin C,32
+2025-11-22,Paracetamol,28
+2025-11-22,Cough Syrup,20
+2025-11-22,Antacid,23
+2025-11-22,Antibiotic,15
+2025-11-22,Vitamin C,24
+2025-11-23,Paracetamol,33
+2025-11-23,Cough Syrup,16
+2025-11-23,Antacid,21
+2025-11-23,Antibiotic,12
+2025-11-23,Vitamin C,23
+2025-11-24,Paracetamol,51
+2025-11-24,Cough Syrup,29
+2025-11-24,Antacid,24
+2025-11-24,Antibiotic,22
+2025-11-24,Vitamin C,30
+2025-11-25,Paracetamol,31
+2025-11-25,Cough Syrup,23
+2025-11-25,Antacid,37
+2025-11-25,Antibiotic,20
+2025-11-25,Vitamin C,21
+2025-11-26,Paracetamol,43
+2025-11-26,Cough Syrup,17
+2025-11-26,Antacid,31
+2025-11-26,Antibiotic,22
+2025-11-26,Vitamin C,26
+2025-11-27,Paracetamol,37
+2025-11-27,Cough Syrup,27
+2025-11-27,Antacid,36
+2025-11-27,Antibiotic,22
+2025-11-27,Vitamin C,29
+2025-11-28,Paracetamol,46
+2025-11-28,Cough Syrup,26
+2025-11-28,Antacid,33
+2025-11-28,Antibiotic,19
+2025-11-28,Vitamin C,25
+2025-11-29,Paracetamol,27
+2025-11-29,Cough Syrup,17
+2025-11-29,Antacid,25
+2025-11-29,Antibiotic,16
+2025-11-29,Vitamin C,26
+2025-11-30,Paracetamol,32
+2025-11-30,Cough Syrup,22
+2025-11-30,Antacid,30
+2025-11-30,Antibiotic,15
+2025-11-30,Vitamin C,23
+2025-12-01,Paracetamol,48
+2025-12-01,Cough Syrup,45
+2025-12-01,Antacid,32
+2025-12-01,Antibiotic,19
+2025-12-01,Vitamin C,37
+2025-12-02,Paracetamol,61
+2025-12-02,Cough Syrup,37
+2025-12-02,Antacid,31
+2025-12-02,Antibiotic,24
+2025-12-02,Vitamin C,31
+2025-12-03,Paracetamol,53
+2025-12-03,Cough Syrup,30
+2025-12-03,Antacid,27
+2025-12-03,Antibiotic,26
+2025-12-03,Vitamin C,38
+2025-12-04,Paracetamol,47
+2025-12-04,Cough Syrup,40
+2025-12-04,Antacid,29
+2025-12-04,Antibiotic,23
+2025-12-04,Vitamin C,40
+2025-12-05,Paracetamol,44
+2025-12-05,Cough Syrup,38
+2025-12-05,Antacid,28
+2025-12-05,Antibiotic,17
+2025-12-05,Vitamin C,32
+2025-12-06,Paracetamol,49
+2025-12-06,Cough Syrup,33
+2025-12-06,Antacid,19
+2025-12-06,Antibiotic,14
+2025-12-06,Vitamin C,29
+2025-12-07,Paracetamol,49
+2025-12-07,Cough Syrup,30
+2025-12-07,Antacid,28
+2025-12-07,Antibiotic,19
+2025-12-07,Vitamin C,32
+2025-12-08,Paracetamol,40
+2025-12-08,Cough Syrup,43
+2025-12-08,Antacid,28
+2025-12-08,Antibiotic,25
+2025-12-08,Vitamin C,32
+2025-12-09,Paracetamol,51
+2025-12-09,Cough Syrup,40
+2025-12-09,Antacid,28
+2025-12-09,Antibiotic,24
+2025-12-09,Vitamin C,35
+2025-12-10,Paracetamol,45
+2025-12-10,Cough Syrup,46
+2025-12-10,Antacid,33
+2025-12-10,Antibiotic,20
+2025-12-10,Vitamin C,39
+2025-12-11,Paracetamol,44
+2025-12-11,Cough Syrup,31
+2025-12-11,Antacid,33
+2025-12-11,Antibiotic,17
+2025-12-11,Vitamin C,41
+2025-12-12,Paracetamol,48
+2025-12-12,Cough Syrup,37
+2025-12-12,Antacid,31
+2025-12-12,Antibiotic,24
+2025-12-12,Vitamin C,32
+2025-12-13,Paracetamol,44
+2025-12-13,Cough Syrup,31
+2025-12-13,Antacid,20
+2025-12-13,Antibiotic,18
+2025-12-13,Vitamin C,35
+2025-12-14,Paracetamol,50
+2025-12-14,Cough Syrup,34
+2025-12-14,Antacid,20
+2025-12-14,Antibiotic,20
+2025-12-14,Vitamin C,33
+2025-12-15,Paracetamol,54
+2025-12-15,Cough Syrup,42
+2025-12-15,Antacid,31
+2025-12-15,Antibiotic,22
+2025-12-15,Vitamin C,33
+2025-12-16,Paracetamol,36
+2025-12-16,Cough Syrup,40
+2025-12-16,Antacid,30
+2025-12-16,Antibiotic,24
+2025-12-16,Vitamin C,29
+2025-12-17,Paracetamol,54
+2025-12-17,Cough Syrup,49
+2025-12-17,Antacid,29
+2025-12-17,Antibiotic,22
+2025-12-17,Vitamin C,38
+2025-12-18,Paracetamol,63
+2025-12-18,Cough Syrup,32
+2025-12-18,Antacid,30
+2025-12-18,Antibiotic,20
+2025-12-18,Vitamin C,33
+2025-12-19,Paracetamol,49
+2025-12-19,Cough Syrup,45
+2025-12-19,Antacid,36
+2025-12-19,Antibiotic,24
+2025-12-19,Vitamin C,34
+2025-12-20,Paracetamol,54
+2025-12-20,Cough Syrup,29
+2025-12-20,Antacid,22
+2025-12-20,Antibiotic,14
+2025-12-20,Vitamin C,35
+2025-12-21,Paracetamol,46
+2025-12-21,Cough Syrup,41
+2025-12-21,Antacid,19
+2025-12-21,Antibiotic,22
+2025-12-21,Vitamin C,30
+2025-12-22,Paracetamol,55
+2025-12-22,Cough Syrup,29
+2025-12-22,Antacid,35
+2025-12-22,Antibiotic,25
+2025-12-22,Vitamin C,36
+2025-12-23,Paracetamol,54
+2025-12-23,Cough Syrup,34
+2025-12-23,Antacid,27
+2025-12-23,Antibiotic,21
+2025-12-23,Vitamin C,27
+2025-12-24,Paracetamol,55
+2025-12-24,Cough Syrup,44
+2025-12-24,Antacid,26
+2025-12-24,Antibiotic,24
+2025-12-24,Vitamin C,35
+2025-12-25,Paracetamol,52
+2025-12-25,Cough Syrup,34
+2025-12-25,Antacid,26
+2025-12-25,Antibiotic,26
+2025-12-25,Vitamin C,36
+2025-12-26,Paracetamol,63
+2025-12-26,Cough Syrup,38
+2025-12-26,Antacid,25
+2025-12-26,Antibiotic,26
+2025-12-26,Vitamin C,39
+2025-12-27,Paracetamol,44
+2025-12-27,Cough Syrup,36
+2025-12-27,Antacid,22
+2025-12-27,Antibiotic,18
+2025-12-27,Vitamin C,29
+2025-12-28,Paracetamol,33
+2025-12-28,Cough Syrup,30
+2025-12-28,Antacid,28
+2025-12-28,Antibiotic,19
+2025-12-28,Vitamin C,24
+2025-12-29,Paracetamol,39
+2025-12-29,Cough Syrup,47
+2025-12-29,Antacid,29
+2025-12-29,Antibiotic,20
+2025-12-29,Vitamin C,35
+2025-12-30,Paracetamol,39
+2025-12-30,Cough Syrup,45
+2025-12-30,Antacid,28
+2025-12-30,Antibiotic,27
+2025-12-30,Vitamin C,36
+2025-12-31,Paracetamol,59
+2025-12-31,Cough Syrup,39
+2025-12-31,Antacid,33
+2025-12-31,Antibiotic,25
+2025-12-31,Vitamin C,39
+2026-11-26,Paracetamol,10
+2026-11-26,Paracetamol,10
