@@ -135,6 +135,23 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             );
 
+            CREATE TABLE IF NOT EXISTS invoices (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                invoice_no TEXT UNIQUE NOT NULL,
+                invoice_date TEXT NOT NULL,
+                customer_ref TEXT NOT NULL DEFAULT 'Walk-in Customer',
+                medicine TEXT NOT NULL,
+                quantity INTEGER NOT NULL CHECK(quantity > 0),
+                unit_price REAL NOT NULL CHECK(unit_price >= 0),
+                tax_pct REAL NOT NULL DEFAULT 5.0,
+                subtotal REAL NOT NULL,
+                tax_amount REAL NOT NULL,
+                total_amount REAL NOT NULL,
+                status TEXT NOT NULL DEFAULT 'Paid' CHECK(status IN ('Paid', 'Pending')),
+                issued_by TEXT NOT NULL DEFAULT 'Pharmacist',
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            );
+
             CREATE INDEX IF NOT EXISTS idx_batches_med_exp ON batches(medicine_id, expiry_date);
             CREATE INDEX IF NOT EXISTS idx_sales_date ON sales(sale_date);
             """
@@ -275,6 +292,54 @@ def delete_note(note_id: int, db_path: Path = DB_PATH) -> bool:
     """Delete a quick note by ID."""
     with get_db(db_path) as conn:
         cur = conn.execute("DELETE FROM notes WHERE id = ?", (note_id,))
+        return cur.rowcount > 0
+
+
+def list_invoices(db_path: Path = DB_PATH) -> list[dict]:
+    """Return recent pharmacy invoices."""
+    with get_db(db_path) as conn:
+        rows = conn.execute(
+            "SELECT * FROM invoices ORDER BY id DESC LIMIT 100"
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+
+def create_manual_invoice(
+    invoice_date: str,
+    customer_ref: str,
+    medicine: str,
+    quantity: int,
+    unit_price: float,
+    tax_pct: float,
+    status_val: str,
+    issued_by: str,
+    db_path: Path = DB_PATH,
+) -> dict:
+    """Create a manual pharmacy invoice record."""
+    subtotal = round(quantity * unit_price, 2)
+    tax_amount = round(subtotal * (tax_pct / 100.0), 2)
+    total_amount = round(subtotal + tax_amount, 2)
+    inv_no = f"INV-{invoice_date.replace('-', '')}-{int(datetime.now().timestamp() * 1000) % 100000:05d}"
+    with get_db(db_path) as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO invoices (
+                invoice_no, invoice_date, customer_ref, medicine, quantity,
+                unit_price, tax_pct, subtotal, tax_amount, total_amount, status, issued_by
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            RETURNING *
+            """,
+            (inv_no, invoice_date, customer_ref.strip() or "Walk-in Customer", medicine.strip(), quantity, unit_price, tax_pct, subtotal, tax_amount, total_amount, status_val, issued_by),
+        )
+        return dict(cur.fetchone())
+
+
+def toggle_invoice_status(invoice_id: int, new_status: str, db_path: Path = DB_PATH) -> bool:
+    """Update invoice payment status (Paid / Pending)."""
+    if new_status not in ("Paid", "Pending"):
+        return False
+    with get_db(db_path) as conn:
+        cur = conn.execute("UPDATE invoices SET status = ? WHERE id = ?", (new_status, invoice_id))
         return cur.rowcount > 0
 
 
@@ -453,6 +518,21 @@ def record_fefo_sale(
             VALUES (?, ?, ?, ?, ?, ?)
             """,
             (sale_date, med_id, quantity, unit_price, total_amount, dispensed_by),
+        )
+
+        # Auto-create a pharmacy invoice for this FEFO dispense
+        tax_pct = 5.0
+        tax_amt = round(total_amount * (tax_pct / 100.0), 2)
+        grand_total = round(total_amount + tax_amt, 2)
+        inv_no = f"INV-{sale_date.replace('-', '')}-{int(datetime.now().timestamp() * 1000) % 100000:05d}"
+        conn.execute(
+            """
+            INSERT INTO invoices (
+                invoice_no, invoice_date, customer_ref, medicine, quantity,
+                unit_price, tax_pct, subtotal, tax_amount, total_amount, status, issued_by
+            ) VALUES (?, ?, 'Counter Dispense', ?, ?, ?, ?, ?, ?, ?, 'Paid', ?)
+            """,
+            (inv_no, sale_date, medicine_name, quantity, unit_price, tax_pct, total_amount, tax_amt, grand_total, dispensed_by),
         )
 
     try:

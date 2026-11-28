@@ -2,6 +2,7 @@ import {
   ArrowRight,
   Boxes,
   Cpu,
+  FileText,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -42,6 +43,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/inventory', label: 'Inventory & Batches', short: 'IB', icon: <Boxes className="h-4 w-4" />, roles: ['admin', 'inventory_manager', 'pharmacist'] },
   { to: '/dispensing', label: 'Dispensing (FEFO)', short: 'FE', icon: <Pill className="h-4 w-4" />, roles: ['admin', 'pharmacist'] },
   { to: '/analytics', label: 'ML Models', short: 'ML', icon: <Cpu className="h-4 w-4" />, roles: ['admin'] },
+  { to: '/invoices', label: 'Invoices', short: 'IN', icon: <FileText className="h-4 w-4" />, roles: ['admin', 'pharmacist', 'inventory_manager'] },
   { to: '/users', label: 'Staff & Users', short: 'SU', icon: <Users className="h-4 w-4" />, roles: ['admin'] },
 ];
 
@@ -57,10 +59,43 @@ export function AppLayout({ title, subtitle, children }: { title: string; subtit
   const [noteText, setNoteText] = useState('');
   const [noteTag, setNoteTag] = useState('Shift Note');
   const [savingNote, setSavingNote] = useState(false);
+  const [pullProgress, setPullProgress] = useState(0);
 
   const allowed = NAV_ITEMS.filter((item) => user && item.roles.includes(user.role));
   const currentIdx = allowed.findIndex((item) => item.to === location.pathname);
   const nextPage = allowed.length > 1 ? allowed[(currentIdx + 1) % allowed.length] : null;
+
+  // Telegram-style bottom pull-to-next-page synced to wheel scroll at bottom
+  useEffect(() => {
+    if (!nextPage) return;
+    setPullProgress(0);
+    let decayTimer: number | undefined;
+
+    function onWheel(e: WheelEvent) {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+      if (atBottom && e.deltaY > 0) {
+        setPullProgress((prev) => {
+          const next = Math.min(100, prev + Math.min(e.deltaY * 0.22, 24));
+          if (next >= 100 && nextPage) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            navigate(nextPage.to);
+            return 0;
+          }
+          return next;
+        });
+        window.clearTimeout(decayTimer);
+        decayTimer = window.setTimeout(() => setPullProgress(0), 900);
+      } else if (e.deltaY < 0) {
+        setPullProgress(0);
+      }
+    }
+
+    window.addEventListener('wheel', onWheel, { passive: true });
+    return () => {
+      window.removeEventListener('wheel', onWheel);
+      window.clearTimeout(decayTimer);
+    };
+  }, [location.pathname, nextPage?.to]);
 
   const initials = (user?.full_name ?? 'MP')
     .split(' ')
@@ -322,19 +357,38 @@ export function AppLayout({ title, subtitle, children }: { title: string; subtit
         <main key={location.pathname} className="page-transition flex-1 p-4 sm:p-8 pt-4 max-w-[1400px] w-full mx-auto flex flex-col">
           <div className="flex-1">{children}</div>
 
-          {/* Bottom Next-Page Circle Preview Transition Dock */}
+          {/* Telegram-Style Scroll-Synced Next-Page Circular Progress Dock */}
           {nextPage && (
-            <div className="mt-10 pt-6 border-t border-slate-200/80 flex items-center justify-end">
+            <div className="mt-10 pt-6 border-t border-slate-200/80 flex items-center justify-between gap-4">
+              <span className="text-xs text-slate-400">
+                {pullProgress > 0
+                  ? `Keep scrolling down to open ${nextPage.label} (${Math.round(pullProgress)}%)`
+                  : `Scroll at bottom or click to continue to ${nextPage.label}`}
+              </span>
               <button
                 type="button"
                 onClick={() => {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                   navigate(nextPage.to);
                 }}
-                className="group inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-white border border-slate-200 shadow-sm hover:border-[#0A58CA] hover:shadow-md transition-all duration-200"
+                className="group inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm hover:border-[#0A58CA] hover:shadow-md transition-all duration-200"
               >
-                <div className="h-8 w-8 rounded-full bg-[#EFF6FF] text-[#0A58CA] font-bold text-xs flex items-center justify-center">
-                  {nextPage.short}
+                <div className="relative h-9 w-9 flex items-center justify-center">
+                  <svg className="h-9 w-9 -rotate-90" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="15" fill="none" stroke="#E2E8F0" strokeWidth="3" />
+                    <circle
+                      cx="18"
+                      cy="18"
+                      r="15"
+                      fill="none"
+                      stroke="#0A58CA"
+                      strokeWidth="3"
+                      strokeDasharray="94.25"
+                      strokeDashoffset={94.25 - (94.25 * pullProgress) / 100}
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <span className="absolute text-[10px] font-bold text-[#0A58CA]">{nextPage.short}</span>
                 </div>
                 <div className="text-left">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Next Page</div>

@@ -8,7 +8,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 from sklearn.model_selection import TimeSeriesSplit
@@ -37,6 +37,17 @@ def load_and_clean_data(raw_path: Path = RAW_DATA_PATH) -> tuple[pd.DataFrame, d
     df = df.drop_duplicates(subset=["date", "medicine"], keep="last")
     df = df.sort_values(["medicine", "date"]).reset_index(drop=True)
 
+    # Exclude newly added medicines with < 30 days of history from ML training
+    counts = df["medicine"].value_counts()
+    eligible_meds = counts[counts >= 30].index.tolist()
+    if eligible_meds:
+        df = df[df["medicine"].isin(eligible_meds)].copy()
+
+    # Cap extreme single-day bulk spikes per medicine (99th percentile)
+    df["quantity_sold"] = df.groupby("medicine")["quantity_sold"].transform(
+        lambda s: s.clip(upper=max(s.quantile(0.99), s.median() * 3.0))
+    )
+
     medicines = sorted(df["medicine"].unique().tolist())
     medicine_to_code = {med: idx for idx, med in enumerate(medicines)}
     clean_df = add_calendar_features(df, medicine_to_code)
@@ -55,7 +66,7 @@ def _evaluate(y_true: np.ndarray, y_pred: np.ndarray) -> tuple[float, float]:
 
 
 def _naive_baseline_predict(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
-    """Predict same day last week (t - 7 days) using full known history up to t-7."""
+    """Predict same day last week (t - 7 days)."""
     history = pd.concat([train, test], ignore_index=True)
     lookup = history.set_index(["medicine", "date"])["quantity_sold"].to_dict()
     med_means = train.groupby("medicine")["quantity_sold"].mean().to_dict()
@@ -75,12 +86,13 @@ def _tune_random_forest(X_train: pd.DataFrame, y_train: pd.Series) -> RandomFore
     best_params: dict[str, int] = {"n_estimators": 200, "max_depth": 10}
 
     for n_est in (100, 200, 300):
-        for depth in (5, 10, 20):
+        for depth in (6, 10, 16):
             scores: list[float] = []
             for tr_idx, val_idx in tscv.split(X_train):
                 model = RandomForestRegressor(
                     n_estimators=n_est,
                     max_depth=depth,
+                    min_samples_leaf=2,
                     random_state=RANDOM_STATE,
                     n_jobs=-1,
                 )
@@ -95,6 +107,7 @@ def _tune_random_forest(X_train: pd.DataFrame, y_train: pd.Series) -> RandomFore
     final_rf = RandomForestRegressor(
         n_estimators=best_params["n_estimators"],
         max_depth=best_params["max_depth"],
+        min_samples_leaf=2,
         random_state=RANDOM_STATE,
         n_jobs=-1,
     )
@@ -126,11 +139,14 @@ def _arima_predict(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
 
 
 def train_and_evaluate(raw_path: Path = RAW_DATA_PATH, model_path: Path = MODEL_PATH) -> dict[str, object]:
-    """Run full time-split training, comparison, and export best model."""
+    """Run full time-split training, comparison, and export models."""
     df, medicine_to_code = load_and_clean_data(raw_path)
     df = df.sort_values("date").reset_index(drop=True)
 
+    # Use time-based split on the dense series (last ~17% = ~4 months of daily data)
     cut_date = df["date"].max() - pd.DateOffset(months=4)
+    if (df["date"] > cut_date).sum() < 60:
+        cut_date = df["date"].iloc[int(len(df) * 0.83)]
     train = df[df["date"] <= cut_date].copy()
     test = df[df["date"] > cut_date].copy()
 
@@ -138,7 +154,7 @@ def train_and_evaluate(raw_path: Path = RAW_DATA_PATH, model_path: Path = MODEL_
     X_test, y_test = test[FEATURES], test["quantity_sold"]
 
     results: list[dict[str, object]] = []
-    tabular_models: dict[str, tuple[object, np.ndarray, float]] = {}
+    tabular_models: dict[str, dict[str, object]] = {}
 
     # 1. Naive Baseline
     naive_preds = _naive_baseline_predict(train, test)
@@ -151,36 +167,59 @@ def train_and_evaluate(raw_path: Path = RAW_DATA_PATH, model_path: Path = MODEL_
     lr_preds = np.clip(lr.predict(X_test), 0, None)
     lr_mae, lr_rmse = _evaluate(y_test.values, lr_preds)
     results.append({"Model": "Linear Regression", "MAE": lr_mae, "RMSE": lr_rmse})
-    tabular_models["Linear Regression"] = (lr, lr_preds, lr_rmse)
+    tabular_models["Linear Regression"] = {"model": lr, "preds": lr_preds, "rmse": lr_rmse}
 
-    # 3. Random Forest (tuned)
+    # 3. Random Forest (Tuned)
     rf = _tune_random_forest(X_train, y_train)
     rf_preds = np.clip(rf.predict(X_test), 0, None)
     rf_mae, rf_rmse = _evaluate(y_test.values, rf_preds)
     results.append({"Model": "Random Forest (Tuned)", "MAE": rf_mae, "RMSE": rf_rmse})
-    tabular_models["Random Forest (Tuned)"] = (rf, rf_preds, rf_rmse)
+    tabular_models["Random Forest (Tuned)"] = {"model": rf, "preds": rf_preds, "rmse": rf_rmse}
 
-    # 4. ARIMA (Time-Series Comparison)
+    # 4. Gradient Boosting
+    gbr = GradientBoostingRegressor(
+        n_estimators=220,
+        max_depth=4,
+        learning_rate=0.06,
+        random_state=RANDOM_STATE,
+    )
+    gbr.fit(X_train, y_train)
+    gbr_preds = np.clip(gbr.predict(X_test), 0, None)
+    gbr_mae, gbr_rmse = _evaluate(y_test.values, gbr_preds)
+    results.append({"Model": "Gradient Boosting", "MAE": gbr_mae, "RMSE": gbr_rmse})
+    tabular_models["Gradient Boosting"] = {"model": gbr, "preds": gbr_preds, "rmse": gbr_rmse}
+
+    # 5. ARIMA (Time-Series Comparison)
     arima_preds = _arima_predict(train, test)
     arima_mae, arima_rmse = _evaluate(y_test.values, arima_preds)
     results.append({"Model": "ARIMA (1,1,1)", "MAE": arima_mae, "RMSE": arima_rmse})
 
     metrics_df = pd.DataFrame(results).sort_values("RMSE").reset_index(drop=True)
 
-    # Best tabular model for arbitrary future calendar forecasting in Streamlit
-    best_name = min(tabular_models, key=lambda k: tabular_models[k][2])
-    best_model, best_preds, best_rmse = tabular_models[best_name]
+    best_name = min(tabular_models, key=lambda k: float(tabular_models[k]["rmse"]))
+    best_entry = tabular_models[best_name]
 
     test_eval = test[["date", "medicine", "quantity_sold"]].copy()
-    test_eval["predicted"] = np.round(best_preds, 2)
+    test_eval["predicted"] = np.round(best_entry["preds"], 2)  # type: ignore[arg-type]
+
+    # Store per-model test evaluations so Admin can switch models cleanly
+    available_models = {
+        name: {
+            "model": entry["model"],
+            "rmse": float(entry["rmse"]),
+            "test_preds": np.round(entry["preds"], 2).tolist(),  # type: ignore[arg-type]
+        }
+        for name, entry in tabular_models.items()
+    }
 
     artifact = {
-        "model": best_model,
+        "model": best_entry["model"],
         "model_name": best_name,
+        "available_models": available_models,
         "features": FEATURES,
         "medicine_to_code": medicine_to_code,
         "medicines": sorted(medicine_to_code.keys()),
-        "rmse": best_rmse,
+        "rmse": float(best_entry["rmse"]),
         "naive_rmse": naive_rmse,
         "metrics_df": metrics_df,
         "test_eval": test_eval,

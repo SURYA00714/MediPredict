@@ -114,6 +114,7 @@ export interface ForecastResponse {
 
 export interface AnalyticsResponse {
   model_name: string;
+  available_models?: string[];
   rmse: number;
   metrics: Array<{ Model: string; MAE: number; RMSE: number }>;
   medicines: string[];
@@ -132,4 +133,21 @@ export interface AnalyticsResponse {
     feature: string;
     importance: number;
   }>;
+}
+
+export interface InvoiceRecord {
+  id: number;
+  invoice_no: string;
+  invoice_date: string;
+  customer_ref: string;
+  medicine: string;
+  quantity: number;
+  unit_price: number;
+  tax_pct: number;
+  subtotal: number;
+  tax_amount: number;
+  total_amount: number;
+  status: 'Paid' | 'Pending';
+  issued_by: string;
+  created_at: string;
 }

@@ -10,8 +10,9 @@ gsap.registerPlugin(useGSAP);
 const RAIL_ITEMS = [
   { id: 'intro', num: '01', label: 'Intro', hint: 'Seasonal demand intelligence' },
   { id: 'methodology', num: '02', label: 'Methodology', hint: 'ML forecasting & FEFO' },
-  { id: 'history', num: '03', label: 'Inventory History', hint: 'Batch ledger & audit trail' },
-  { id: 'roles', num: '04', label: 'Access Roles', hint: 'Staff permissions & RBAC' },
+  { id: 'forecasting', num: '03', label: 'Forecasting', hint: 'Safety stock & lead time' },
+  { id: 'invoicing', num: '04', label: 'FEFO & Invoices', hint: 'Batch safety & billing' },
+  { id: 'roles', num: '05', label: 'Access Roles', hint: 'Staff permissions & RBAC' },
 ];
 
 const PILLARS = [
@@ -19,7 +20,7 @@ const PILLARS = [
     num: '01',
     tag: 'DEMAND FORECASTING',
     title: 'Seasonal & Holiday ML Forecasting',
-    body: 'Time-split evaluation across Naive Baseline, Linear Regression, Tuned Random Forest, and ARIMA(1,1,1) captures winter, monsoon, and weekend demand shifts with verified MAE and RMSE.',
+    body: 'Time-split evaluation across Gradient Boosting, Tuned Random Forest, Linear Regression, Naive Baseline, and ARIMA(1,1,1) captures winter, monsoon, and weekend demand shifts.',
   },
   {
     num: '02',
@@ -74,7 +75,6 @@ export function LandingPage() {
 
   return (
     <div ref={rootRef} className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111827]">
-      {/* Minimalist Header: Brand left, Sign In right */}
       <header className="w-full border-b border-[#E5E7EB] bg-white/95 backdrop-blur sticky top-0 z-30">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
           <Link to="/" className="font-display font-extrabold text-base tracking-[0.14em] uppercase text-[#111827]">
@@ -92,7 +92,7 @@ export function LandingPage() {
 
       <main className="flex-1 max-w-[1360px] w-full mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Larger Sticky Left Editorial Rail */}
+          {/* Sticky Left Editorial Rail */}
           <aside className="hidden lg:block lg:col-span-3 pt-14 pb-16">
             <nav
               aria-label="Section Navigation"
@@ -124,7 +124,6 @@ export function LandingPage() {
             </nav>
           </aside>
 
-          {/* Right Main Editorial Flow */}
           <div className="lg:col-span-9">
             {/* 01 Intro */}
             <section id="intro" className="pt-10 pb-12 lg:pt-14 lg:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -187,46 +186,78 @@ export function LandingPage() {
               ))}
             </section>
 
-            {/* 03 Inventory History & Audit Trail */}
-            <section id="history" className="py-12 border-b border-[#E5E7EB]">
+            {/* 03 Forecasting & Safety Stock */}
+            <section id="forecasting" className="py-12 border-b border-[#E5E7EB]">
               <div className="mb-8">
                 <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F766E]">
-                  Inventory History &amp; Audit
+                  Demand Forecasting Engine
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111827] mt-1">
-                  Complete Traceability From Receipt to Dispense
+                  From Daily Predictions to Exact Purchase Orders
                 </h2>
                 <p className="text-sm text-slate-600 mt-2 max-w-2xl leading-relaxed">
-                  Every inbound shipment, batch expiry status, and FEFO counter sale is logged in SQLite and synced to your training dataset—giving pharmacists full historical visibility without manual spreadsheets.
+                  Switch between Line, Bar, and Area visualizations, inspect 95% confidence bounds, and calculate reorder quantities that account for supplier lead times and shelf-life caps.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <div className="p-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFC]">
-                  <div className="text-2xl font-display font-bold text-[#111827]">2+ Years</div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mt-1">Daily Sales History</div>
+                  <div className="text-2xl font-display font-bold text-[#111827]">5 Models</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mt-1">Benchmarked on Holdout</div>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                    Captures full seasonal cycles across winter, summer, monsoon, and autumn.
+                    Gradient Boosting, Random Forest, Linear Regression, ARIMA, and Naive Baseline evaluated with MAE &amp; RMSE.
                   </p>
                 </div>
                 <div className="p-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFC]">
-                  <div className="text-2xl font-display font-bold text-[#111827]">FEFO Ledger</div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mt-1">Zero Expired Sales</div>
+                  <div className="text-2xl font-display font-bold text-[#111827]">95% Buffer</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mt-1">Safety Stock Formula</div>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                    Automatically deducts earliest-expiring valid batches and blocks expired lots.
+                    Uses 1.65 × RMSE × √(horizon + lead time) to protect patients from unexpected demand spikes.
                   </p>
                 </div>
                 <div className="p-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFC]">
-                  <div className="text-2xl font-display font-bold text-[#111827]">CSV Ready</div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mt-1">1-Click Audit Exports</div>
+                  <div className="text-2xl font-display font-bold text-[#111827]">7–30 Days</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0F766E] mt-1">Flexible Horizons</div>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                    Export inventory risk matrices, batch expiry reports, and daily forecast schedules.
+                    Plan weekly or monthly supplier orders with instant CSV schedule exports.
                   </p>
                 </div>
               </div>
             </section>
 
-            {/* 04 Access Roles */}
+            {/* 04 FEFO & Clinical Invoicing */}
+            <section id="invoicing" className="py-12 border-b border-[#E5E7EB]">
+              <div className="mb-8">
+                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F766E]">
+                  Counter Operations &amp; Billing
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111827] mt-1">
+                  Automated FEFO Dispensing &amp; Pharmacy Invoicing
+                </h2>
+                <p className="text-sm text-slate-600 mt-2 max-w-2xl leading-relaxed">
+                  Every counter sale automatically deducts from the earliest-expiring valid batch and generates a printable, tax-calculated invoice—eliminating manual billing errors and expired-drug risk.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="p-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFC]">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Zero Expired Dispensing</div>
+                  <h3 className="font-display text-lg font-bold mt-2">Interactive Risk Filtering</h3>
+                  <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    Filter stock by Healthy, Medium, or High risk directly from the dashboard donut chart, and add new stock batches manually in seconds.
+                  </p>
+                </div>
+                <div className="p-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFC]">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Instant Billing Ledger</div>
+                  <h3 className="font-display text-lg font-bold mt-2">Invoices &amp; Shift Notes</h3>
+                  <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    Track Paid and Pending invoices with CSV export and printable receipts, plus shared shift notes accessible from any page.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* 05 Access Roles */}
             <section id="roles" className="py-12">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
@@ -250,14 +281,14 @@ export function LandingPage() {
                   <div className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Administrator</div>
                   <h3 className="font-display text-lg font-bold mt-2">Full Governance &amp; Staff</h3>
                   <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    Create staff accounts, inspect holdout model benchmarks, upload CSV sales data, and audit expiry risk value.
+                    Create staff accounts, switch active ML models, upload CSV sales data, and audit expiry risk value.
                   </p>
                 </div>
                 <div className="p-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFC]">
                   <div className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Pharmacist</div>
-                  <h3 className="font-display text-lg font-bold mt-2">FEFO Counter Dispensing</h3>
+                  <h3 className="font-display text-lg font-bold mt-2">FEFO Counter &amp; Invoices</h3>
                   <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    Record daily sales with automatic First-Expire-First-Out batch deduction and consult 7–30 day demand forecasts.
+                    Record daily sales with automatic FEFO deduction, issue invoices, and consult 7–30 day demand forecasts.
                   </p>
                 </div>
                 <div className="p-6 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFC]">

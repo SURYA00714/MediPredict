@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Loading3D } from '@/components/3d/Loading3D';
 import { ErrorBoundary } from '@/components/ui/Primitives';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import type { UserRole } from '@/types';
@@ -11,7 +12,9 @@ const ForecastingPage = lazy(() => import('@/features/ForecastingPage').then((m)
 const InventoryPage = lazy(() => import('@/features/InventoryPage').then((m) => ({ default: m.InventoryPage })));
 const DispensingPage = lazy(() => import('@/features/DispensingPage').then((m) => ({ default: m.DispensingPage })));
 const AnalyticsPage = lazy(() => import('@/features/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage })));
+const InvoicesPage = lazy(() => import('@/features/InvoicesPage').then((m) => ({ default: m.InvoicesPage })));
 const UsersPage = lazy(() => import('@/features/UsersPage').then((m) => ({ default: m.UsersPage })));
+const NotFoundPage = lazy(() => import('@/features/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
 function ProtectedRoute({ roles, children }: { roles: UserRole[]; children: JSX.Element }) {
   const { user, isLoading } = useAuth();
@@ -35,13 +38,7 @@ export default function App() {
     <ErrorBoundary>
       <AuthProvider>
         <BrowserRouter>
-          <Suspense
-            fallback={
-              <div className="min-h-screen flex items-center justify-center bg-[#F0F4F8] text-sm text-slate-600">
-                Loading MediPredict…
-              </div>
-            }
-          >
+          <Suspense fallback={<Loading3D />}>
             <Routes>
               <Route path="/" element={<LandingPage />} />
               <Route path="/login" element={<LoginPage />} />
@@ -86,6 +83,14 @@ export default function App() {
                 }
               />
               <Route
+                path="/invoices"
+                element={
+                  <ProtectedRoute roles={['admin', 'pharmacist', 'inventory_manager']}>
+                    <InvoicesPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
                 path="/users"
                 element={
                   <ProtectedRoute roles={['admin']}>
@@ -93,7 +98,7 @@ export default function App() {
                   </ProtectedRoute>
                 }
               />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </BrowserRouter>

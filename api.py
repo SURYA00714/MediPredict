@@ -158,6 +158,24 @@ class NoteCreateRequest(BaseModel):
     tag: str = Field(default="General", max_length=40)
 
 
+class SelectModelRequest(BaseModel):
+    model_name: str = Field(..., min_length=1, max_length=80)
+
+
+class InvoiceCreateRequest(BaseModel):
+    invoice_date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
+    customer_ref: str = Field(default="Walk-in Customer", max_length=120)
+    medicine: str = Field(..., min_length=1, max_length=120)
+    quantity: int = Field(..., ge=1, le=100_000)
+    unit_price: float = Field(..., gt=0)
+    tax_pct: float = Field(default=5.0, ge=0, le=50)
+    status: str = Field(default="Paid", pattern=r"^(Paid|Pending)$")
+
+
+class InvoiceStatusRequest(BaseModel):
+    status: str = Field(..., pattern=r"^(Paid|Pending)$")
+
+
 # ── Endpoints ────────────────────────────────────────────────────────────────
 @app.get("/api/health")
 def health() -> dict[str, Any]:
@@ -336,14 +354,32 @@ def forecast(
 ) -> dict[str, Any]:
     bundle = _get_bundle()
     mc: dict[str, int] = bundle["medicine_to_code"]
-    if req.medicine not in mc:
-        raise HTTPException(status_code=400, detail=f"'{req.medicine}' is not in the trained model.")
-
     dates = pd.date_range(date.fromisoformat(req.start_date), periods=req.horizon_days, freq="D")
-    df_future = pd.DataFrame({"date": dates, "medicine": req.medicine})
-    feat_df = add_calendar_features(df_future, mc)
-    preds = np.clip(bundle["model"].predict(feat_df[bundle["features"]]), 0, None)
-    rmse = float(bundle["rmse"])
+
+    if req.medicine in mc:
+        df_future = pd.DataFrame({"date": dates, "medicine": req.medicine})
+        feat_df = add_calendar_features(df_future, mc)
+        preds = np.clip(bundle["model"].predict(feat_df[bundle["features"]]), 0, None)
+        rmse = float(bundle["rmse"])
+        model_label = str(bundle["model_name"])
+    else:
+        # Newly added medicine not yet in 2-year ML training set: use SQLite sales or reorder baseline
+        sales_df = db.get_sales_history_df(200)
+        med_sales = sales_df[sales_df["medicine"] == req.medicine] if not sales_df.empty else pd.DataFrame()
+        if not med_sales.empty:
+            base_val = float(med_sales["quantity"].mean())
+            rmse = max(2.0, round(base_val * 0.15, 2))
+        else:
+            meds_df = db.get_medicines_df()
+            m_row = meds_df[meds_df["name"] == req.medicine]
+            base_val = float(m_row["reorder_level"].iloc[0]) / 2.0 if not m_row.empty else 10.0
+            rmse = 3.0
+        feat_df = add_calendar_features(
+            pd.DataFrame({"date": dates, "medicine": req.medicine}),
+            {req.medicine: 0},
+        )
+        preds = np.array([base_val * (0.9 if w == 1 else 1.05) for w in feat_df["is_weekend"]], dtype=float)
+        model_label = "Statistical Baseline (New Item)"
 
     feat_df["predicted"] = np.round(preds, 1)
     feat_df["upper"] = np.round(preds + 1.65 * rmse, 1)
@@ -365,7 +401,7 @@ def forecast(
 
     cdf = _get_clean_df()
     history: list[dict[str, Any]] = []
-    if cdf is not None and not cdf.empty:
+    if cdf is not None and not cdf.empty and req.medicine in mc:
         hist = cdf[cdf["medicine"] == req.medicine].sort_values("date").tail(30).copy()
         hist["date"] = hist["date"].dt.strftime("%Y-%m-%d")
         history = hist[["date", "quantity_sold"]].to_dict(orient="records")
@@ -379,7 +415,7 @@ def forecast(
             "suggested_order": suggested_order,
             "expiry_capped": expiry_capped,
             "rmse": rmse,
-            "model_name": bundle["model_name"],
+            "model_name": model_label,
         },
         "schedule": feat_df[["date_str", "season", "is_holiday", "predicted", "lower", "upper"]]
         .rename(columns={"date_str": "date"})
@@ -417,6 +453,7 @@ def analytics(_: dict[str, Any] = Depends(require_roles("admin"))) -> dict[str, 
 
     return {
         "model_name": bundle["model_name"],
+        "available_models": list(bundle.get("available_models", {}).keys()),
         "rmse": float(bundle["rmse"]),
         "metrics": bundle["metrics_df"].to_dict(orient="records"),
         "medicines": bundle["medicines"],
@@ -424,6 +461,62 @@ def analytics(_: dict[str, Any] = Depends(require_roles("admin"))) -> dict[str, 
         "seasonal": seasonal,
         "feature_importance": feature_importance,
     }
+
+
+@app.post("/api/analytics/select-model")
+def select_model(
+    req: SelectModelRequest,
+    _: dict[str, Any] = Depends(require_roles("admin")),
+) -> dict[str, Any]:
+    bundle = _get_bundle()
+    avail = bundle.get("available_models", {})
+    if req.model_name not in avail:
+        raise HTTPException(status_code=400, detail=f"Model '{req.model_name}' not available.")
+    chosen = avail[req.model_name]
+    bundle["model"] = chosen["model"]
+    bundle["model_name"] = req.model_name
+    bundle["rmse"] = float(chosen["rmse"])
+    test_eval = bundle["test_eval"].copy()
+    test_eval["predicted"] = chosen["test_preds"]
+    bundle["test_eval"] = test_eval
+    joblib.dump(bundle, MODEL_PATH)
+    return {"message": f"Switched active model to {req.model_name}.", "model_name": req.model_name, "rmse": bundle["rmse"]}
+
+
+@app.get("/api/invoices")
+def get_invoices(
+    _: dict[str, Any] = Depends(require_roles("admin", "pharmacist", "inventory_manager")),
+) -> dict[str, Any]:
+    return {"invoices": db.list_invoices()}
+
+
+@app.post("/api/invoices")
+def create_invoice(
+    req: InvoiceCreateRequest,
+    user: dict[str, Any] = Depends(require_roles("admin", "pharmacist")),
+) -> dict[str, Any]:
+    inv = db.create_manual_invoice(
+        invoice_date=req.invoice_date,
+        customer_ref=req.customer_ref,
+        medicine=req.medicine,
+        quantity=req.quantity,
+        unit_price=req.unit_price,
+        tax_pct=req.tax_pct,
+        status_val=req.status,
+        issued_by=str(user.get("full_name", "Pharmacist")),
+    )
+    return {"invoice": inv, "message": f"Created invoice {inv['invoice_no']}."}
+
+
+@app.patch("/api/invoices/{invoice_id}")
+def update_invoice_status(
+    invoice_id: int,
+    req: InvoiceStatusRequest,
+    _: dict[str, Any] = Depends(require_roles("admin", "pharmacist")),
+) -> dict[str, Any]:
+    if not db.toggle_invoice_status(invoice_id, req.status):
+        raise HTTPException(status_code=404, detail="Invoice not found.")
+    return {"message": f"Invoice updated to {req.status}."}
 
 
 @app.post("/api/retrain")

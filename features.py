@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import holidays
+import numpy as np
 import pandas as pd
 
 FEATURES: list[str] = [
     "medicine_code",
     "day_of_week",
     "month",
+    "day_of_year",
+    "sin_doy",
+    "cos_doy",
     "season_code",
     "is_weekend",
     "is_holiday",
@@ -48,12 +52,16 @@ def add_calendar_features(
     df: pd.DataFrame,
     medicine_to_code: dict[str, int],
 ) -> pd.DataFrame:
-    """Add deterministic calendar and medicine encoding features."""
+    """Add deterministic calendar, cyclical seasonal, and medicine encoding features."""
     out = df.copy()
     out["date"] = pd.to_datetime(out["date"])
     out["medicine_code"] = out["medicine"].map(medicine_to_code)
     out["day_of_week"] = out["date"].dt.dayofweek
     out["month"] = out["date"].dt.month
+    out["day_of_year"] = out["date"].dt.dayofyear
+    angle = 2.0 * np.pi * out["day_of_year"] / 365.25
+    out["sin_doy"] = np.sin(angle)
+    out["cos_doy"] = np.cos(angle)
     out["season"] = out["month"].map(get_season)
     out["season_code"] = out["season"].map(SEASON_CODES)
     out["is_weekend"] = (out["day_of_week"] >= 5).astype(int)

@@ -29,6 +29,24 @@ export function AnalyticsPage() {
   const [file, setFile] = useState<File | null>(null);
   const [uploadStatus, setUploadStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const [retraining, setRetraining] = useState(false);
+  const [switchingModel, setSwitchingModel] = useState(false);
+
+  async function handleModelSwitch(modelName: string) {
+    setSwitchingModel(true);
+    setUploadStatus(null);
+    try {
+      const res = await apiRequest<{ message: string }>('/api/analytics/select-model', {
+        method: 'POST',
+        body: JSON.stringify({ model_name: modelName }),
+      });
+      setUploadStatus({ ok: true, text: res.message });
+      await load();
+    } catch (err) {
+      setUploadStatus({ ok: false, text: err instanceof Error ? err.message : 'Failed to switch model' });
+    } finally {
+      setSwitchingModel(false);
+    }
+  }
 
   async function load() {
     setLoading(true);
@@ -100,12 +118,12 @@ export function AnalyticsPage() {
 
       {!loading && !error && data && (
         <div className="space-y-6">
-          {/* Top Model Summary Cards */}
+          {/* Top Model Summary Cards + Switcher */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <HeroMetricCard
               label="Active Production Model"
               value={data.model_name}
-              sub="Automatically selected by lowest test error"
+              sub="Switchable below across trained algorithms"
             />
             <MetricCard
               label="Average Mistake (MAE)"
@@ -119,6 +137,28 @@ export function AnalyticsPage() {
               tone="positive"
             />
           </div>
+
+          {data.available_models && data.available_models.length > 0 && (
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="text-sm font-bold text-slate-900">Switch Active Forecasting Model</h2>
+                <p className="text-xs text-slate-500">Choose which trained algorithm powers Demand Forecast &amp; Reorder.</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {data.available_models.map((mName) => (
+                  <Button
+                    key={mName}
+                    variant={mName === data.model_name ? 'primary' : 'secondary'}
+                    size="sm"
+                    disabled={switchingModel}
+                    onClick={() => void handleModelSwitch(mName)}
+                  >
+                    {mName}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Model Comparison */}
           <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-3">
