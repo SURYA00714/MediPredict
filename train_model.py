@@ -8,7 +8,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.ensemble import GradientBoostingRegressor, HistGradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 from sklearn.model_selection import TimeSeriesSplit
@@ -188,6 +188,20 @@ def train_and_evaluate(raw_path: Path = RAW_DATA_PATH, model_path: Path = MODEL_
     gbr_mae, gbr_rmse = _evaluate(y_test.values, gbr_preds)
     results.append({"Model": "Gradient Boosting", "MAE": gbr_mae, "RMSE": gbr_rmse})
     tabular_models["Gradient Boosting"] = {"model": gbr, "preds": gbr_preds, "rmse": gbr_rmse}
+
+    # 5. HistGradientBoosting (Native Categorical Medicine + Fourier)
+    hgbr = HistGradientBoostingRegressor(
+        max_iter=250,
+        max_depth=5,
+        learning_rate=0.05,
+        categorical_features=[0],
+        random_state=RANDOM_STATE,
+    )
+    hgbr.fit(X_train, y_train)
+    hgbr_preds = np.clip(hgbr.predict(X_test), 0, None)
+    hgbr_mae, hgbr_rmse = _evaluate(y_test.values, hgbr_preds)
+    results.append({"Model": "HistGradientBoosting", "MAE": hgbr_mae, "RMSE": hgbr_rmse})
+    tabular_models["HistGradientBoosting"] = {"model": hgbr, "preds": hgbr_preds, "rmse": hgbr_rmse}
 
     # 5. ARIMA (Time-Series Comparison)
     arima_preds = _arima_predict(train, test)

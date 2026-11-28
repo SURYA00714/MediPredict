@@ -13,6 +13,8 @@ FEATURES: list[str] = [
     "day_of_year",
     "sin_doy",
     "cos_doy",
+    "sin_doy2",
+    "cos_doy2",
     "season_code",
     "is_weekend",
     "is_holiday",
@@ -62,6 +64,8 @@ def add_calendar_features(
     angle = 2.0 * np.pi * out["day_of_year"] / 365.25
     out["sin_doy"] = np.sin(angle)
     out["cos_doy"] = np.cos(angle)
+    out["sin_doy2"] = np.sin(2.0 * angle)
+    out["cos_doy2"] = np.cos(2.0 * angle)
     out["season"] = out["month"].map(get_season)
     out["season_code"] = out["season"].map(SEASON_CODES)
     out["is_weekend"] = (out["day_of_week"] >= 5).astype(int)
