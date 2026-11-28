@@ -357,21 +357,16 @@ export function AppLayout({ title, subtitle, children }: { title: string; subtit
         <main key={location.pathname} className="page-transition flex-1 p-4 sm:p-8 pt-4 max-w-[1400px] w-full mx-auto flex flex-col">
           <div className="flex-1">{children}</div>
 
-          {/* Telegram-Style Scroll-Synced Next-Page Circular Progress Dock */}
+          {/* Telegram-Style Scroll-Synced Next-Page Circular Progress Dock (Centered) */}
           {nextPage && (
-            <div className="mt-10 pt-6 border-t border-slate-200/80 flex items-center justify-between gap-4">
-              <span className="text-xs text-slate-400">
-                {pullProgress > 0
-                  ? `Keep scrolling down to open ${nextPage.label} (${Math.round(pullProgress)}%)`
-                  : `Scroll at bottom or click to continue to ${nextPage.label}`}
-              </span>
+            <div className="mt-10 pt-6 border-t border-slate-200/80 flex flex-col items-center justify-center gap-2.5 text-center">
               <button
                 type="button"
                 onClick={() => {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                   navigate(nextPage.to);
                 }}
-                className="group inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm hover:border-[#0A58CA] hover:shadow-md transition-all duration-200"
+                className="group inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white border border-slate-200 shadow-sm hover:border-[#0A58CA] hover:shadow-md transition-all duration-200"
               >
                 <div className="relative h-9 w-9 flex items-center justify-center">
                   <svg className="h-9 w-9 -rotate-90" viewBox="0 0 36 36">
@@ -396,6 +391,11 @@ export function AppLayout({ title, subtitle, children }: { title: string; subtit
                 </div>
                 <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#0A58CA] group-hover:translate-x-0.5 transition-transform" />
               </button>
+              <span className="text-xs text-slate-400">
+                {pullProgress > 0
+                  ? `Keep scrolling down to open ${nextPage.label} (${Math.round(pullProgress)}%)`
+                  : `Scroll at bottom or click to continue to ${nextPage.label}`}
+              </span>
             </div>
           )}
         </main>

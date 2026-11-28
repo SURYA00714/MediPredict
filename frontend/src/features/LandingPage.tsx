@@ -92,11 +92,11 @@ export function LandingPage() {
 
       <main className="flex-1 max-w-[1360px] w-full mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Sticky Left Editorial Rail */}
-          <aside className="hidden lg:block lg:col-span-3 pt-14 pb-16">
+          {/* Sticky Left Editorial Rail filling viewport height */}
+          <aside className="hidden lg:block lg:col-span-3 pt-10 pb-10">
             <nav
               aria-label="Section Navigation"
-              className="sticky top-28 space-y-6 border-l-2 border-slate-200 pl-6"
+              className="sticky top-24 min-h-[calc(100vh-8.5rem)] flex flex-col justify-between border-l-2 border-slate-200 pl-6 py-2"
             >
               {RAIL_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
@@ -105,19 +105,19 @@ export function LandingPage() {
                     key={item.id}
                     href={`#${item.id}`}
                     className={`block transition-all duration-200 ${
-                      isActive ? 'text-[#111827] translate-x-1' : 'text-slate-400 hover:text-slate-700'
+                      isActive ? 'text-[#111827] translate-x-1.5' : 'text-slate-400 hover:text-slate-700'
                     }`}
                   >
-                    <div className="flex items-center gap-3 text-base font-bold">
+                    <div className="flex items-center gap-3 text-lg font-bold tracking-tight">
                       <span
-                        className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                        className={`h-3 w-3 rounded-full transition-colors shrink-0 ${
                           isActive ? 'bg-[#0F766E]' : 'bg-slate-300'
                         }`}
                       />
-                      <span className="font-mono text-xs">{item.num}</span>
+                      <span className="font-mono text-sm">{item.num}</span>
                       <span>{item.label}</span>
                     </div>
-                    <div className="text-xs text-slate-500 pl-6 mt-1">{item.hint}</div>
+                    <div className="text-xs text-slate-500 pl-7 mt-1">{item.hint}</div>
                   </a>
                 );
               })}
