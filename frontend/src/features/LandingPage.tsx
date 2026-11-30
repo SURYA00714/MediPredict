@@ -12,7 +12,8 @@ const RAIL_ITEMS = [
   { id: 'methodology', num: '02', label: 'Methodology', hint: 'ML forecasting & FEFO' },
   { id: 'forecasting', num: '03', label: 'Forecasting', hint: 'Safety stock & lead time' },
   { id: 'invoicing', num: '04', label: 'FEFO & Invoices', hint: 'Batch safety & billing' },
-  { id: 'roles', num: '05', label: 'Access Roles', hint: 'Staff permissions & RBAC' },
+  { id: 'benchmarks', num: '05', label: 'Benchmarks', hint: 'Verified holdout accuracy' },
+  { id: 'roles', num: '06', label: 'Access Roles', hint: 'Staff permissions & RBAC' },
 ];
 
 const PILLARS = [
@@ -93,34 +94,45 @@ export function LandingPage() {
       <main className="flex-1 max-w-[1360px] w-full mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Large Sticky Left Editorial Rail filling full viewport height */}
-          <aside className="hidden lg:block lg:col-span-3 pt-6 pb-6">
+          <aside className="hidden lg:block lg:col-span-3 pt-4 pb-6">
             <nav
               aria-label="Section Navigation"
-              className="sticky top-20 min-h-[calc(100vh-6.5rem)] flex flex-col justify-between border-l-2 border-slate-200 pl-6 py-4"
+              className="sticky top-20 min-h-[calc(100vh-5.5rem)] flex flex-col justify-between border-l-2 border-slate-200 pl-6 py-4"
             >
-              {RAIL_ITEMS.map((item) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    className={`block transition-all duration-200 ${
-                      isActive ? 'text-[#111827] translate-x-1.5' : 'text-slate-400 hover:text-slate-700'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 text-xl font-extrabold tracking-tight">
-                      <span
-                        className={`h-3 w-3 rounded-full transition-colors shrink-0 ${
-                          isActive ? 'bg-[#0F766E]' : 'bg-slate-300'
-                        }`}
-                      />
-                      <span className="font-mono text-sm">{item.num}</span>
-                      <span>{item.label}</span>
-                    </div>
-                    <div className="text-sm text-slate-500 pl-7 mt-1">{item.hint}</div>
-                  </a>
-                );
-              })}
+              <div className="space-y-6">
+                {RAIL_ITEMS.map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      className={`block py-1 transition-all duration-200 ${
+                        isActive ? 'text-[#111827] translate-x-1.5' : 'text-slate-400 hover:text-slate-700'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 text-xl font-extrabold tracking-tight">
+                        <span
+                          className={`h-3 w-3 rounded-full transition-colors shrink-0 ${
+                            isActive ? 'bg-[#0F766E]' : 'bg-slate-300'
+                          }`}
+                        />
+                        <span className="font-mono text-sm">{item.num}</span>
+                        <span>{item.label}</span>
+                      </div>
+                      <div className="text-sm text-slate-500 pl-7 mt-0.5">{item.hint}</div>
+                    </a>
+                  );
+                })}
+              </div>
+
+              <div className="pt-4 border-t border-slate-200/80">
+                <Link
+                  to="/login"
+                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F766E] hover:underline"
+                >
+                  Launch Clinical Portal <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </nav>
           </aside>
 
@@ -257,7 +269,44 @@ export function LandingPage() {
               </div>
             </section>
 
-            {/* 05 Access Roles */}
+            {/* 05 Benchmarks */}
+            <section id="benchmarks" className="py-12 border-b border-[#E5E7EB]">
+              <div className="mb-8">
+                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F766E]">
+                  Verified Holdout Performance
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111827] mt-1">
+                  Classical ML vs. Naive Baseline (4-Month Time Split)
+                </h2>
+                <p className="text-sm text-slate-600 mt-2 max-w-2xl leading-relaxed">
+                  Every model is evaluated strictly on future holdout dates—never random splits—and supports uploading your own pharmacy CSV to retrain live.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                <div className="p-5 rounded-2xl border border-[#0F766E]/30 bg-teal-50/40">
+                  <div className="text-xs font-bold uppercase text-[#0F766E]">HistGradientBoosting</div>
+                  <div className="text-2xl font-display font-bold text-[#111827] mt-1">4.67 RMSE</div>
+                  <div className="text-xs text-slate-500 mt-1">MAE: ±3.49 units/day</div>
+                </div>
+                <div className="p-5 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFC]">
+                  <div className="text-xs font-bold uppercase text-slate-500">Random Forest</div>
+                  <div className="text-2xl font-display font-bold text-[#111827] mt-1">4.90 RMSE</div>
+                  <div className="text-xs text-slate-500 mt-1">MAE: ±3.72 units/day</div>
+                </div>
+                <div className="p-5 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFC]">
+                  <div className="text-xs font-bold uppercase text-slate-500">Naive Baseline</div>
+                  <div className="text-2xl font-display font-bold text-[#111827] mt-1">6.59 RMSE</div>
+                  <div className="text-xs text-slate-500 mt-1">Same-day last week</div>
+                </div>
+                <div className="p-5 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFC]">
+                  <div className="text-xs font-bold uppercase text-slate-500">Zero AI Slop</div>
+                  <div className="text-2xl font-display font-bold text-[#111827] mt-1">100% Local</div>
+                  <div className="text-xs text-slate-500 mt-1">No external LLM APIs</div>
+                </div>
+              </div>
+            </section>
+
+            {/* 06 Access Roles */}
             <section id="roles" className="py-12">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>

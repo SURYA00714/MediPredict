@@ -65,34 +65,60 @@ export function AppLayout({ title, subtitle, children }: { title: string; subtit
   const currentIdx = allowed.findIndex((item) => item.to === location.pathname);
   const nextPage = allowed.length > 1 ? allowed[(currentIdx + 1) % allowed.length] : null;
 
-  // Telegram-style bottom pull-to-next-page synced to wheel scroll at bottom
+  // Telegram-style bottom pull-to-next-page (requires deliberate sustained pull at bottom)
   useEffect(() => {
     if (!nextPage) return;
     setPullProgress(0);
     let decayTimer: number | undefined;
+    let locked = false;
+    let touchStartY = 0;
+
+    function advanceProgress(delta: number) {
+      if (locked || !nextPage) return;
+      setPullProgress((prev) => {
+        const next = Math.min(100, prev + Math.min(delta, 8));
+        if (next >= 100) {
+          locked = true;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          navigate(nextPage.to);
+          return 0;
+        }
+        return next;
+      });
+      window.clearTimeout(decayTimer);
+      decayTimer = window.setTimeout(() => setPullProgress(0), 1100);
+    }
 
     function onWheel(e: WheelEvent) {
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6;
       if (atBottom && e.deltaY > 0) {
-        setPullProgress((prev) => {
-          const next = Math.min(100, prev + Math.min(e.deltaY * 0.22, 24));
-          if (next >= 100 && nextPage) {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            navigate(nextPage.to);
-            return 0;
-          }
-          return next;
-        });
-        window.clearTimeout(decayTimer);
-        decayTimer = window.setTimeout(() => setPullProgress(0), 900);
+        advanceProgress(e.deltaY * 0.08);
       } else if (e.deltaY < 0) {
         setPullProgress(0);
       }
     }
 
+    function onTouchStart(e: TouchEvent) {
+      touchStartY = e.touches[0]?.clientY ?? 0;
+    }
+
+    function onTouchMove(e: TouchEvent) {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6;
+      const currentY = e.touches[0]?.clientY ?? 0;
+      const dy = touchStartY - currentY;
+      if (atBottom && dy > 12) {
+        advanceProgress(dy * 0.12);
+        touchStartY = currentY;
+      }
+    }
+
     window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
     return () => {
       window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
       window.clearTimeout(decayTimer);
     };
   }, [location.pathname, nextPage?.to]);

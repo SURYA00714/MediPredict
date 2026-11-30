@@ -636,6 +636,7 @@ def parse_imported_csv(df: pd.DataFrame) -> tuple[pd.DataFrame, str]:
     out.columns = [str(c).strip().lower().replace(" ", "_").replace("-", "_") for c in out.columns]
     aliases = {
         "date": "date",
+        "datum": "date",
         "sale_date": "date",
         "transaction_date": "date",
         "dates": "date",
@@ -658,9 +659,25 @@ def parse_imported_csv(df: pd.DataFrame) -> tuple[pd.DataFrame, str]:
         clean["date"] = pd.to_datetime(clean["date"], errors="coerce")
         clean["quantity_sold"] = pd.to_numeric(clean["quantity_sold"], errors="coerce")
         clean = clean.dropna()
-        clean["quantity_sold"] = clean["quantity_sold"].astype(int)
+        clean["quantity_sold"] = clean["quantity_sold"].astype(float).round().astype(int)
         clean = clean[clean["quantity_sold"] >= 0]
         clean["date"] = clean["date"].dt.strftime("%Y-%m-%d")
         return clean, "sales"
+
+    # Support wide-format pharmacy datasets (e.g. Kaggle salesdaily.csv: datum, M01AB, M01AE, ...)
+    if "date" in renamed.columns:
+        non_date_cols = [c for c in renamed.columns if c != "date" and c not in {"year", "month", "hour", "weekday_name"}]
+        numeric_med_cols = [c for c in non_date_cols if pd.to_numeric(renamed[c], errors="coerce").notna().sum() > len(renamed) * 0.5]
+        if numeric_med_cols:
+            melted = renamed[["date"] + numeric_med_cols].melt(
+                id_vars=["date"], var_name="medicine", value_name="quantity_sold"
+            )
+            melted["date"] = pd.to_datetime(melted["date"], errors="coerce")
+            melted["quantity_sold"] = pd.to_numeric(melted["quantity_sold"], errors="coerce")
+            melted = melted.dropna()
+            melted["quantity_sold"] = melted["quantity_sold"].clip(lower=0).round().astype(int)
+            melted["medicine"] = melted["medicine"].astype(str).str.upper()
+            melted["date"] = melted["date"].dt.strftime("%Y-%m-%d")
+            return melted, "sales"
 
     return renamed, "unknown"

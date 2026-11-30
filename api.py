@@ -541,8 +541,16 @@ async def retrain(
     RAW_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     cleaned.to_csv(RAW_DATA_PATH, index=False)
     bundle = train_and_evaluate(RAW_DATA_PATH, MODEL_PATH)
+
+    # Ensure any newly imported medicines exist in SQLite medicines catalog
+    existing_meds = set(db.get_medicines_df()["name"].tolist())
+    for med in bundle["medicines"]:
+        if med not in existing_meds:
+            sku = f"SKU-{med[:3].upper()}-{abs(hash(med)) % 1000:03d}"
+            db.add_or_update_medicine(sku, med, "Imported CSV", 5.0, 3.0, 20, 3, "CSV Import")
+
     return {
-        "message": f"Retrained successfully on {len(cleaned)} rows.",
+        "message": f"Retrained successfully on {len(cleaned)} rows ({len(bundle['medicines'])} medicines).",
         "model_name": bundle["model_name"],
         "rmse": float(bundle["rmse"]),
     }

@@ -34,7 +34,8 @@ def load_and_clean_data(raw_path: Path = RAW_DATA_PATH) -> tuple[pd.DataFrame, d
     df = df.dropna(subset=["date", "medicine", "quantity_sold"])
     df = df[df["quantity_sold"] >= 0].copy()
     df["medicine"] = df["medicine"].astype(str).str.strip()
-    df = df.drop_duplicates(subset=["date", "medicine"], keep="last")
+    # Sum multiple transactions on the same day for the same medicine
+    df = df.groupby(["medicine", "date"], as_index=False)["quantity_sold"].sum()
     df = df.sort_values(["medicine", "date"]).reset_index(drop=True)
 
     # Exclude newly added medicines with < 30 days of history from ML training
