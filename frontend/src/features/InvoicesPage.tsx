@@ -134,44 +134,65 @@ export function InvoicesPage() {
               {filtered.length === 0 ? (
                 <EmptyState title="No invoices yet" description="Dispense a medicine or create a manual invoice to see billing records." />
               ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm">
-                    <thead className="text-xs font-bold uppercase text-slate-400 border-b border-slate-100">
-                      <tr>
-                        <th className="py-2.5 px-3">Invoice #</th>
-                        <th className="py-2.5 px-3">Date</th>
-                        <th className="py-2.5 px-3">Medicine</th>
-                        <th className="py-2.5 px-3">Qty</th>
-                        <th className="py-2.5 px-3">Total</th>
-                        <th className="py-2.5 px-3">Status</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {filtered.map((inv) => (
-                        <tr key={inv.id} className="hover:bg-slate-50/70">
-                          <td className="py-2.5 px-3 font-mono text-xs font-semibold text-slate-800">{inv.invoice_no}</td>
-                          <td className="py-2.5 px-3">{inv.invoice_date}</td>
-                          <td className="py-2.5 px-3">
-                            <div className="font-semibold text-slate-900">{inv.medicine}</div>
-                            <div className="text-xs text-slate-400">{inv.customer_ref}</div>
-                          </td>
-                          <td className="py-2.5 px-3">{inv.quantity} units</td>
-                          <td className="py-2.5 px-3 font-semibold">${inv.total_amount.toFixed(2)}</td>
-                          <td className="py-2.5 px-3">
-                            <button
-                              type="button"
-                              onClick={() => void toggleStatus(inv)}
-                              title="Click to toggle Paid / Pending"
-                              className="cursor-pointer"
-                            >
-                              <StatusBadge status={inv.status === 'Paid' ? 'Safe' : 'Warning'} />
-                            </button>
-                          </td>
+                <>
+                  <div className="grid grid-cols-1 gap-3 md:hidden">
+                    {filtered.map((inv) => (
+                      <div key={inv.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <div className="font-mono text-xs font-semibold text-slate-800">{inv.invoice_no}</div>
+                            <div className="font-bold text-slate-900 text-sm">{inv.medicine}</div>
+                          </div>
+                          <button type="button" onClick={() => void toggleStatus(inv)}>
+                            <StatusBadge status={inv.status === 'Paid' ? 'Safe' : 'Warning'} />
+                          </button>
+                        </div>
+                        <div className="flex justify-between text-xs text-slate-600 pt-1">
+                          <span>{inv.invoice_date} • {inv.quantity} units</span>
+                          <span className="font-bold text-slate-900">${inv.total_amount.toFixed(2)}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="hidden md:block overflow-x-auto">
+                    <table className="w-full text-left text-sm">
+                      <thead className="text-xs font-bold uppercase text-slate-400 border-b border-slate-100">
+                        <tr>
+                          <th className="py-2.5 px-3">Invoice #</th>
+                          <th className="py-2.5 px-3">Date</th>
+                          <th className="py-2.5 px-3">Medicine</th>
+                          <th className="py-2.5 px-3">Qty</th>
+                          <th className="py-2.5 px-3">Total</th>
+                          <th className="py-2.5 px-3">Status</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {filtered.map((inv) => (
+                          <tr key={inv.id} className="hover:bg-slate-50/70">
+                            <td className="py-2.5 px-3 font-mono text-xs font-semibold text-slate-800">{inv.invoice_no}</td>
+                            <td className="py-2.5 px-3">{inv.invoice_date}</td>
+                            <td className="py-2.5 px-3">
+                              <div className="font-semibold text-slate-900">{inv.medicine}</div>
+                              <div className="text-xs text-slate-400">{inv.customer_ref}</div>
+                            </td>
+                            <td className="py-2.5 px-3">{inv.quantity} units</td>
+                            <td className="py-2.5 px-3 font-semibold">${inv.total_amount.toFixed(2)}</td>
+                            <td className="py-2.5 px-3">
+                              <button
+                                type="button"
+                                onClick={() => void toggleStatus(inv)}
+                                title="Click to toggle Paid / Pending"
+                                className="cursor-pointer"
+                              >
+                                <StatusBadge status={inv.status === 'Paid' ? 'Safe' : 'Warning'} />
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
               )}
             </div>
 

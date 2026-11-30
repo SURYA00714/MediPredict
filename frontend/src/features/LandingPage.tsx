@@ -1,9 +1,10 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ArrowDown, ArrowRight, UserCheck } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { HeroScene3D } from '@/components/3d/HeroScene3D';
+
+const HeroScene3D = lazy(() => import('@/components/3d/HeroScene3D').then((m) => ({ default: m.HeroScene3D })));
 
 gsap.registerPlugin(useGSAP);
 
@@ -21,19 +22,19 @@ const PILLARS = [
     num: '01',
     tag: 'DEMAND FORECASTING',
     title: 'Seasonal & Holiday ML Forecasting',
-    body: 'Time-split evaluation across Gradient Boosting, Tuned Random Forest, Linear Regression, Naive Baseline, and ARIMA(1,1,1) captures winter, monsoon, and weekend demand shifts.',
+    body: 'Time-split evaluation across HistGradientBoosting, Gradient Boosting, Tuned Random Forest, Linear Regression, Naive Baseline, and ARIMA(1,1,1) captures winter, monsoon, weekday, and public holiday demand shifts using 2nd-order Fourier seasonality.',
   },
   {
     num: '02',
     tag: 'EXPIRY CONTROL',
     title: 'FEFO Multi-Batch Tracking',
-    body: 'First-Expire-First-Out dispensing automatically deducts from the earliest-expiring valid lot, flags batches within 30 or 90 days, and locks expired stock from sale.',
+    body: 'First-Expire-First-Out dispensing automatically deducts from the earliest-expiring valid lot, classifies batches as Safe (>90d), Warning (≤90d), Critical (≤30d), or Expired, and locks expired stock from counter sale.',
   },
   {
     num: '03',
     tag: 'PROCUREMENT',
     title: '95% Safety-Stock Reordering',
-    body: 'Converts daily demand predictions into exact purchase quantities using supplier lead time, test RMSE safety buffers, and optional shelf-life expiry caps.',
+    body: 'Converts daily demand predictions into exact purchase quantities using supplier lead time, test RMSE safety buffers (1.65 × RMSE × √(days + lead time)), and optional shelf-life expiry caps to prevent overstocking.',
   },
 ];
 
@@ -89,6 +90,22 @@ export function LandingPage() {
             <UserCheck className="h-3.5 w-3.5" /> Sign In
           </Link>
         </div>
+        {/* Mobile Quick-Jump Strip */}
+        <nav aria-label="Mobile Section Jump" className="lg:hidden flex items-center gap-2 overflow-x-auto px-5 py-2 border-t border-slate-100 bg-[#FAFAFC]">
+          {RAIL_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`shrink-0 px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                activeSection === item.id
+                  ? 'bg-[#111827] text-white border-[#111827]'
+                  : 'bg-white text-slate-600 border-slate-200'
+              }`}
+            >
+              {item.num} {item.label}
+            </a>
+          ))}
+        </nav>
       </header>
 
       <main className="flex-1 max-w-[1360px] w-full mx-auto px-5 sm:px-8">
@@ -161,7 +178,9 @@ export function LandingPage() {
               </div>
 
               <div className="lg:col-span-6 ed-reveal relative">
-                <HeroScene3D />
+                <Suspense fallback={<div className="w-full h-[360px] md:h-[440px] rounded-2xl bg-slate-50 animate-pulse" />}>
+                  <HeroScene3D />
+                </Suspense>
                 <div className="hidden sm:flex justify-end mt-2">
                   <a
                     href="#methodology"

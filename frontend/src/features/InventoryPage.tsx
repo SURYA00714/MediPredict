@@ -129,32 +129,51 @@ export function InventoryPage() {
             {filtered.length === 0 ? (
               <EmptyState title="No matching batches" description="Try another expiry status filter or register a new inbound batch." />
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-500 border-b border-slate-200">
-                    <tr>
-                      <th className="py-2.5 px-3">Medicine</th>
-                      <th className="py-2.5 px-3">Batch No</th>
-                      <th className="py-2.5 px-3">Qty</th>
-                      <th className="py-2.5 px-3">Expiry</th>
-                      <th className="py-2.5 px-3">Days Left</th>
-                      <th className="py-2.5 px-3">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {filtered.map((b) => (
-                      <tr key={b.batch_id} className="hover:bg-slate-50/60">
-                        <td className="py-2.5 px-3 font-semibold text-slate-900">{b.medicine}</td>
-                        <td className="py-2.5 px-3 font-mono text-xs">{b.batch_no}</td>
-                        <td className="py-2.5 px-3">{b.quantity}</td>
-                        <td className="py-2.5 px-3">{b.expiry_date}</td>
-                        <td className="py-2.5 px-3">{b.days_left}d</td>
-                        <td className="py-2.5 px-3"><StatusBadge status={b.status} /></td>
+              <>
+                <div className="grid grid-cols-1 gap-3 md:hidden">
+                  {filtered.map((b) => (
+                    <div key={b.batch_id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <div className="font-bold text-slate-900 text-sm">{b.medicine}</div>
+                          <div className="font-mono text-xs text-slate-500">{b.batch_no}</div>
+                        </div>
+                        <StatusBadge status={b.status} />
+                      </div>
+                      <div className="flex justify-between text-xs text-slate-600 pt-1">
+                        <span>Qty: <strong>{b.quantity} units</strong></span>
+                        <span>Exp: <strong>{b.expiry_date}</strong> ({b.days_left}d)</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-500 border-b border-slate-200">
+                      <tr>
+                        <th className="py-2.5 px-3">Medicine</th>
+                        <th className="py-2.5 px-3">Batch No</th>
+                        <th className="py-2.5 px-3">Qty</th>
+                        <th className="py-2.5 px-3">Expiry</th>
+                        <th className="py-2.5 px-3">Days Left</th>
+                        <th className="py-2.5 px-3">Status</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {filtered.map((b) => (
+                        <tr key={b.batch_id} className="hover:bg-slate-50/60">
+                          <td className="py-2.5 px-3 font-semibold text-slate-900">{b.medicine}</td>
+                          <td className="py-2.5 px-3 font-mono text-xs">{b.batch_no}</td>
+                          <td className="py-2.5 px-3">{b.quantity}</td>
+                          <td className="py-2.5 px-3">{b.expiry_date}</td>
+                          <td className="py-2.5 px-3">{b.days_left}d</td>
+                          <td className="py-2.5 px-3"><StatusBadge status={b.status} /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
 

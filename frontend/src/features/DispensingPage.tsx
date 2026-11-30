@@ -148,30 +148,46 @@ export function DispensingPage() {
             {sales.length === 0 ? (
               <EmptyState title="No sales recorded yet" description="Completed FEFO sales will appear here." />
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-500 border-b border-slate-200">
-                    <tr>
-                      <th className="py-2.5 px-3">Date</th>
-                      <th className="py-2.5 px-3">Medicine</th>
-                      <th className="py-2.5 px-3">Qty</th>
-                      <th className="py-2.5 px-3">Total ($)</th>
-                      <th className="py-2.5 px-3">Dispensed By</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {sales.map((s) => (
-                      <tr key={s.sale_id} className="hover:bg-slate-50/60">
-                        <td className="py-2.5 px-3">{s.sale_date}</td>
-                        <td className="py-2.5 px-3 font-semibold text-slate-900">{s.medicine}</td>
-                        <td className="py-2.5 px-3">{s.quantity}</td>
-                        <td className="py-2.5 px-3">${s.total_amount.toFixed(2)}</td>
-                        <td className="py-2.5 px-3 text-slate-600">{s.dispensed_by}</td>
+              <>
+                <div className="grid grid-cols-1 gap-3 md:hidden">
+                  {sales.map((s) => (
+                    <div key={s.sale_id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1">
+                      <div className="flex justify-between items-center">
+                        <span className="font-bold text-slate-900 text-sm">{s.medicine}</span>
+                        <span className="font-semibold text-slate-900 text-sm">${s.total_amount.toFixed(2)}</span>
+                      </div>
+                      <div className="flex justify-between text-xs text-slate-500">
+                        <span>{s.sale_date} • {s.quantity} units</span>
+                        <span>{s.dispensed_by}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-500 border-b border-slate-200">
+                      <tr>
+                        <th className="py-2.5 px-3">Date</th>
+                        <th className="py-2.5 px-3">Medicine</th>
+                        <th className="py-2.5 px-3">Qty</th>
+                        <th className="py-2.5 px-3">Total ($)</th>
+                        <th className="py-2.5 px-3">Dispensed By</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {sales.map((s) => (
+                        <tr key={s.sale_id} className="hover:bg-slate-50/60">
+                          <td className="py-2.5 px-3">{s.sale_date}</td>
+                          <td className="py-2.5 px-3 font-semibold text-slate-900">{s.medicine}</td>
+                          <td className="py-2.5 px-3">{s.quantity}</td>
+                          <td className="py-2.5 px-3">${s.total_amount.toFixed(2)}</td>
+                          <td className="py-2.5 px-3 text-slate-600">{s.dispensed_by}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
         </div>

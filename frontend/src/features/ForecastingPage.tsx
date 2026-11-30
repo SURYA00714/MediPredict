@@ -192,6 +192,18 @@ export function ForecastingPage() {
 
         {forecast && (
           <>
+            {/* Active Production Model Banner */}
+            <div className="bg-white rounded-2xl border border-slate-200/80 px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Active Production Model:</span>
+                <span className="text-sm font-bold text-[#0A58CA]">{forecast.summary.model_name}</span>
+              </div>
+              <span className="text-xs font-semibold text-slate-500">
+                Holdout Error: ±{forecast.summary.rmse.toFixed(2)} units/day RMSE
+              </span>
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <MetricCard
                 label="Predicted Total Demand"

@@ -107,6 +107,11 @@ export function AnalyticsPage() {
   })();
 
   const bestMetric = data?.metrics[0];
+  const baselineMetric = data?.metrics.find((m) => m.Model.toLowerCase().includes('naive'));
+  const improvementPct =
+    bestMetric && baselineMetric && baselineMetric.RMSE > 0
+      ? Math.round(((baselineMetric.RMSE - bestMetric.RMSE) / baselineMetric.RMSE) * 100)
+      : null;
 
   return (
     <AppLayout
@@ -160,38 +165,86 @@ export function AnalyticsPage() {
             </div>
           )}
 
-          {/* Model Comparison */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-3">
-            <h2 className="text-base font-bold text-slate-900">Forecasting Model Comparison (4-Month Holdout)</h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="text-xs font-bold uppercase text-slate-400 border-b border-slate-100">
-                  <tr>
-                    <th className="py-2.5 px-3">Algorithm</th>
-                    <th className="py-2.5 px-3">Average Error (MAE)</th>
-                    <th className="py-2.5 px-3">Root Mean Squared Error (RMSE)</th>
-                    <th className="py-2.5 px-3">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {data.metrics.map((m) => (
-                    <tr key={m.Model} className={m.Model === data.model_name ? 'bg-sky-50/60 font-semibold' : ''}>
-                      <td className="py-2.5 px-3">{m.Model}</td>
-                      <td className="py-2.5 px-3">±{m.MAE} units/day</td>
-                      <td className="py-2.5 px-3">±{m.RMSE} units/day</td>
-                      <td className="py-2.5 px-3">
-                        {m.Model === data.model_name ? (
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            Selected
-                          </span>
-                        ) : (
-                          <span className="text-xs text-slate-400">Benchmark</span>
-                        )}
-                      </td>
+          {/* Recommended Model Guidance */}
+          {bestMetric && (
+            <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-emerald-800">Recommended ML Model</div>
+                <div className="text-base font-bold text-slate-900 mt-0.5">
+                  {bestMetric.Model} (RMSE: ±{bestMetric.RMSE} units/day)
+                </div>
+                <p className="text-xs text-slate-700 mt-1 leading-relaxed">
+                  {improvementPct !== null
+                    ? `Outperforms the Naive Baseline by ${improvementPct}% on holdout RMSE by capturing non-linear seasonal curves, weekday demand, and holiday shifts.`
+                    : 'Lowest holdout RMSE across all evaluated forecasting algorithms.'}
+                </p>
+              </div>
+              {data.model_name !== bestMetric.Model && data.available_models?.includes(bestMetric.Model) && (
+                <Button size="sm" isLoading={switchingModel} onClick={() => void handleModelSwitch(bestMetric.Model)}>
+                  Use Recommended
+                </Button>
+              )}
+            </div>
+          )}
+
+          {/* Model Comparison Table + Chart */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-3">
+              <h2 className="text-base font-bold text-slate-900">Forecasting Model Comparison (4-Month Holdout)</h2>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead className="text-xs font-bold uppercase text-slate-400 border-b border-slate-100">
+                    <tr>
+                      <th className="py-2.5 px-3">Algorithm</th>
+                      <th className="py-2.5 px-3">MAE</th>
+                      <th className="py-2.5 px-3">RMSE</th>
+                      <th className="py-2.5 px-3">Status</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {data.metrics.map((m, idx) => (
+                      <tr key={m.Model} className={m.Model === data.model_name ? 'bg-sky-50/60 font-semibold' : ''}>
+                        <td className="py-2.5 px-3">
+                          {m.Model}
+                          {idx === 0 && (
+                            <span className="ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                              Recommended
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-2.5 px-3">±{m.MAE}</td>
+                        <td className="py-2.5 px-3">±{m.RMSE}</td>
+                        <td className="py-2.5 px-3">
+                          {m.Model === data.model_name ? (
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-[#0A58CA]">
+                              Active
+                            </span>
+                          ) : (
+                            <span className="text-xs text-slate-400">Benchmark</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm">
+              <h2 className="text-base font-bold text-slate-900 mb-3">Error Comparison (Lower is Better)</h2>
+              <div className="h-[240px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={data.metrics} layout="vertical" margin={{ left: 25, right: 10 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
+                    <XAxis type="number" tick={{ fontSize: 11 }} />
+                    <YAxis type="category" dataKey="Model" width={125} tick={{ fontSize: 10 }} />
+                    <Tooltip />
+                    <Legend />
+                    <Bar dataKey="MAE" name="MAE" fill="#10B981" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="RMSE" name="RMSE" fill="#0A58CA" radius={[0, 4, 4, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </div>
           </div>
 
