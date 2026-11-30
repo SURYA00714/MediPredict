@@ -465,6 +465,79 @@ def add_batch(
         )
 
 
+def remove_batch_quantity(
+    batch_id: int,
+    quantity: int,
+    reason: str = "Manual Removal",
+    db_path: Path = DB_PATH,
+) -> tuple[bool, str]:
+    """Deduct quantity from a batch without creating a dispensing/sale or invoice record."""
+    if quantity <= 0:
+        return False, "Quantity to remove must be greater than 0."
+    with get_db(db_path) as conn:
+        row = conn.execute(
+            """
+            SELECT b.id, b.medicine_id, b.batch_no, b.quantity, m.name
+            FROM batches b
+            JOIN medicines m ON b.medicine_id = m.id
+            WHERE b.id = ?
+            """,
+            (int(batch_id),),
+        ).fetchone()
+        if not row:
+            return False, f"Batch #{batch_id} not found."
+
+        current_qty = int(row["quantity"])
+        if quantity > current_qty:
+            return False, f"Cannot remove {quantity} units; Batch {row['batch_no']} only has {current_qty} units."
+
+        new_qty = current_qty - int(quantity)
+        conn.execute("UPDATE batches SET quantity = ? WHERE id = ?", (new_qty, int(batch_id)))
+        conn.execute(
+            "INSERT INTO inventory_adjustments (batch_id, medicine_id, quantity_change, reason) VALUES (?, ?, ?, ?)",
+            (int(batch_id), int(row["medicine_id"]), -int(quantity), reason.strip() or "Manual Removal"),
+        )
+        return (
+            True,
+            f"Removed {quantity} units from {row['name']} (Batch {row['batch_no']}) without dispensing. Remaining: {new_qty} units.",
+        )
+
+
+def remove_medicine_product(
+    medicine_id: int,
+    db_path: Path = DB_PATH,
+) -> tuple[bool, str]:
+    """Remove an input product (and its batches) without dispensing, preserving sales integrity if needed."""
+    with get_db(db_path) as conn:
+        med = conn.execute("SELECT id, name FROM medicines WHERE id = ?", (int(medicine_id),)).fetchone()
+        if not med:
+            return False, f"Product #{medicine_id} not found."
+
+        med_name = med["name"]
+        sales_count = int(conn.execute("SELECT COUNT(*) FROM sales WHERE medicine_id = ?", (int(medicine_id),)).fetchone()[0])
+
+        if sales_count == 0:
+            conn.execute("DELETE FROM inventory_adjustments WHERE medicine_id = ?", (int(medicine_id),))
+            conn.execute("DELETE FROM batches WHERE medicine_id = ?", (int(medicine_id),))
+            conn.execute("DELETE FROM medicines WHERE id = ?", (int(medicine_id),))
+            return True, f"Removed product '{med_name}' and all its batches from inventory."
+
+        active_batches = conn.execute(
+            "SELECT id, quantity FROM batches WHERE medicine_id = ? AND quantity > 0",
+            (int(medicine_id),),
+        ).fetchall()
+        for b in active_batches:
+            conn.execute(
+                "INSERT INTO inventory_adjustments (batch_id, medicine_id, quantity_change, reason) VALUES (?, ?, ?, ?)",
+                (int(b["id"]), int(medicine_id), -int(b["quantity"]), "Product Stock Cleared"),
+            )
+        conn.execute("UPDATE batches SET quantity = 0 WHERE medicine_id = ?", (int(medicine_id),))
+        return (
+            True,
+            f"Cleared all active stock for '{med_name}' (product retained for {sales_count} historical dispensing logs).",
+        )
+
+
 def record_fefo_sale(
     sale_date: str,
     medicine_name: str,

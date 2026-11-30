@@ -124,10 +124,15 @@ class BatchCreateRequest(BaseModel):
     quantity: int = Field(..., ge=1, le=1_000_000)
     expiry_date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
     category: str = Field(default="General", max_length=80)
-    unit_price: float = Field(default=5.0, gt=0)
-    cost_price: float = Field(default=3.0, ge=0)
+    unit_price: float = Field(default=35.0, gt=0)
+    cost_price: float = Field(default=20.0, ge=0)
     lead_time_days: int = Field(default=3, ge=1, le=60)
     supplier: str = Field(default="Standard Pharma Dist.", max_length=120)
+
+
+class BatchRemoveQtyRequest(BaseModel):
+    quantity: int = Field(..., ge=1, le=1_000_000)
+    reason: str = Field(default="Manual Removal", min_length=1, max_length=120)
 
 
 class DispenseRequest(BaseModel):
@@ -321,6 +326,29 @@ def create_batch(
         expiry_date=req.expiry_date,
     )
     return {"message": f"Registered {req.quantity} units of {req.medicine} (Batch {req.batch_no})."}
+
+
+@app.post("/api/batches/{batch_id}/remove")
+def remove_batch_qty(
+    batch_id: int,
+    req: BatchRemoveQtyRequest,
+    _: dict[str, Any] = Depends(require_roles("admin", "inventory_manager")),
+) -> dict[str, Any]:
+    ok, msg = db.remove_batch_quantity(batch_id, req.quantity, req.reason)
+    if not ok:
+        raise HTTPException(status_code=400, detail=msg)
+    return {"message": msg}
+
+
+@app.delete("/api/medicines/{medicine_id}")
+def delete_medicine_product(
+    medicine_id: int,
+    _: dict[str, Any] = Depends(require_roles("admin", "inventory_manager")),
+) -> dict[str, Any]:
+    ok, msg = db.remove_medicine_product(medicine_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail=msg)
+    return {"message": msg}
 
 
 @app.get("/api/sales")
