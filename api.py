@@ -275,8 +275,8 @@ def get_inventory(
             "active_medicines": int(len(inv)),
             "healthy_stock": int((inv["Stock-Out Risk"] == "Low").sum()),
             "reorder_alerts": int(inv["Status"].eq("REORDER").sum()),
-            "inventory_value": round(float(inv["Stock Value ($)"].sum()), 2),
-            "value_at_risk": round(float(inv["Value at Risk ($)"].sum()), 2),
+            "inventory_value": round(float(inv["Stock Value (₹)"].sum()), 2),
+            "value_at_risk": round(float(inv["Value at Risk (₹)"].sum()), 2),
             "usable_units": int(inv["Usable Stock"].sum()),
             "expired_units": int(inv["Expired"].sum()),
             "critical_batches": int(batches["status"].isin(["Critical", "Expired"]).sum()) if not batches.empty else 0,
@@ -451,12 +451,15 @@ def analytics(_: dict[str, Any] = Depends(require_roles("admin"))) -> dict[str, 
             )
         ]
 
+    db_meds = db.get_medicines_df()["name"].tolist()
+    all_medicines = sorted(set(bundle["medicines"]) | set(db_meds))
+
     return {
         "model_name": bundle["model_name"],
         "available_models": list(bundle.get("available_models", {}).keys()),
         "rmse": float(bundle["rmse"]),
         "metrics": bundle["metrics_df"].to_dict(orient="records"),
-        "medicines": bundle["medicines"],
+        "medicines": all_medicines,
         "test_eval": test_eval.to_dict(orient="records"),
         "seasonal": seasonal,
         "feature_importance": feature_importance,

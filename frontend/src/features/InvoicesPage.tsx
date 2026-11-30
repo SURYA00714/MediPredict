@@ -40,7 +40,7 @@ export function InvoicesPage() {
       setItems(stockRes.items);
       if (stockRes.items.length) {
         const first = stockRes.items[0];
-        setForm((f) => ({ ...f, medicine: first.Medicine, unit_price: first['Unit Price ($)'] }));
+        setForm((f) => ({ ...f, medicine: first.Medicine, unit_price: first['Unit Price (₹)'] }));
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load invoices');
@@ -96,8 +96,8 @@ export function InvoicesPage() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <MetricCard label="Total Invoices" value={invoices.length} sub="Recorded bills" icon={<FileText className="h-4 w-4" />} />
-            <HeroMetricCard label="Paid Revenue" value={`$${paidTotal.toFixed(2)}`} sub="Collected counter & manual bills" />
-            <MetricCard label="Pending Balance" value={`$${pendingTotal.toFixed(2)}`} sub="Awaiting settlement" tone={pendingTotal > 0 ? 'danger' : 'positive'} />
+            <HeroMetricCard label="Paid Revenue" value={`₹${paidTotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} sub="Collected counter & manual bills" />
+            <MetricCard label="Pending Balance" value={`₹${pendingTotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} sub="Awaiting settlement" tone={pendingTotal > 0 ? 'danger' : 'positive'} />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -149,7 +149,7 @@ export function InvoicesPage() {
                         </div>
                         <div className="flex justify-between text-xs text-slate-600 pt-1">
                           <span>{inv.invoice_date} • {inv.quantity} units</span>
-                          <span className="font-bold text-slate-900">${inv.total_amount.toFixed(2)}</span>
+                          <span className="font-bold text-slate-900">₹{inv.total_amount.toFixed(2)}</span>
                         </div>
                       </div>
                     ))}
@@ -176,7 +176,7 @@ export function InvoicesPage() {
                               <div className="text-xs text-slate-400">{inv.customer_ref}</div>
                             </td>
                             <td className="py-2.5 px-3">{inv.quantity} units</td>
-                            <td className="py-2.5 px-3 font-semibold">${inv.total_amount.toFixed(2)}</td>
+                            <td className="py-2.5 px-3 font-semibold">₹{inv.total_amount.toFixed(2)}</td>
                             <td className="py-2.5 px-3">
                               <button
                                 type="button"
@@ -221,7 +221,7 @@ export function InvoicesPage() {
                         setForm({
                           ...form,
                           medicine: e.target.value,
-                          unit_price: found ? found['Unit Price ($)'] : form.unit_price,
+                          unit_price: found ? found['Unit Price (₹)'] : form.unit_price,
                         });
                       }}
                       className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-white"
@@ -243,7 +243,7 @@ export function InvoicesPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Unit Price ($)</label>
+                      <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Unit Price (₹)</label>
                       <input
                         type="number"
                         step="0.1"

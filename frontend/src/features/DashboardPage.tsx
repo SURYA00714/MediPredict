@@ -183,8 +183,8 @@ export function DashboardPage() {
             />
             <HeroMetricCard
               label="Total Inventory Value"
-              value={`$${data.kpis.inventory_value.toLocaleString()}`}
-              sub={`Expiry risk value: $${data.kpis.value_at_risk.toLocaleString()}`}
+              value={`₹${data.kpis.inventory_value.toLocaleString('en-IN')}`}
+              sub={`Expiry risk value: ₹${data.kpis.value_at_risk.toLocaleString('en-IN')}`}
             />
           </div>
 
@@ -246,7 +246,7 @@ export function DashboardPage() {
                     <div className="flex justify-between text-xs text-slate-600">
                       <span>Stock: <strong>{item['Usable Stock']} units</strong></span>
                       <span>Cover: <strong>{item['Days of Cover']} days</strong></span>
-                      <span>At Risk: <strong>${item['Value at Risk ($)']}</strong></span>
+                      <span>At Risk: <strong>₹{item['Value at Risk (₹)'].toLocaleString('en-IN')}</strong></span>
                     </div>
                   </div>
                 ))}
@@ -274,7 +274,7 @@ export function DashboardPage() {
                         <td className="py-3 px-3 font-medium">{item['Usable Stock']} units</td>
                         <td className="py-3 px-3">{item['Days of Cover']} days</td>
                         <td className="py-3 px-3"><StatusBadge status={item['Stock-Out Risk']} /></td>
-                        <td className="py-3 px-3 font-medium">${item['Value at Risk ($)'].toFixed(2)}</td>
+                        <td className="py-3 px-3 font-medium">₹{item['Value at Risk (₹)'].toFixed(2)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -504,25 +504,25 @@ export function DashboardPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Cost Price ($)</label>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Cost Price (₹)</label>
                   <input
                     type="number"
                     step="0.1"
                     min={0}
                     value={formState.cost_price}
                     onChange={(e) => setFormState({ ...formState, cost_price: Number(e.target.value) })}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200"
+                    className="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-slate-200"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Selling Price ($)</label>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Selling Price (₹)</label>
                   <input
                     type="number"
                     step="0.1"
                     min={0.1}
                     value={formState.unit_price}
                     onChange={(e) => setFormState({ ...formState, unit_price: Number(e.target.value) })}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-200"
+                    className="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-slate-200"
                   />
                 </div>
               </div>

@@ -98,7 +98,29 @@ export function UsersPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 clinical-card p-5 space-y-4">
             <h2 className="text-base font-bold text-[#111827]">Registered Staff Accounts</h2>
-            <div className="overflow-x-auto">
+            <div className="grid grid-cols-1 gap-3 md:hidden">
+              {users.map((u) => {
+                const isSelf = currentUser?.username === u.username;
+                return (
+                  <div key={u.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
+                    <div>
+                      <div className="font-bold text-slate-900 text-sm">{u.full_name}</div>
+                      <div className="text-xs text-slate-500">{u.username} • {u.role.replace('_', ' ')}</div>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={isSelf}
+                      onClick={() => void handleDelete(u.id, u.username)}
+                      aria-label={`Delete ${u.username}`}
+                      className="p-2 rounded-lg text-slate-500 hover:text-red-600 disabled:opacity-30"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-500 border-b border-slate-200">
                   <tr>

@@ -252,7 +252,7 @@ export function InventoryPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="b-price" className="block text-xs font-bold uppercase text-slate-600 mb-1">Price ($)</label>
+                    <label htmlFor="b-price" className="block text-xs font-bold uppercase text-slate-600 mb-1">Price (₹)</label>
                     <input
                       id="b-price"
                       type="number"
@@ -262,7 +262,7 @@ export function InventoryPage() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="b-cost" className="block text-xs font-bold uppercase text-slate-600 mb-1">Cost ($)</label>
+                    <label htmlFor="b-cost" className="block text-xs font-bold uppercase text-slate-600 mb-1">Cost (₹)</label>
                     <input
                       id="b-cost"
                       type="number"

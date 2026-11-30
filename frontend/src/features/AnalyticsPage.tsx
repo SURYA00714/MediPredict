@@ -191,7 +191,22 @@ export function AnalyticsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-3">
               <h2 className="text-base font-bold text-slate-900">Forecasting Model Comparison (4-Month Holdout)</h2>
-              <div className="overflow-x-auto">
+              <div className="grid grid-cols-1 gap-2.5 md:hidden">
+                {data.metrics.map((m, idx) => (
+                  <div key={m.Model} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2">
+                    <div>
+                      <div className="font-bold text-sm text-slate-900">{m.Model}</div>
+                      <div className="text-xs text-slate-600 mt-0.5">MAE: ±{m.MAE} • RMSE: ±{m.RMSE}</div>
+                    </div>
+                    {m.Model === data.model_name ? (
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-[#0A58CA]">Active</span>
+                    ) : idx === 0 ? (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Recommended</span>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead className="text-xs font-bold uppercase text-slate-400 border-b border-slate-100">
                     <tr>
@@ -263,19 +278,25 @@ export function AnalyticsPage() {
                 ))}
               </select>
             </div>
-            <div className="h-[290px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={backtestRows}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
-                  <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={20} />
-                  <YAxis tick={{ fontSize: 11 }} label={{ value: 'Units Sold', angle: -90, position: 'insideLeft', fontSize: 11 }} />
-                  <Tooltip />
-                  <Legend />
-                  <Line type="monotone" dataKey="quantity_sold" name="Actual Units Sold" stroke="#475569" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="predicted" name={`Predicted (${data.model_name})`} stroke="#0A58CA" strokeWidth={2} strokeDasharray="4 4" dot={false} />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
+            {backtestRows.length === 0 ? (
+              <div className="p-6 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong>{selectedMed}</strong> is a newly added product with fewer than 30 days of historical sales. Once more daily sales accumulate (or a full CSV is uploaded), its 4-month holdout backtest will appear here.
+              </div>
+            ) : (
+              <div className="h-[290px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={backtestRows}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
+                    <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={20} />
+                    <YAxis tick={{ fontSize: 11 }} label={{ value: 'Units Sold', angle: -90, position: 'insideLeft', fontSize: 11 }} />
+                    <Tooltip />
+                    <Legend />
+                    <Line type="monotone" dataKey="quantity_sold" name="Actual Units Sold" stroke="#475569" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="predicted" name={`Predicted (${data.model_name})`} stroke="#0A58CA" strokeWidth={2} strokeDasharray="4 4" dot={false} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

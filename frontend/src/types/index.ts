@@ -35,10 +35,10 @@ export interface InventoryItem {
   'Critical (<=30d)': number;
   'Warning (<=90d)': number;
   Expired: number;
-  'Stock Value ($)': number;
-  'Value at Risk ($)': number;
+  'Stock Value (₹)': number;
+  'Value at Risk (₹)': number;
   Supplier: string;
-  'Unit Price ($)': number;
+  'Unit Price (₹)': number;
 }
 
 export interface VelocityPoint {

@@ -170,15 +170,15 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 demo_users,
             )
 
-        # Seed initial medicines if empty
+        # Seed initial medicines if empty (realistic Indian pharmacy INR pricing)
         count = conn.execute("SELECT COUNT(*) FROM medicines").fetchone()[0]
         if count == 0:
             initial_meds = [
-                ("SKU-PCM-01", "Paracetamol", "Analgesic / Antipyretic", 2.50, 1.40, 25, 2, "Cipla Ltd"),
-                ("SKU-CSY-02", "Cough Syrup", "Respiratory / Antitussive", 6.80, 4.10, 15, 4, "Sun Pharma"),
-                ("SKU-ANT-03", "Antacid", "Gastrointestinal", 3.40, 1.90, 20, 3, "Abbott Healthcare"),
-                ("SKU-ABX-04", "Antibiotic", "Antibacterial", 9.50, 5.80, 15, 5, "Torrent Pharma"),
-                ("SKU-VTC-05", "Vitamin C", "Supplement / Immunity", 4.20, 2.30, 20, 3, "Pfizer India"),
+                ("SKU-PCM-01", "Paracetamol", "Analgesic / Antipyretic", 35.0, 20.0, 25, 2, "Cipla Ltd"),
+                ("SKU-CSY-02", "Cough Syrup", "Respiratory / Antitussive", 115.0, 72.0, 15, 4, "Sun Pharma"),
+                ("SKU-ANT-03", "Antacid", "Gastrointestinal", 45.0, 26.0, 20, 3, "Abbott Healthcare"),
+                ("SKU-ABX-04", "Antibiotic", "Antibacterial", 165.0, 105.0, 15, 5, "Torrent Pharma"),
+                ("SKU-VTC-05", "Vitamin C", "Supplement / Immunity", 55.0, 32.0, 20, 3, "Pfizer India"),
             ]
             conn.executemany(
                 """
@@ -545,7 +545,7 @@ def record_fefo_sale(
     except Exception:
         pass
 
-    return True, f"Sale recorded: {quantity} units of {medicine_name} (${total_amount:.2f}). Deducted: {', '.join(deducted_batches)}"
+    return True, f"Sale recorded: {quantity} units of {medicine_name} (₹{total_amount:,.2f}). Deducted: {', '.join(deducted_batches)}"
 
 
 def get_sales_history_df(limit: int = 100, db_path: Path = DB_PATH) -> pd.DataFrame:
@@ -621,10 +621,10 @@ def get_inventory_risk_summary(
                 "Critical (<=30d)": critical_qty,
                 "Warning (<=90d)": warning_qty,
                 "Expired": expired_qty,
-                "Stock Value ($)": inventory_value,
-                "Value at Risk ($)": financial_risk,
+                "Stock Value (₹)": inventory_value,
+                "Value at Risk (₹)": financial_risk,
                 "Supplier": m.supplier,
-                "Unit Price ($)": float(m.unit_price),
+                "Unit Price (₹)": float(m.unit_price),
             }
         )
     return pd.DataFrame(rows)
