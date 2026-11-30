@@ -578,7 +578,7 @@ async def retrain(
     for med in bundle["medicines"]:
         if med not in existing_meds:
             sku = f"SKU-{med[:3].upper()}-{abs(hash(med)) % 1000:03d}"
-            db.add_or_update_medicine(sku, med, "Imported CSV", 5.0, 3.0, 20, 3, "CSV Import")
+            db.add_or_update_medicine(sku, med, "Imported CSV", 35.0, 20.0, 20, 3, "CSV Import")
 
     return {
         "message": f"Retrained successfully on {len(cleaned)} rows ({len(bundle['medicines'])} medicines).",
@@ -597,4 +597,7 @@ if (FRONTEND_DIST / "index.html").exists():
         candidate = FRONTEND_DIST / full_path
         if full_path and candidate.is_file():
             return FileResponse(candidate)
-        return FileResponse(FRONTEND_DIST / "index.html")
+        return FileResponse(
+            FRONTEND_DIST / "index.html",
+            headers={"Cache-Control": "no-cache, no-store, must-revalidate"},
+        )

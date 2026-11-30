@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>MediPredict — Complete Project Study Notes & Technical Reference</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm 14mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', 'DejaVu Sans', Arial, sans-serif;
+    color: #0F1923;
+    line-height: 1.52;
+    font-size: 10.5pt;
+    margin: 0;
+    padding: 0;
+  }
+  .cover {
+    border: 2px solid #0F766E;
+    border-radius: 14px;
+    padding: 36px 32px;
+    background: linear-gradient(135deg, #F0FDFA 0%, #F8FAFC 60%, #EFF6FF 100%);
+    page-break-after: always;
+  }
+  .badge {
+    display: inline-block;
+    background: #0F766E;
+    color: #FFFFFF;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1.title {
+    font-size: 25pt;
+    line-height: 1.15;
+    margin: 6px 0 10px 0;
+    color: #0F1923;
+  }
+  .subtitle {
+    font-size: 12pt;
+    color: #334155;
+    margin-bottom: 22px;
+  }
+  .meta-grid {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+  }
+  .meta-row { display: table-row; }
+  .meta-cell {
+    display: table-cell;
+    padding: 8px 12px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    font-size: 9.5pt;
+  }
+  .meta-label { font-weight: 700; color: #0F766E; width: 28%; }
+  h2 {
+    font-size: 15pt;
+    color: #0F766E;
+    border-bottom: 2px solid #CCFBF1;
+    padding-bottom: 5px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11.8pt;
+    color: #0A58CA;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+  p { margin: 6px 0 9px 0; }
+  ul, ol { margin: 5px 0 10px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 9.2pt;
+    page-break-inside: avoid;
+  }
+  table.data th {
+    background: #0F1923;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 7px 9px;
+    font-weight: 700;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  table.data td {
+    border: 1px solid #CBD5E1;
+    padding: 6px 9px;
+    vertical-align: top;
+  }
+  table.data tr:nth-child(even) td { background: #F8FAFC; }
+  .callout {
+    background: #F0FDFA;
+    border-left: 4px solid #0F766E;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-size: 9.8pt;
+    page-break-inside: avoid;
+  }
+  .formula {
+    background: #0F1923;
+    color: #E2E8F0;
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 9.2pt;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 8px 0 12px 0;
+    page-break-inside: avoid;
+    white-space: pre-wrap;
+  }
+  .figure {
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 10px;
+    background: #FFFFFF;
+    margin: 12px 0 16px 0;
+    page-break-inside: avoid;
+    text-align: center;
+  }
+  .figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid #E2E8F0;
+  }
+  .caption {
+    font-size: 8.8pt;
+    color: #475569;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .page-break { page-break-before: always; }
+  code {
+    background: #F1F5F9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 9pt;
+    color: #0F172A;
+  }
+  .toc-box {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 18px;
+  }
+  .toc-box ol { columns: 2; column-gap: 24px; font-size: 9.5pt; }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div class="badge">Complete Project Study Material &amp; Technical Reference</div>
+  <h1 class="title">MediPredict</h1>
+  <div class="subtitle">
+    Seasonal Medicine Demand Forecasting, FEFO Multi-Batch Inventory Intelligence, Non-Dispensing Stock Adjustment, and Pharmacy Billing System
+  </div>
+
+  <div class="meta-grid">
+    <div class="meta-row"><div class="meta-cell meta-label">Project Name</div><div class="meta-cell">MediPredict (Pharmacy Demand &amp; Inventory Intelligence)</div></div>
+    <div class="meta-row"><div class="meta-cell meta-label">Repository</div><div class="meta-cell">https://github.com/SURYA00714/MediPredict</div></div>
+    <div class="meta-row"><div class="meta-cell meta-label">Architecture</div><div class="meta-cell">React + TypeScript SPA &harr; FastAPI REST + JWT RBAC &harr; Classical ML + SQLite WAL</div></div>
+    <div class="meta-row"><div class="meta-cell meta-label">Currency &amp; Units</div><div class="meta-cell">Indian Rupee (₹ / INR) &amp; Daily Unit Counts</div></div>
+    <div class="meta-row"><div class="meta-cell meta-label">ML Paradigm</div><div class="meta-cell">100% Classical Time-Series &amp; Tree/Linear ML (Zero LLM/GenAI Black Boxes)</div></div>
+  </div>
+
+  <div class="toc-box">
+    <strong style="color:#0F766E;">Contents Covered in This Study Guide</strong>
+    <ol>
+      <li>Project Objective &amp; Problem Statement</li>
+      <li>Complete A–Z Glossary (Every Word &amp; Feature)</li>
+      <li>Hardware &amp; Software Requirements</li>
+      <li>Full Tech Stack &amp; Rationale</li>
+      <li>System Design, Architecture &amp; ER Schema</li>
+      <li>Input &amp; Output Design</li>
+      <li>Algorithms, Features &amp; Formulas</li>
+      <li>All 9 Modules with Marked Screenshots</li>
+      <li>Our Project Journey (Phase by Phase)</li>
+    </ol>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<h2>1. Project Objective &amp; Problem Statement</h2>
+<p>
+  Community and hospital pharmacies lose significant revenue and compromise patient care due to two opposite inventory failures:
+  <strong>stock-outs</strong> (running out of essential medicines during seasonal spikes) and <strong>expiry write-offs</strong>
+  (ordering too much stock or dispensing newer batches before older ones).
+</p>
+<ul>
+  <li><strong>Primary Objective:</strong> Forecast daily medicine demand 1–30 days ahead using classical Machine Learning trained on historical sales and seasonal patterns.</li>
+  <li><strong>Reorder Optimization:</strong> Compute exact supplier order quantities incorporating delivery <em>Lead Time</em>, <em>95% Safety Stock</em>, and optional <em>Max Shelf-Life Caps</em>.</li>
+  <li><strong>FEFO Dispensing:</strong> Automatically deduct prescribed units from the valid non-expired batch that expires soonest (First-Expire-First-Out).</li>
+  <li><strong>Non-Dispensing Stock Control:</strong> Remove damaged, expired, or mistakenly entered product quantities—or entire input products—without polluting sales or invoice logs.</li>
+  <li><strong>Billing &amp; Governance:</strong> Generate printable ₹ INR tax invoices, maintain quick clinical notes, and enforce Role-Based Access Control (Admin, Pharmacist, Inventory Manager).</li>
+</ul>
+
+<!-- SECTION 2 -->
+<h2>2. Complete A–Z Glossary (Every Term, Word &amp; Feature Used)</h2>
+<p>Every small word, badge, metric, and technical term appearing in MediPredict is defined below:</p>
+
+<table class="data">
+  <thead>
+    <tr><th style="width:22%;">Term / Word</th><th style="width:20%;">Where Used</th><th>Plain-English Meaning</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>FEFO</strong></td><td>Dispensing, Header Badge</td><td><em>First-Expire-First-Out</em>: Always dispense from the valid batch with the earliest expiry date so older stock is used before it expires.</td></tr>
+    <tr><td><strong>SKU</strong></td><td>Database, Inventory</td><td><em>Stock Keeping Unit</em>: Unique alphanumeric product code (e.g., <code>SKU-PAR-001</code>) identifying a medicine.</td></tr>
+    <tr><td><strong>Batch No</strong></td><td>Inventory &amp; Batches</td><td>Manufacturer lot identifier (e.g., <code>PCM-2601</code>) tracking a specific shipment and its expiry date.</td></tr>
+    <tr><td><strong>Days Left</strong></td><td>Dashboard, Inventory</td><td>Number of days remaining until a batch expires (or days of stock remaining before stock-out on Dashboard).</td></tr>
+    <tr><td><strong>Expired / Critical / Warning / Safe</strong></td><td>Batch Status Badges</td><td>Expiry health tiers: <code>Expired</code> (&le; 0d), <code>Critical</code> (1–30d), <code>Warning</code> (31–90d), <code>Safe</code> (&gt; 90d).</td></tr>
+    <tr><td><strong>Usable Stock</strong></td><td>Dashboard, Dispensing</td><td>Sum of units across all <em>non-expired</em> batches (<code>days_left &gt; 0</code>). Expired units are excluded from dispensing.</td></tr>
+    <tr><td><strong>Reorder Level</strong></td><td>Dashboard, Database</td><td>Minimum stock threshold (default 20 units) below which a medicine is flagged for restocking.</td></tr>
+    <tr><td><strong>Lead Time (d)</strong></td><td>Forecasting, Inventory</td><td>Number of days a supplier takes to deliver a new order after placement.</td></tr>
+    <tr><td><strong>Daily Velocity</strong></td><td>Dashboard</td><td>Average units dispensed per day (computed from recent sales or historical CSV demand).</td></tr>
+    <tr><td><strong>Days of Cover</strong></td><td>Dashboard</td><td><code>Usable Stock / Daily Velocity</code> — how many days current stock will last at normal demand.</td></tr>
+    <tr><td><strong>Stock-Out Risk</strong></td><td>Dashboard</td><td><code>High</code> (Days of Cover &le; Lead Time or 0 stock), <code>Medium</code> (&le; 2&times; Lead Time), or <code>Low</code> (Healthy).</td></tr>
+    <tr><td><strong>Value at Risk (₹)</strong></td><td>Dashboard</td><td>Total ₹ retail value of batches that are already <code>Expired</code> or in the <code>Critical</code> (&le; 30 days) window.</td></tr>
+    <tr><td><strong>Safety Buffer (95%)</strong></td><td>Demand Forecast</td><td>Extra buffer units held to absorb unexpected demand spikes with 95% statistical confidence (<code>Z = 1.645</code>).</td></tr>
+    <tr><td><strong>Suggested Order Qty</strong></td><td>Demand Forecast</td><td>Recommended purchase quantity = <code>max(0, Predicted Demand + Safety Buffer - Current Stock)</code>.</td></tr>
+    <tr><td><strong>Shelf Cap (Days)</strong></td><td>Demand Forecast</td><td>Optional limit preventing the system from recommending more stock than can be sold within its shelf life.</td></tr>
+    <tr><td><strong>MAE</strong></td><td>ML Models &amp; Analytics</td><td><em>Mean Absolute Error</em>: Average daily prediction error in units (e.g., <code>&plusmn;3.489 units/day</code>). Lower is better.</td></tr>
+    <tr><td><strong>RMSE</strong></td><td>ML Models &amp; Analytics</td><td><em>Root Mean Squared Error</em>: Error metric that penalizes large prediction misses more heavily. Lower is better.</td></tr>
+    <tr><td><strong>Holdout Backtest</strong></td><td>ML Models &amp; Analytics</td><td>Evaluating trained models on the unseen final 4 months of historical data to measure real-world accuracy.</td></tr>
+    <tr><td><strong>Lag Features</strong></td><td>ML Engine</td><td>Past sales values (<code>lag_1</code>, <code>lag_7</code>, <code>lag_14</code>) fed into ML models so they learn yesterday's and last week's demand.</td></tr>
+    <tr><td><strong>Rolling Mean / Std</strong></td><td>ML Engine</td><td>7-day moving average and standard deviation capturing recent trend and volatility.</td></tr>
+    <tr><td><strong>Cyclical Sin / Cos</strong></td><td>ML Engine</td><td>Sine/cosine encoding of month and day-of-week so December (12) connects smoothly to January (1).</td></tr>
+    <tr><td><strong>RBAC</strong></td><td>Auth, Staff &amp; Users</td><td><em>Role-Based Access Control</em>: Restricts routes and actions by role (<code>admin</code>, <code>pharmacist</code>, <code>inventory_manager</code>).</td></tr>
+    <tr><td><strong>JWT</strong></td><td>Authentication</td><td><em>JSON Web Token</em>: HMAC-SHA256 signed bearer token verifying logged-in staff identity on every API request.</td></tr>
+    <tr><td><strong>PBKDF2-SHA256</strong></td><td>Password Hashing</td><td>Salted cryptographic key-derivation function (120,000 iterations) securing staff passwords in SQLite.</td></tr>
+    <tr><td><strong>WAL Mode</strong></td><td>SQLite Database</td><td><em>Write-Ahead Logging</em>: Allows concurrent reads while writes occur without database lock errors.</td></tr>
+    <tr><td><strong>Non-Dispensing Removal</strong></td><td>Inventory &amp; Batches</td><td>Deducting batch units or deleting an input product for errors/damage without creating a sale or invoice.</td></tr>
+    <tr><td><strong>GST / Tax (%)</strong></td><td>Invoices</td><td>Percentage tax applied on invoice subtotal (default 5%) to calculate final ₹ total.</td></tr>
+    <tr><td><strong>SPA</strong></td><td>Frontend Architecture</td><td><em>Single-Page Application</em>: React routes handled client-side and served by FastAPI with <code>no-cache</code> on <code>index.html</code>.</td></tr>
+  </tbody>
+</table>
+
+<!-- SECTION 3 -->
+<h2>3. Hardware &amp; Software Requirements</h2>
+<table class="data">
+  <thead>
+    <tr><th style="width:24%;">Category</th><th style="width:38%;">Minimum Requirement</th><th style="width:38%;">Recommended / Development Spec</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Processor (CPU)</strong></td><td>Dual-core x86_64 / ARM64 @ 2.0 GHz</td><td>Quad-core Intel i5 / AMD Ryzen 5 or higher</td></tr>
+    <tr><td><strong>Memory (RAM)</strong></td><td>4 GB RAM</td><td>8 GB+ RAM (for ML training + Vite build)</td></tr>
+    <tr><td><strong>Storage</strong></td><td>500 MB free disk space</td><td>2 GB SSD (Python venv + node_modules + SQLite)</td></tr>
+    <tr><td><strong>Operating System</strong></td><td>Linux, macOS, or Windows 10/11</td><td>Ubuntu / Debian Linux (verified on Linux)</td></tr>
+    <tr><td><strong>Backend Runtime</strong></td><td>Python 3.10+</td><td>Python 3.12 with <code>venv</code></td></tr>
+    <tr><td><strong>Frontend Build</strong></td><td>Node.js 18+ &amp; npm 9+</td><td>Node.js 20 LTS + Vite 5.4</td></tr>
+    <tr><td><strong>Browser</strong></td><td>Any modern Chromium / Firefox / Safari</td><td>Brave / Chrome / Edge (WebGL enabled for 3D scene)</td></tr>
+  </tbody>
+</table>
+
+<!-- SECTION 4 -->
+<h2>4. Complete Tech Stack &amp; Rationale</h2>
+<table class="data">
+  <thead>
+    <tr><th style="width:20%;">Layer</th><th style="width:30%;">Technologies Used</th><th>Purpose in MediPredict</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Frontend UI</strong></td><td>React 18, TypeScript, Vite 5, Tailwind CSS</td><td>Type-safe component architecture, fast code-split bundling, responsive mobile-first design.</td></tr>
+    <tr><td><strong>Forms &amp; Validation</strong></td><td>React Hook Form, Zod</td><td>Client-side schema validation for batches, dispensing, login, users, and invoices.</td></tr>
+    <tr><td><strong>Charts &amp; 3D</strong></td><td>Recharts, Three.js / React Three Fiber</td><td>Interactive Line/Bar/Area forecast &amp; error charts, risk donut chart, and 3D landing capsule scene.</td></tr>
+    <tr><td><strong>Backend API</strong></td><td>FastAPI, Uvicorn, Pydantic v2</td><td>High-speed REST endpoints, automatic OpenAPI schema validation, and static SPA hosting.</td></tr>
+    <tr><td><strong>ML Engine</strong></td><td>scikit-learn, statsmodels, pandas, numpy, joblib</td><td>Feature engineering, 6-model training/evaluation, recursive forecasting, and serialized model bundle.</td></tr>
+    <tr><td><strong>Database</strong></td><td>SQLite 3 (WAL mode, Foreign Keys ON)</td><td>Zero-config relational ACID storage for users, medicines, batches, sales, adjustments, notes, and invoices.</td></tr>
+  </tbody>
+</table>
+
+<!-- SECTION 5 -->
+<div class="page-break"></div>
+<h2>5. System Design, Architecture &amp; Database Schema</h2>
+
+<div class="figure">
+  <svg viewBox="0 0 820 230" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: Inter, Arial, sans-serif;">
+    <rect x="10" y="20" width="175" height="185" rx="10" fill="#EFF6FF" stroke="#0A58CA" stroke-width="2"/>
+    <text x="97" y="45" text-anchor="middle" font-weight="700" font-size="12" fill="#0A58CA">1. Client SPA (React)</text>
+    <text x="97" y="72" text-anchor="middle" font-size="10" fill="#1E293B">Landing + 3D Capsule</text>
+    <text x="97" y="92" text-anchor="middle" font-size="10" fill="#1E293B">Dashboard &amp; Risk Donut</text>
+    <text x="97" y="112" text-anchor="middle" font-size="10" fill="#1E293B">Demand Forecast Charts</text>
+    <text x="97" y="132" text-anchor="middle" font-size="10" fill="#1E293B">Batch Expiry &amp; Removal</text>
+    <text x="97" y="152" text-anchor="middle" font-size="10" fill="#1E293B">FEFO Dispensing &amp; Billing</text>
+    <text x="97" y="172" text-anchor="middle" font-size="10" fill="#1E293B">ML Models &amp; Staff RBAC</text>
+
+    <line x1="185" y1="112" x2="225" y2="112" stroke="#0F1923" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="225" y="20" width="185" height="185" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+    <text x="317" y="45" text-anchor="middle" font-weight="700" font-size="12" fill="#0F766E">2. FastAPI + JWT RBAC</text>
+    <text x="317" y="72" text-anchor="middle" font-size="10" fill="#1E293B">POST /api/auth/login</text>
+    <text x="317" y="92" text-anchor="middle" font-size="10" fill="#1E293B">GET /api/inventory</text>
+    <text x="317" y="112" text-anchor="middle" font-size="10" fill="#1E293B">POST /api/forecast</text>
+    <text x="317" y="132" text-anchor="middle" font-size="10" fill="#1E293B">POST /api/batches/{id}/remove</text>
+    <text x="317" y="152" text-anchor="middle" font-size="10" fill="#1E293B">DELETE /api/medicines/{id}</text>
+    <text x="317" y="172" text-anchor="middle" font-size="10" fill="#1E293B">POST /api/dispense &amp; /retrain</text>
+
+    <line x1="410" y1="75" x2="455" y2="65" stroke="#0F1923" stroke-width="2"/>
+    <line x1="410" y1="145" x2="455" y2="155" stroke="#0F1923" stroke-width="2"/>
+
+    <rect x="455" y="18" width="350" height="88" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+    <text x="630" y="40" text-anchor="middle" font-weight="700" font-size="12" fill="#B45309">3. Classical ML Engine (model.pkl)</text>
+    <text x="630" y="60" text-anchor="middle" font-size="10" fill="#1E293B">HistGradientBoosting | GradientBoosting | RandomForest | Linear | ARIMA | Naive</text>
+    <text x="630" y="80" text-anchor="middle" font-size="10" fill="#1E293B">Lag + Rolling + Cyclical Features &rarr; Recursive Forecast &rarr; 95% Safety Stock</text>
+
+    <rect x="455" y="120" width="350" height="90" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+    <text x="630" y="142" text-anchor="middle" font-weight="700" font-size="12" fill="#0F1923">4. SQLite Database (pharmacy.db - WAL Mode)</text>
+    <text x="630" y="164" text-anchor="middle" font-size="10" fill="#1E293B">users | medicines | batches | sales</text>
+    <text x="630" y="184" text-anchor="middle" font-size="10" fill="#1E293B">inventory_adjustments | notes | invoices</text>
+  </svg>
+  <div class="caption">Figure 1: MediPredict 4-Layer System Architecture</div>
+</div>
+
+<h3>5.1 Role-Based Access Control (RBAC) Matrix</h3>
+<table class="data">
+  <thead>
+    <tr><th>Module / Capability</th><th>Admin</th><th>Pharmacist</th><th>Inventory Manager</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Dashboard &amp; Risk Overview</td><td>Full Access</td><td>No</td><td>Full Access</td></tr>
+    <tr><td>Demand Forecast &amp; Reorder</td><td>Full Access</td><td>Full Access</td><td>Full Access</td></tr>
+    <tr><td>Inventory, Batches &amp; Non-Dispensing Removal</td><td>Full Access</td><td>View Only</td><td>Full Access</td></tr>
+    <tr><td>FEFO Prescription Dispensing</td><td>Full Access</td><td>Full Access</td><td>No</td></tr>
+    <tr><td>Invoices &amp; Tax Billing</td><td>Full Access</td><td>Full Access</td><td>No</td></tr>
+    <tr><td>ML Models, Benchmarks &amp; CSV Retraining</td><td>Full Access</td><td>No</td><td>No</td></tr>
+    <tr><td>Staff &amp; User Provisioning</td><td>Full Access</td><td>No</td><td>No</td></tr>
+  </tbody>
+</table>
+
+<h3>5.2 Database Schema (7 Relational Tables)</h3>
+<ul>
+  <li><code>users</code>: <code>id, username (UNIQUE), full_name, password_hash, role, email, created_at</code></li>
+  <li><code>medicines</code>: <code>id, sku (UNIQUE), name (UNIQUE), category, unit_price, cost_price, reorder_level, lead_time_days, supplier</code></li>
+  <li><code>batches</code>: <code>id, medicine_id (FK &rarr; medicines), batch_no, quantity, expiry_date, received_date</code></li>
+  <li><code>sales</code>: <code>id, sale_date, medicine_id (FK &rarr; medicines), quantity, unit_price, total_amount, dispensed_by</code></li>
+  <li><code>inventory_adjustments</code>: <code>id, batch_id (FK), medicine_id (FK), quantity_change, reason, created_at</code></li>
+  <li><code>notes</code>: <code>id, author, content, tag, created_at</code></li>
+  <li><code>invoices</code>: <code>id, invoice_no (UNIQUE), invoice_date, customer_ref, medicine, quantity, unit_price, tax_pct, subtotal, tax_amount, total_amount, status, issued_by</code></li>
+</ul>
+
+<!-- SECTION 6 -->
+<h2>6. Input &amp; Output Design</h2>
+<table class="data">
+  <thead>
+    <tr><th style="width:24%;">Workflow</th><th style="width:38%;">Input Design (Validated by Zod &amp; Pydantic)</th><th style="width:38%;">Output Design</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Inbound Batch / Stock</strong></td><td>Medicine name, Batch No, Quantity (&ge; 1), Expiry Date (<code>YYYY-MM-DD</code>), Lead Time (1–60d), Price (₹), Cost (₹).</td><td>Updated batch ledger, expiry classification badge, and updated ₹ Inventory Valuation.</td></tr>
+    <tr><td><strong>Non-Dispensing Removal</strong></td><td>Batch ID, Quantity to remove (1 to available), Reason (Input Error / Damaged / Expired / Returned) OR Product ID to delete.</td><td>Updated batch quantity or removed product, negative audit log in <code>inventory_adjustments</code>, zero impact on sales/invoices.</td></tr>
+    <tr><td><strong>Demand Forecast</strong></td><td>Medicine, Start Date, Horizon (1–30d), Lead Time (0–45d), Current Stock, Shelf-Life Cap.</td><td>Predicted Total Demand, 95% Safety Buffer, Suggested Order Qty, and Line/Bar/Area chart with 95% confidence band.</td></tr>
+    <tr><td><strong>FEFO Dispensing</strong></td><td>Sale Date, Medicine, Quantity (&ge; 1).</td><td>Automatic earliest-expiry batch deduction, ₹ revenue log in <code>sales</code>, and auto-generated Paid Tax Invoice.</td></tr>
+    <tr><td><strong>CSV Dataset Retrain</strong></td><td>Uploaded <code>.csv</code> file (&le; 5 MB) with <code>date</code>, <code>medicine</code>, <code>quantity_sold</code>.</td><td>Retrained 6-model bundle (<code>model.pkl</code>), holdout MAE/RMSE comparison, and auto-registered medicine catalog entries.</td></tr>
+  </tbody>
+</table>
+
+<!-- SECTION 7 -->
+<h2>7. Algorithms &amp; Mathematical Formulas</h2>
+<h3>7.1 Classical Machine Learning Models Compared</h3>
+<ol>
+  <li><strong>HistGradientBoostingRegressor (Active Production &amp; Recommended):</strong> Histogram-based gradient boosted decision trees achieving the lowest 4-month holdout error (<code>MAE &plusmn;3.489</code>, <code>RMSE &plusmn;4.669 units/day</code> — 29% better than Naive Baseline).</li>
+  <li><strong>GradientBoostingRegressor:</strong> Sequential additive tree boosting (<code>RMSE &plusmn;4.751</code>).</li>
+  <li><strong>RandomForestRegressor (Tuned):</strong> Bagged ensemble of decorrelated decision trees (<code>RMSE &plusmn;4.902</code>).</li>
+  <li><strong>Naive Baseline (Last Week):</strong> Repeats the demand from 7 days prior (<code>RMSE &plusmn;6.594</code>).</li>
+  <li><strong>ARIMA (1,1,1):</strong> Classical autoregressive integrated moving average per medicine (<code>RMSE &plusmn;8.339</code>).</li>
+  <li><strong>LinearRegression:</strong> Ordinary least squares linear baseline on calendar &amp; lag features (<code>RMSE &plusmn;8.661</code>).</li>
+</ol>
+
+<h3>7.2 Core Formulas Used in MediPredict</h3>
+<div class="formula">1. Safety Stock (95% Service Level):
+   Safety_Stock = 1.645 &times; &sigma;_daily &times; sqrt(Lead_Time_Days)
+
+2. Suggested Supplier Order Quantity:
+   Target_Stock = Predicted_Horizon_Demand + Safety_Stock
+   Order_Qty    = max(0, round(Target_Stock - Current_Usable_Stock))
+   (If Shelf_Life_Cap &gt; 0: Order_Qty is capped so stock does not exceed Shelf_Life_Cap days of demand)
+
+3. FEFO Allocation Loop:
+   Sort active batches (quantity &gt; 0 AND expiry_date &gt; today) by expiry_date ASC
+   Deduct min(remaining_to_dispense, batch.quantity) from earliest batch first</div>
+
+<!-- SECTION 8 -->
+<div class="page-break"></div>
+<h2>8. All Modules &amp; Features Explained (Marked Screenshots)</h2>
+
+<h3>8.1 Landing Page &amp; 3D Clinical Showcase (<code>/</code>)</h3>
+<p>Introduces MediPredict with a 5-section scrollable story rail (Intro, Methodology, Forecasting, FEFO &amp; Invoices, Access Roles), a real-time Three.js 3D capsule scene, and a scroll-synced bottom dock.</p>
+<div class="figure">
+  <img src="annotated/01_landing_marked.png" alt="Annotated Landing Page" />
+  <div class="caption">Screenshot 1 (Marked): Landing Page with 5-Section Rail, 3D Capsule Scene, and Scroll Dock</div>
+</div>
+
+<h3>8.2 Authentication &amp; RBAC Login (<code>/login</code>)</h3>
+<p>Authenticates staff via PBKDF2-SHA256 + JWT tokens and provides one-click Demo Quick-Fill cards for Admin, Pharmacist, and Inventory Manager roles.</p>
+<div class="figure">
+  <img src="annotated/02_login_marked.png" alt="Annotated Login Page" />
+  <div class="caption">Screenshot 2 (Marked): JWT Login Form &amp; RBAC Quick-Fill Role Cards</div>
+</div>
+
+<div class="page-break"></div>
+<h3>8.3 Pharmacy Overview Dashboard (<code>/dashboard</code>)</h3>
+<p>Displays live ₹ INR inventory valuation, reorder &amp; expiry alerts, interactive Stock Risk Donut &amp; filter pills (clicking Healthy/Medium/High lists matching products), Add Stock modal, CSV export, and Quick Notes drawer.</p>
+<div class="figure">
+  <img src="annotated/03_dashboard_marked.png" alt="Annotated Dashboard" />
+  <div class="caption">Screenshot 3 (Marked): Pharmacy Overview Dashboard with ₹ Valuation &amp; Interactive Risk Donut</div>
+</div>
+
+<h3>8.4 Demand Forecast &amp; Reorder Calculator (<code>/forecasting</code>)</h3>
+<p>Computes multi-day demand predictions using the active ML model, calculates 95% safety stock and recommended order quantity, and renders switchable Line, Bar, and Area charts with 95% confidence intervals.</p>
+<div class="figure">
+  <img src="annotated/04_forecasting_marked.png" alt="Annotated Demand Forecast" />
+  <div class="caption">Screenshot 4 (Marked): Demand Forecast Inputs, Reorder KPIs, and Switchable Forecast Charts</div>
+</div>
+
+<div class="page-break"></div>
+<h3>8.5 Inventory, Multi-Batch Expiry &amp; Non-Dispensing Removal (<code>/inventory</code>)</h3>
+<p>Tracks every batch lot number and expiry tier (<code>Expired</code>, <code>Critical</code>, <code>Warning</code>, <code>Safe</code>). Authorized staff can receive inbound batches, <strong>remove specific batch quantities without dispensing</strong>, or <strong>delete an input product</strong> cleanly.</p>
+<div class="figure">
+  <img src="annotated/05_inventory_marked.png" alt="Annotated Inventory Page" />
+  <div class="caption">Screenshot 5 (Marked): Multi-Batch Ledger, Non-Dispensing Qty Removal, Inbound Batch, &amp; Product Removal</div>
+</div>
+
+<h3>8.6 Prescription Dispensing — FEFO (<code>/dispensing</code>)</h3>
+<p>Automatically deducts dispensed units from the earliest-expiring valid batch, logs the transaction in ₹ INR, and auto-generates a Paid tax invoice.</p>
+<div class="figure">
+  <img src="annotated/06_dispensing_marked.png" alt="Annotated Dispensing Page" />
+  <div class="caption">Screenshot 6 (Marked): FEFO Prescription Dispensing &amp; Recent Audit Trail</div>
+</div>
+
+<div class="page-break"></div>
+<h3>8.7 ML Models, Benchmarks &amp; Retraining (<code>/analytics</code>)</h3>
+<p>Displays the active production model, holdout MAE/RMSE comparison across all 6 algorithms, model hot-swapping, Actual vs. Predicted backtest charts across all medicines, and CSV dataset retraining.</p>
+<div class="figure">
+  <img src="annotated/07_analytics_marked.png" alt="Annotated ML Models Page" />
+  <div class="caption">Screenshot 7 (Marked): ML Models Comparison, Hot-Swapper &amp; Recommended Model Callout</div>
+</div>
+
+<h3>8.8 Billing &amp; Tax Invoices (<code>/invoices</code>)</h3>
+<p>Tracks paid/pending invoices in ₹ INR, calculates GST/tax totals, supports Paid/Pending status toggling, manual invoice creation, printable invoice receipts, and CSV export.</p>
+<div class="figure">
+  <img src="annotated/08_invoices_marked.png" alt="Annotated Invoices Page" />
+  <div class="caption">Screenshot 8 (Marked): Billing KPIs, Invoice Ledger, and Manual Tax Invoice Form</div>
+</div>
+
+<div class="page-break"></div>
+<h3>8.9 Staff &amp; RBAC User Management (<code>/users</code>)</h3>
+<p>Allows Admins to inspect registered staff accounts, provision new Admin/Pharmacist/Inventory Manager users, and remove inactive accounts safely.</p>
+<div class="figure">
+  <img src="annotated/09_users_marked.png" alt="Annotated Users Page" />
+  <div class="caption">Screenshot 9 (Marked): Staff Accounts Table &amp; New Staff Provisioning Form</div>
+</div>
+
+<!-- SECTION 9 -->
+<h2>9. Our Project Journey (Phase-by-Phase Evolution)</h2>
+<table class="data">
+  <thead>
+    <tr><th style="width:14%;">Phase</th><th style="width:28%;">Milestone</th><th>Key Engineering Deliverables</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Phase 1</strong></td><td>Core ML &amp; SQLite Foundation</td><td>Built <code>ml_engine.py</code>, <code>database.py</code>, and synthetic 2-year seasonal dataset with FEFO batch logic.</td></tr>
+    <tr><td><strong>Phase 2</strong></td><td>FastAPI + React/TS Migration</td><td>Replaced prototype UI with decoupled FastAPI REST API + JWT RBAC + React/Vite/Tailwind SPA.</td></tr>
+    <tr><td><strong>Phase 3</strong></td><td>Editorial UX &amp; 3D Landing</td><td>Designed custom clinical palette, 3D capsule hero (Three.js), scroll-synced navigation dock, and Quick Notes.</td></tr>
+    <tr><td><strong>Phase 4</strong></td><td>ML Accuracy &amp; Model Hub</td><td>Upgraded feature engineering (lags, rolling stats, cyclical encoding), added 6-model holdout benchmarks &amp; hot-swap.</td></tr>
+    <tr><td><strong>Phase 5</strong></td><td>Invoices &amp; Full Audit Trail</td><td>Added automatic FEFO invoicing, manual tax invoices, printable receipts, and staff user provisioning.</td></tr>
+    <tr><td><strong>Phase 6</strong></td><td>INR (₹) &amp; Mobile Polish</td><td>Converted all pricing &amp; reports to ₹ INR, added mobile card layouts across all pages, and included all medicines in analytics.</td></tr>
+    <tr><td><strong>Phase 7</strong></td><td>Non-Dispensing Removal &amp; Docs</td><td>Added non-dispensing batch qty/product removal, <code>no-cache</code> SPA delivery, marked screenshots, and this PDF study guide.</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>End of Study Material:</strong> All features, formulas, schemas, and screenshots in this document reflect the live verified codebase of <code>SURYA00714/MediPredict</code>.
+</div>
+
+</body>
+</html>
