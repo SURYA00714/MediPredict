@@ -538,6 +538,16 @@ def remove_medicine_product(
         )
 
 
+def reset_dataset_catalog(db_path: Path = DB_PATH) -> None:
+    """Erase all prior medicines, batches, sales, adjustments, and invoices when importing a fresh dataset."""
+    with get_db(db_path) as conn:
+        conn.execute("DELETE FROM inventory_adjustments")
+        conn.execute("DELETE FROM batches")
+        conn.execute("DELETE FROM sales")
+        conn.execute("DELETE FROM invoices")
+        conn.execute("DELETE FROM medicines")
+
+
 def record_fefo_sale(
     sale_date: str,
     medicine_name: str,

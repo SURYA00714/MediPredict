@@ -13,11 +13,12 @@ import {
   YAxis,
 } from 'recharts';
 import { AppLayout } from '@/components/layout/AppLayout';
-import { Button, ErrorState, HeroMetricCard, MetricCard } from '@/components/ui/Primitives';
+import { Button, EmptyState, ErrorState, HeroMetricCard, MetricCard } from '@/components/ui/Primitives';
 import { apiRequest } from '@/lib/api';
 import type { AnalyticsResponse } from '@/types';
 
-const MAX_CSV_BYTES = 5 * 1024 * 1024;
+const MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
+const ALLOWED_EXTS = ['.csv', '.xlsx', '.xls', '.xlsm'];
 const BAR_COLORS = ['#0A58CA', '#10B981', '#6366F1', '#F59E0B', '#EF4444'];
 
 export function AnalyticsPage() {
@@ -70,8 +71,13 @@ export function AnalyticsPage() {
 
   async function handleRetrain() {
     if (!file) return;
-    if (!file.name.toLowerCase().endsWith('.csv') || file.size === 0 || file.size > MAX_CSV_BYTES) {
-      setUploadStatus({ ok: false, text: 'Please select a valid .csv file under 5 MB.' });
+    const lower = file.name.toLowerCase();
+    const validExt = ALLOWED_EXTS.some((ext) => lower.endsWith(ext));
+    if (!validExt || file.size === 0 || file.size > MAX_UPLOAD_BYTES) {
+      setUploadStatus({
+        ok: false,
+        text: 'Please select a valid .csv, .xlsx, .xls, or .xlsm file under 50 MB.',
+      });
       return;
     }
     setRetraining(true);
@@ -320,24 +326,34 @@ export function AnalyticsPage() {
 
             <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm">
               <h2 className="text-base font-bold text-slate-900 mb-3">What Drives the Forecast (Drivers)</h2>
-              <div className="h-[280px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={data.feature_importance} layout="vertical" margin={{ left: 20 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
-                    <XAxis type="number" tick={{ fontSize: 11 }} />
-                    <YAxis type="category" dataKey="feature" width={110} tick={{ fontSize: 11 }} />
-                    <Tooltip />
-                    <Bar dataKey="importance" fill="#0A58CA" radius={[0, 6, 6, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
+              {data.feature_importance.length === 0 ? (
+                <EmptyState
+                  title="No driver weights available"
+                  description="Switch to a tree-based or linear model, or retrain the dataset to compute feature drivers."
+                />
+              ) : (
+                <div className="h-[280px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={data.feature_importance} layout="vertical" margin={{ left: 24, right: 16 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
+                      <XAxis type="number" tick={{ fontSize: 11 }} />
+                      <YAxis type="category" dataKey="feature" width={125} tick={{ fontSize: 11 }} />
+                      <Tooltip />
+                      <Bar dataKey="importance" fill="#0A58CA" radius={[0, 6, 6, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              )}
             </div>
           </div>
 
-          {/* CSV Retrain */}
+          {/* Dataset Retrain */}
           <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-3">
-            <h2 className="text-base font-bold text-slate-900">Upload New Sales Dataset (CSV) &amp; Retrain</h2>
-            <p className="text-xs text-slate-500">Upload a .csv file (max 5 MB) with date, medicine, and quantity_sold columns.</p>
+            <h2 className="text-base font-bold text-slate-900">Upload New Sales Dataset (CSV / Excel) &amp; Retrain</h2>
+            <p className="text-xs text-slate-500">
+              Upload a <code>.csv</code>, <code>.xlsx</code>, <code>.xls</code>, or <code>.xlsm</code> file (max 50 MB) with{' '}
+              <code>date</code>, <code>medicine</code>, and <code>quantity_sold</code> columns. Uploading replaces the previous dataset completely.
+            </p>
             {uploadStatus && (
               <div
                 role="alert"
@@ -351,13 +367,13 @@ export function AnalyticsPage() {
             <div className="flex flex-wrap items-center gap-3">
               <input
                 type="file"
-                accept=".csv"
-                aria-label="Upload pharmacy sales CSV"
+                accept=".csv,.xlsx,.xls,.xlsm"
+                aria-label="Upload pharmacy sales CSV or Excel dataset"
                 onChange={(e) => setFile(e.target.files?.[0] ?? null)}
                 className="text-sm text-slate-600"
               />
               <Button onClick={handleRetrain} isLoading={retraining} disabled={!file}>
-                <Upload className="h-4 w-4" /> Save &amp; Retrain Models
+                <Upload className="h-4 w-4" /> Replace Dataset &amp; Retrain
               </Button>
             </div>
           </div>

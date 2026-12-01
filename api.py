@@ -33,7 +33,7 @@ from train_model import CLEAN_DATA_PATH, MODEL_PATH, RAW_DATA_PATH, train_and_ev
 
 APP_SECRET = os.environ.get("MEDIPREDICT_SECRET", "dev_only_medipredict_hmac_key_change_in_prod")
 TOKEN_TTL_SECONDS = 60 * 60 * 8  # 8 hours
-MAX_CSV_BYTES = 5 * 1024 * 1024  # 5 MB
+MAX_UPLOAD_BYTES = 50 * 1024 * 1024  # 50 MB
 
 app = FastAPI(title="MediPredict API", version="2.0.0")
 
@@ -470,13 +470,31 @@ def analytics(_: dict[str, Any] = Depends(require_roles("admin"))) -> dict[str, 
 
     feature_importance: list[dict[str, Any]] = []
     model = bundle["model"]
+    raw_imps = None
     if hasattr(model, "feature_importances_"):
+        raw_imps = model.feature_importances_
+    elif hasattr(model, "coef_"):
+        coefs = np.abs(np.asarray(model.coef_, dtype=float))
+        total = float(coefs.sum())
+        raw_imps = coefs / total if total > 0 else coefs
+    else:
+        # HistGradientBoostingRegressor lacks .feature_importances_; use companion tree model on identical features
+        avail = bundle.get("available_models", {})
+        for fallback_name in ("Gradient Boosting", "Random Forest (Tuned)"):
+            entry = avail.get(fallback_name)
+            fb = entry.get("model") if isinstance(entry, dict) else entry
+            if fb is not None and hasattr(fb, "feature_importances_"):
+                raw_imps = fb.feature_importances_
+                break
+
+    if raw_imps is not None:
         feature_importance = [
             {"feature": f, "importance": round(float(imp), 4)}
             for f, imp in sorted(
-                zip(bundle["features"], model.feature_importances_),
+                zip(bundle["features"], raw_imps),
                 key=lambda x: x[1],
-            )
+                reverse=True,
+            )[:12]
         ]
 
     db_meds = db.get_medicines_df()["name"].tolist()
@@ -555,33 +573,47 @@ async def retrain(
     file: UploadFile = File(...),
     _: dict[str, Any] = Depends(require_roles("admin")),
 ) -> dict[str, Any]:
-    if not file.filename or not file.filename.lower().endswith(".csv"):
-        raise HTTPException(status_code=400, detail="Only .csv files are accepted.")
+    fname = (file.filename or "").lower()
+    allowed_exts = (".csv", ".xlsx", ".xls", ".xlsm")
+    if not any(fname.endswith(ext) for ext in allowed_exts):
+        raise HTTPException(
+            status_code=400,
+            detail="Only .csv, .xlsx, .xls, and .xlsm files are accepted.",
+        )
     raw_bytes = await file.read()
-    if len(raw_bytes) == 0 or len(raw_bytes) > MAX_CSV_BYTES:
-        raise HTTPException(status_code=400, detail="CSV must be between 1 byte and 5 MB.")
+    if len(raw_bytes) == 0 or len(raw_bytes) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=400, detail="Dataset file must be between 1 byte and 50 MB.")
 
-    df = pd.read_csv(io.BytesIO(raw_bytes))
+    try:
+        if fname.endswith(".csv"):
+            df = pd.read_csv(io.BytesIO(raw_bytes))
+        else:
+            df = pd.read_excel(io.BytesIO(raw_bytes))
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Could not parse uploaded dataset: {exc}") from exc
+
     cleaned, fmt = db.parse_imported_csv(df)
     if fmt != "sales" or cleaned.empty:
         raise HTTPException(
             status_code=400,
-            detail="CSV must contain date, medicine/drug_name, and quantity_sold columns.",
+            detail="Dataset must contain date, medicine/drug_name, and quantity_sold columns.",
         )
+
+    # Completely erase previous dataset & catalog before retraining on the new upload
+    RAW_DATA_PATH.unlink(missing_ok=True)
+    CLEAN_DATA_PATH.unlink(missing_ok=True)
+    db.reset_dataset_catalog()
 
     RAW_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     cleaned.to_csv(RAW_DATA_PATH, index=False)
     bundle = train_and_evaluate(RAW_DATA_PATH, MODEL_PATH)
 
-    # Ensure any newly imported medicines exist in SQLite medicines catalog
-    existing_meds = set(db.get_medicines_df()["name"].tolist())
     for med in bundle["medicines"]:
-        if med not in existing_meds:
-            sku = f"SKU-{med[:3].upper()}-{abs(hash(med)) % 1000:03d}"
-            db.add_or_update_medicine(sku, med, "Imported CSV", 35.0, 20.0, 20, 3, "CSV Import")
+        sku = f"SKU-{med[:3].upper()}-{abs(hash(med)) % 1000:03d}"
+        db.add_or_update_medicine(sku, med, "Imported Dataset", 35.0, 20.0, 20, 3, "Dataset Import")
 
     return {
-        "message": f"Retrained successfully on {len(cleaned)} rows ({len(bundle['medicines'])} medicines).",
+        "message": f"Previous dataset erased. Retrained on {len(cleaned)} rows ({len(bundle['medicines'])} medicines).",
         "model_name": bundle["model_name"],
         "rmse": float(bundle["rmse"]),
     }
