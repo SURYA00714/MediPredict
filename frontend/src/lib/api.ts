@@ -24,7 +24,30 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   }
 
   const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
-  const res = await fetch(url, { ...init, headers });
+  let res: Response | null = null;
+  let lastErr: unknown = null;
+
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      res = await fetch(url, { ...init, headers });
+      if (res.status !== 502 && res.status !== 503 && res.status !== 504) {
+        break;
+      }
+    } catch (err) {
+      lastErr = err;
+    }
+    if (attempt < 2) {
+      await new Promise((resolve) => setTimeout(resolve, 2500));
+    }
+  }
+
+  if (!res) {
+    throw new Error(
+      lastErr instanceof Error && lastErr.message !== 'Failed to fetch'
+        ? lastErr.message
+        : 'Server is waking up or unreachable. Please try again in a few seconds.',
+    );
+  }
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
     try {
