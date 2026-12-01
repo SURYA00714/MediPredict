@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: medipredict-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python train_model.py
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATABASE_URL
+        sync: false
+      - key: MEDIPREDICT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false

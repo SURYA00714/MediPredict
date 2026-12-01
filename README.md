@@ -3,6 +3,7 @@
 **MediPredict** is a full-stack pharmacy operations, seasonal demand forecasting, and FEFO (First-Expire-First-Out) batch inventory intelligence platform powered by **classical Machine Learning** (`scikit-learn` & `statsmodels`), **FastAPI**, **SQLite (WAL mode)**, and **React + TypeScript + Three.js**.
 
 > **Complete All-in-One Study Notes (PDF):** [`docs/MediPredict_Complete_Study_Notes.pdf`](docs/MediPredict_Complete_Study_Notes.pdf)  
+> **Free Cloud Deployment Guide (Vercel + Render + Neon Postgres):** [`docs/DEPLOYMENT_GUIDE.md`](docs/DEPLOYMENT_GUIDE.md)  
 > Includes full A–Z glossary, hardware & software requirements, system architecture, ER schema, input/output design, ML algorithms & formulas, marked screenshots of every page, and our phase-by-phase project journey.
 
 ---

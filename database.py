@@ -20,12 +20,109 @@ import sqlite3
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from typing import Generator
+from typing import Any, Generator
 
 import pandas as pd
 
 DB_PATH = Path(__file__).parent / "data" / "pharmacy.db"
 SALES_CSV_PATH = Path(__file__).parent / "data" / "sales.csv"
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+
+
+class _HybridRow:
+    """Row wrapper supporting both index (row[0]) and column-name (row['col']) access plus dict(row)."""
+
+    def __init__(self, cols: list[str], vals: tuple[Any, ...]) -> None:
+        self._cols = cols
+        self._vals = vals
+        self._idx = {c: i for i, c in enumerate(cols)}
+
+    def __getitem__(self, key: int | str) -> Any:
+        if isinstance(key, int):
+            return self._vals[key]
+        return self._vals[self._idx[key]]
+
+    def __iter__(self):
+        return iter(self._vals)
+
+    def __len__(self) -> int:
+        return len(self._vals)
+
+    def keys(self):
+        return self._cols
+
+
+class _PgCursorWrapper:
+    def __init__(self, cur) -> None:
+        self._cur = cur
+
+    @property
+    def description(self):
+        return self._cur.description
+
+    @property
+    def rowcount(self) -> int:
+        return self._cur.rowcount
+
+    def _wrap(self, row):
+        if row is None:
+            return None
+        cols = [d[0] for d in (self._cur.description or [])]
+        return _HybridRow(cols, tuple(row))
+
+    def fetchone(self):
+        return self._wrap(self._cur.fetchone())
+
+    def fetchall(self):
+        cols = [d[0] for d in (self._cur.description or [])]
+        return [_HybridRow(cols, tuple(r)) for r in self._cur.fetchall()]
+
+
+class _PgConnWrapper:
+    """Minimal PostgreSQL (psycopg) adapter matching SQLite's '?' placeholder & executescript interface."""
+
+    def __init__(self, raw_conn) -> None:
+        self._conn = raw_conn
+
+    @staticmethod
+    def _to_pg_sql(sql: str) -> str:
+        return sql.replace("?", "%s")
+
+    def execute(self, sql: str, params: tuple | list = ()) -> _PgCursorWrapper:
+        cur = self._conn.execute(self._to_pg_sql(sql), params)
+        return _PgCursorWrapper(cur)
+
+    def executemany(self, sql: str, seq) -> None:
+        with self._conn.cursor() as cur:
+            cur.executemany(self._to_pg_sql(sql), seq)
+
+    def executescript(self, script: str) -> None:
+        pg_script = (
+            script.replace("INTEGER PRIMARY KEY AUTOINCREMENT", "SERIAL PRIMARY KEY")
+            .replace("REAL", "DOUBLE PRECISION")
+        )
+        for stmt in pg_script.split(";"):
+            s = stmt.strip()
+            if s:
+                self._conn.execute(s)
+
+    def commit(self) -> None:
+        self._conn.commit()
+
+    def rollback(self) -> None:
+        self._conn.rollback()
+
+    def close(self) -> None:
+        self._conn.close()
+
+
+def _read_df(query: str, conn) -> pd.DataFrame:
+    cur = conn.execute(query)
+    rows = cur.fetchall()
+    cols = [d[0] for d in (cur.description or [])]
+    if not rows:
+        return pd.DataFrame(columns=cols)
+    return pd.DataFrame([tuple(r) for r in rows], columns=cols)
 
 
 def hash_password(password: str) -> str:
@@ -35,8 +132,24 @@ def hash_password(password: str) -> str:
 
 
 @contextmanager
-def get_db(db_path: Path = DB_PATH) -> Generator[sqlite3.Connection, None, None]:
-    """Yield a SQLite connection with foreign keys and row factory enabled."""
+def get_db(db_path: Path = DB_PATH) -> Generator[Any, None, None]:
+    """Yield a PostgreSQL (Neon) connection if DATABASE_URL is set, else local SQLite."""
+    db_url = os.environ.get("DATABASE_URL", "").strip()
+    if db_url:
+        import psycopg
+
+        raw = psycopg.connect(db_url)
+        conn = _PgConnWrapper(raw)
+        try:
+            yield conn
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+        return
+
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(db_path, check_same_thread=False, timeout=15)
     conn.row_factory = sqlite3.Row
@@ -358,13 +471,13 @@ def get_medicines_df(db_path: Path = DB_PATH) -> pd.DataFrame:
                 m.lead_time_days,
                 m.supplier,
                 COALESCE(SUM(b.quantity), 0) AS total_stock,
-                COALESCE(SUM(CASE WHEN b.expiry_date >= date('now') THEN b.quantity ELSE 0 END), 0) AS usable_stock
+                COALESCE(SUM(CASE WHEN b.expiry_date >= '{date.today().isoformat()}' THEN b.quantity ELSE 0 END), 0) AS usable_stock
             FROM medicines m
             LEFT JOIN batches b ON m.id = b.medicine_id AND b.quantity > 0
             GROUP BY m.id
             ORDER BY m.name ASC;
         """
-        return pd.read_sql_query(query, conn)
+        return _read_df(query, conn)
 
 
 def get_batches_df(db_path: Path = DB_PATH) -> pd.DataFrame:
@@ -386,7 +499,7 @@ def get_batches_df(db_path: Path = DB_PATH) -> pd.DataFrame:
             WHERE b.quantity > 0
             ORDER BY b.expiry_date ASC;
         """
-        df = pd.read_sql_query(query, conn)
+        df = _read_df(query, conn)
 
     if df.empty:
         return pd.DataFrame(
@@ -446,10 +559,10 @@ def add_batch(
         if not med:
             sku = f"SKU-{medicine_name[:3].upper()}-{abs(hash(medicine_name)) % 1000:03d}"
             cur = conn.execute(
-                "INSERT INTO medicines (sku, name, category, unit_price, cost_price) VALUES (?, ?, 'General', 5.0, 3.0)",
+                "INSERT INTO medicines (sku, name, category, unit_price, cost_price) VALUES (?, ?, 'General', 35.0, 20.0) RETURNING id",
                 (sku, medicine_name.strip()),
             )
-            med_id = cur.lastrowid
+            med_id = int(cur.fetchone()[0])
         else:
             med_id = med[0]
 
@@ -650,7 +763,7 @@ def get_sales_history_df(limit: int = 100, db_path: Path = DB_PATH) -> pd.DataFr
             ORDER BY s.id DESC
             LIMIT {limit};
         """
-        return pd.read_sql_query(query, conn)
+        return _read_df(query, conn)
 
 
 def get_inventory_risk_summary(
