@@ -1,14 +1,29 @@
 const TOKEN_KEY = 'medipredict_token';
 const API_BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');
 const GET_CACHE = new Map<string, { ts: number; data: unknown }>();
-const CACHE_TTL_MS = 15_000;
+const CACHE_TTL_MS = 60_000;
+const SS_PREFIX = 'mp_cache:';
+
+function clearCaches() {
+  GET_CACHE.clear();
+  try {
+    for (let i = sessionStorage.length - 1; i >= 0; i -= 1) {
+      const k = sessionStorage.key(i);
+      if (k && k.startsWith(SS_PREFIX)) {
+        sessionStorage.removeItem(k);
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export function getStoredToken(): string | null {
   return sessionStorage.getItem(TOKEN_KEY);
 }
 
 export function setStoredToken(token: string | null): void {
-  GET_CACHE.clear();
+  clearCaches();
   if (token) {
     sessionStorage.setItem(TOKEN_KEY, token);
   } else {
@@ -25,8 +40,20 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
       return cached.data as T;
     }
+    try {
+      const raw = sessionStorage.getItem(`${SS_PREFIX}${url}`);
+      if (raw) {
+        const parsed = JSON.parse(raw) as { ts: number; data: T };
+        if (Date.now() - parsed.ts < CACHE_TTL_MS) {
+          GET_CACHE.set(url, parsed);
+          return parsed.data;
+        }
+      }
+    } catch {
+      // ignore parse errors
+    }
   } else {
-    GET_CACHE.clear();
+    clearCaches();
   }
 
   const token = getStoredToken();
@@ -76,7 +103,13 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   }
   const data = (await res.json()) as T;
   if (method === 'GET') {
-    GET_CACHE.set(url, { ts: Date.now(), data });
+    const entry = { ts: Date.now(), data };
+    GET_CACHE.set(url, entry);
+    try {
+      sessionStorage.setItem(`${SS_PREFIX}${url}`, JSON.stringify(entry));
+    } catch {
+      // ignore quota errors
+    }
   }
   return data;
 }

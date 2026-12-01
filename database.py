@@ -18,6 +18,7 @@ import hashlib
 import os
 import sqlite3
 import threading
+import time
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -139,10 +140,16 @@ def _get_pg_conn(db_url: str):
     import psycopg
 
     raw = getattr(_pg_local, "conn", None)
+    last_used = getattr(_pg_local, "last_used", 0.0)
     if raw is not None and not raw.closed:
+        # Only ping if idle > 45s to avoid 2 extra WAN round-trips per request
+        if time.monotonic() - last_used < 45.0:
+            _pg_local.last_used = time.monotonic()
+            return raw
         try:
             raw.execute("SELECT 1")
             raw.rollback()
+            _pg_local.last_used = time.monotonic()
             return raw
         except Exception:
             try:
@@ -151,6 +158,7 @@ def _get_pg_conn(db_url: str):
                 pass
     raw = psycopg.connect(db_url)
     _pg_local.conn = raw
+    _pg_local.last_used = time.monotonic()
     return raw
 
 
@@ -822,10 +830,11 @@ def get_sales_history_df(limit: int = 100, db_path: Path = DB_PATH) -> pd.DataFr
 def get_inventory_risk_summary(
     avg_demand_map: dict[str, float] | None = None,
     db_path: Path = DB_PATH,
+    batches_df: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Produce comprehensive multi-dimension inventory intelligence."""
     meds = get_medicines_df(db_path)
-    batches = get_batches_df(db_path)
+    batches = batches_df if batches_df is not None else get_batches_df(db_path)
     avg_map = avg_demand_map or {}
 
     rows: list[dict[str, object]] = []

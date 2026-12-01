@@ -1,10 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Activity, ArrowLeft, Lock } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { Button } from '@/components/ui/Primitives';
+import { apiRequest } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import type { UserRole } from '@/types';
 
@@ -25,6 +26,10 @@ export function LoginPage() {
   const navigate = useNavigate();
   const [authError, setAuthError] = useState<string | null>(null);
   const [demoLoading, setDemoLoading] = useState<string | null>(null);
+
+  useEffect(() => {
+    void apiRequest('/api/health').catch(() => {});
+  }, []);
 
   const {
     register,

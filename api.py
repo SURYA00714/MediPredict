@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -39,6 +40,7 @@ app = FastAPI(title="MediPredict API", version="2.0.0")
 
 _extra_origins = [o.strip().rstrip("/") for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
 
+app.add_middleware(GZipMiddleware, minimum_size=500)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", *_extra_origins],
@@ -283,8 +285,8 @@ def get_inventory(
     _: dict[str, Any] = Depends(require_roles("admin", "inventory_manager", "pharmacist")),
 ) -> dict[str, Any]:
     cdf = _get_clean_df()
-    inv = db.get_inventory_risk_summary(_avg_demand_map(cdf))
     batches = db.get_batches_df()
+    inv = db.get_inventory_risk_summary(_avg_demand_map(cdf), batches_df=batches)
 
     velocity: list[dict[str, Any]] = []
     if cdf is not None and not cdf.empty:
@@ -342,6 +344,7 @@ def create_batch(
         quantity=req.quantity,
         expiry_date=req.expiry_date,
     )
+    _ANALYTICS_CACHE["data"] = None
     return {"message": f"Registered {req.quantity} units of {req.medicine} (Batch {req.batch_no})."}
 
 
@@ -365,6 +368,7 @@ def delete_medicine_product(
     ok, msg = db.remove_medicine_product(medicine_id)
     if not ok:
         raise HTTPException(status_code=404, detail=msg)
+    _ANALYTICS_CACHE["data"] = None
     return {"message": msg}
 
 
@@ -469,10 +473,21 @@ def forecast(
     }
 
 
+_ANALYTICS_CACHE: dict[str, Any] = {"key": None, "data": None}
+
+
 @app.get("/api/analytics")
 def analytics(_: dict[str, Any] = Depends(require_roles("admin"))) -> dict[str, Any]:
     bundle = _get_bundle()
     cdf = _get_clean_df()
+    cache_key = (
+        _BUNDLE_CACHE["mtime"],
+        bundle.get("model_name"),
+        _CLEAN_CACHE["mtime"],
+    )
+    if _ANALYTICS_CACHE["key"] == cache_key and _ANALYTICS_CACHE["data"] is not None:
+        return _ANALYTICS_CACHE["data"]
+
     test_eval = bundle["test_eval"].copy()
     test_eval["date"] = pd.to_datetime(test_eval["date"]).dt.strftime("%Y-%m-%d")
 
@@ -517,7 +532,7 @@ def analytics(_: dict[str, Any] = Depends(require_roles("admin"))) -> dict[str, 
     db_meds = db.get_medicines_df()["name"].tolist()
     all_medicines = sorted(set(bundle["medicines"]) | set(db_meds))
 
-    return {
+    payload = {
         "model_name": bundle["model_name"],
         "available_models": list(bundle.get("available_models", {}).keys()),
         "rmse": float(bundle["rmse"]),
@@ -527,6 +542,9 @@ def analytics(_: dict[str, Any] = Depends(require_roles("admin"))) -> dict[str, 
         "seasonal": seasonal,
         "feature_importance": feature_importance,
     }
+    _ANALYTICS_CACHE["key"] = cache_key
+    _ANALYTICS_CACHE["data"] = payload
+    return payload
 
 
 @app.post("/api/analytics/select-model")
@@ -624,6 +642,7 @@ async def retrain(
     RAW_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     cleaned.to_csv(RAW_DATA_PATH, index=False)
     bundle = train_and_evaluate(RAW_DATA_PATH, MODEL_PATH)
+    _ANALYTICS_CACHE["data"] = None
 
     for med in bundle["medicines"]:
         sku = f"SKU-{med[:3].upper()}-{abs(hash(med)) % 1000:03d}"
