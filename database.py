@@ -116,8 +116,8 @@ class _PgConnWrapper:
         self._conn.close()
 
 
-def _read_df(query: str, conn) -> pd.DataFrame:
-    cur = conn.execute(query)
+def _read_df(query: str, conn, params: tuple | list = ()) -> pd.DataFrame:
+    cur = conn.execute(query, params)
     rows = cur.fetchall()
     cols = [d[0] for d in (cur.description or [])]
     if not rows:
@@ -473,13 +473,13 @@ def get_medicines_df(db_path: Path = DB_PATH) -> pd.DataFrame:
                 m.lead_time_days,
                 m.supplier,
                 COALESCE(SUM(b.quantity), 0) AS total_stock,
-                COALESCE(SUM(CASE WHEN b.expiry_date >= '{date.today().isoformat()}' THEN b.quantity ELSE 0 END), 0) AS usable_stock
+                COALESCE(SUM(CASE WHEN b.expiry_date >= ? THEN b.quantity ELSE 0 END), 0) AS usable_stock
             FROM medicines m
             LEFT JOIN batches b ON m.id = b.medicine_id AND b.quantity > 0
             GROUP BY m.id
             ORDER BY m.name ASC;
         """
-        return _read_df(query, conn)
+        return _read_df(query, conn, (date.today().isoformat(),))
 
 
 def get_batches_df(db_path: Path = DB_PATH) -> pd.DataFrame:
