@@ -295,8 +295,9 @@ def init_db(db_path: Path = DB_PATH) -> None:
             ]
             conn.executemany(
                 """
-                INSERT OR IGNORE INTO medicines (sku, name, category, unit_price, cost_price, reorder_level, lead_time_days, supplier)
+                INSERT INTO medicines (sku, name, category, unit_price, cost_price, reorder_level, lead_time_days, supplier)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT DO NOTHING
                 """,
                 initial_meds,
             )
@@ -320,8 +321,9 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 med_id = conn.execute("SELECT id FROM medicines WHERE sku = ?", (sku,)).fetchone()[0]
                 conn.execute(
                     """
-                    INSERT OR IGNORE INTO batches (medicine_id, batch_no, quantity, expiry_date, received_date)
+                    INSERT INTO batches (medicine_id, batch_no, quantity, expiry_date, received_date)
                     VALUES (?, ?, ?, ?, ?)
+                    ON CONFLICT DO NOTHING
                     """,
                     (med_id, bno, qty, exp, now_iso),
                 )
@@ -571,7 +573,7 @@ def add_batch(
             INSERT INTO batches (medicine_id, batch_no, quantity, expiry_date, received_date)
             VALUES (?, ?, ?, ?, ?)
             ON CONFLICT(medicine_id, batch_no) DO UPDATE SET
-                quantity = quantity + excluded.quantity,
+                quantity = batches.quantity + excluded.quantity,
                 expiry_date = excluded.expiry_date
             """,
             (med_id, batch_no.strip(), int(quantity), expiry_date, recv),
