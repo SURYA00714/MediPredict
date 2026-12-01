@@ -1,11 +1,14 @@
 const TOKEN_KEY = 'medipredict_token';
 const API_BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');
+const GET_CACHE = new Map<string, { ts: number; data: unknown }>();
+const CACHE_TTL_MS = 15_000;
 
 export function getStoredToken(): string | null {
   return sessionStorage.getItem(TOKEN_KEY);
 }
 
 export function setStoredToken(token: string | null): void {
+  GET_CACHE.clear();
   if (token) {
     sessionStorage.setItem(TOKEN_KEY, token);
   } else {
@@ -14,6 +17,18 @@ export function setStoredToken(token: string | null): void {
 }
 
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const method = (init.method ?? 'GET').toUpperCase();
+  const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
+
+  if (method === 'GET') {
+    const cached = GET_CACHE.get(url);
+    if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
+      return cached.data as T;
+    }
+  } else {
+    GET_CACHE.clear();
+  }
+
   const token = getStoredToken();
   const headers = new Headers(init.headers);
   if (token) {
@@ -23,7 +38,6 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     headers.set('Content-Type', 'application/json');
   }
 
-  const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
   let res: Response | null = null;
   let lastErr: unknown = null;
 
@@ -60,7 +74,11 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     }
     throw new Error(message);
   }
-  return res.json() as Promise<T>;
+  const data = (await res.json()) as T;
+  if (method === 'GET') {
+    GET_CACHE.set(url, { ts: Date.now(), data });
+  }
+  return data;
 }
 
 export function downloadCsv(filename: string, rows: Record<string, unknown>[]): void {

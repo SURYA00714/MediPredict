@@ -17,6 +17,7 @@ from __future__ import annotations
 import hashlib
 import os
 import sqlite3
+import threading
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -131,23 +132,44 @@ def hash_password(password: str) -> str:
     return hashlib.sha256((password + salt).encode("utf-8")).hexdigest()
 
 
+_pg_local = threading.local()
+
+
+def _get_pg_conn(db_url: str):
+    import psycopg
+
+    raw = getattr(_pg_local, "conn", None)
+    if raw is not None and not raw.closed:
+        try:
+            raw.execute("SELECT 1")
+            raw.rollback()
+            return raw
+        except Exception:
+            try:
+                raw.close()
+            except Exception:
+                pass
+    raw = psycopg.connect(db_url)
+    _pg_local.conn = raw
+    return raw
+
+
 @contextmanager
 def get_db(db_path: Path = DB_PATH) -> Generator[Any, None, None]:
     """Yield a PostgreSQL (Neon) connection if DATABASE_URL is set, else local SQLite."""
     db_url = os.environ.get("DATABASE_URL", "").strip()
     if db_url:
-        import psycopg
-
-        raw = psycopg.connect(db_url)
+        raw = _get_pg_conn(db_url)
         conn = _PgConnWrapper(raw)
         try:
             yield conn
             conn.commit()
         except Exception:
-            conn.rollback()
+            try:
+                conn.rollback()
+            except Exception:
+                pass
             raise
-        finally:
-            conn.close()
         return
 
     db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -525,23 +547,52 @@ def add_or_update_medicine(
     supplier: str,
     db_path: Path = DB_PATH,
 ) -> int:
-    """Add a new medicine or update existing by SKU/name."""
+    """Add a new medicine or update existing by name or SKU without violating UNIQUE(name)."""
+    clean_name = name.strip()
+    clean_sku = sku.strip()
     with get_db(db_path) as conn:
+        existing = conn.execute(
+            "SELECT id FROM medicines WHERE LOWER(name) = LOWER(?) OR sku = ? LIMIT 1",
+            (clean_name, clean_sku),
+        ).fetchone()
+        if existing:
+            med_id = int(existing[0])
+            conn.execute(
+                """
+                UPDATE medicines
+                SET name = ?, category = ?, unit_price = ?, cost_price = ?,
+                    reorder_level = ?, lead_time_days = ?, supplier = ?
+                WHERE id = ?
+                """,
+                (
+                    clean_name,
+                    category.strip(),
+                    float(unit_price),
+                    float(cost_price),
+                    int(reorder_level),
+                    int(lead_time_days),
+                    supplier.strip(),
+                    med_id,
+                ),
+            )
+            return med_id
+
         cur = conn.execute(
             """
             INSERT INTO medicines (sku, name, category, unit_price, cost_price, reorder_level, lead_time_days, supplier)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(sku) DO UPDATE SET
-                name = excluded.name,
-                category = excluded.category,
-                unit_price = excluded.unit_price,
-                cost_price = excluded.cost_price,
-                reorder_level = excluded.reorder_level,
-                lead_time_days = excluded.lead_time_days,
-                supplier = excluded.supplier
             RETURNING id;
             """,
-            (sku.strip(), name.strip(), category.strip(), float(unit_price), float(cost_price), int(reorder_level), int(lead_time_days), supplier.strip()),
+            (
+                clean_sku,
+                clean_name,
+                category.strip(),
+                float(unit_price),
+                float(cost_price),
+                int(reorder_level),
+                int(lead_time_days),
+                supplier.strip(),
+            ),
         )
         return int(cur.fetchone()[0])
 

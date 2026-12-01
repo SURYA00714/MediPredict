@@ -1,86 +1,56 @@
-import { Canvas, useFrame } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
-import * as THREE from 'three';
-
-function RealTablet() {
-  const groupRef = useRef<THREE.Group>(null);
-
-  // Build a realistic beveled round pharmaceutical tablet profile via LatheGeometry
-  const tabletGeo = useMemo(() => {
-    const pts = [
-      new THREE.Vector2(0.0, -0.22),
-      new THREE.Vector2(0.58, -0.22),
-      new THREE.Vector2(0.72, -0.17),
-      new THREE.Vector2(0.76, -0.10),
-      new THREE.Vector2(0.76, 0.10),
-      new THREE.Vector2(0.72, 0.17),
-      new THREE.Vector2(0.58, 0.22),
-      new THREE.Vector2(0.0, 0.22),
-    ];
-    const geo = new THREE.LatheGeometry(pts, 48);
-    geo.computeVertexNormals();
-    return geo;
-  }, []);
-
-  useFrame((state, delta) => {
-    if (groupRef.current) {
-      groupRef.current.rotation.y += delta * 1.6;
-      groupRef.current.rotation.x = 0.45 + Math.sin(state.clock.elapsedTime * 1.8) * 0.14;
-      groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 2.4) * 0.08;
-    }
-  });
-
-  return (
-    <group ref={groupRef}>
-      {/* Main coated tablet body */}
-      <mesh geometry={tabletGeo} castShadow receiveShadow>
-        <meshPhysicalMaterial
-          color="#F8FAFC"
-          roughness={0.28}
-          metalness={0.02}
-          clearcoat={0.35}
-          clearcoatRoughness={0.25}
-        />
-      </mesh>
-
-      {/* Clinical teal edge band */}
-      <mesh>
-        <cylinderGeometry args={[0.764, 0.764, 0.12, 48, 1, true]} />
-        <meshStandardMaterial color="#0F766E" roughness={0.35} side={THREE.DoubleSide} />
-      </mesh>
-
-      {/* Top break-score groove */}
-      <mesh position={[0, 0.222, 0]}>
-        <boxGeometry args={[1.22, 0.018, 0.055]} />
-        <meshStandardMaterial color="#CBD5E1" roughness={0.7} />
-      </mesh>
-
-      {/* Bottom break-score groove */}
-      <mesh position={[0, -0.222, 0]}>
-        <boxGeometry args={[1.22, 0.018, 0.055]} />
-        <meshStandardMaterial color="#CBD5E1" roughness={0.7} />
-      </mesh>
-    </group>
-  );
-}
-
 export function Loading3D({ label = 'Loading MediPredict…' }: { label?: string }) {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#F4F7FB] gap-3 px-4">
-      <div className="h-32 w-32">
-        <Canvas camera={{ position: [0, 0.3, 2.7], fov: 42 }} dpr={[1, 2]}>
-          <ambientLight intensity={1.15} />
-          <directionalLight position={[3, 5, 4]} intensity={1.6} color="#FFFFFF" />
-          <directionalLight position={[-3, -2, -3]} intensity={0.45} color="#99F6E4" />
-          <RealTablet />
-        </Canvas>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#F4F7FB] gap-5 px-4 select-none">
+      <div className="relative flex items-center justify-center h-28 w-28">
+        {/* Soft ambient halo */}
+        <div className="absolute inset-2 rounded-full bg-teal-500/15 blur-xl animate-pulse" />
+
+        {/* Glossy 3D-shaded two-tone Teal & White Capsule matching HeroScene3D */}
+        <div
+          className="relative w-12 h-24 rounded-full shadow-[0_14px_28px_-8px_rgba(15,118,110,0.45)] animate-[spin_2.8s_ease-in-out_infinite]"
+          style={{
+            transform: 'rotate(24deg)',
+            animation: 'medipredict-capsule-float 2.2s ease-in-out infinite',
+          }}
+        >
+          {/* Top teal cap */}
+          <div
+            className="h-1/2 w-full rounded-t-full relative overflow-hidden"
+            style={{
+              background: 'linear-gradient(135deg, #14B8A6 0%, #0F766E 55%, #115E59 100%)',
+            }}
+          >
+            <div className="absolute top-2 left-2 w-2.5 h-7 rounded-full bg-white/40 blur-[1px]" />
+          </div>
+          {/* Bottom white body */}
+          <div
+            className="h-1/2 w-full rounded-b-full relative overflow-hidden border-t border-teal-900/10"
+            style={{
+              background: 'linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 65%, #CBD5E1 100%)',
+            }}
+          >
+            <div className="absolute top-1.5 left-2 w-2.5 h-6 rounded-full bg-white/80 blur-[0.5px]" />
+          </div>
+        </div>
+
+        {/* Orbiting micro spheres */}
+        <span className="absolute top-3 right-3 h-3 w-3 rounded-full bg-teal-500/80 shadow-sm animate-bounce" />
+        <span className="absolute bottom-4 left-3 h-2.5 w-2.5 rounded-full bg-slate-400/70 shadow-sm animate-pulse" />
       </div>
+
       <div className="flex flex-col items-center gap-2">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">{label}</p>
-        <div className="w-36 h-1 rounded-full bg-slate-200 overflow-hidden">
+        <div className="w-40 h-1 rounded-full bg-slate-200 overflow-hidden">
           <div className="h-full w-1/2 rounded-full bg-[#0F766E] animate-pulse" />
         </div>
       </div>
+
+      <style>{`
+        @keyframes medipredict-capsule-float {
+          0%, 100% { transform: translateY(0px) rotate(22deg); }
+          50% { transform: translateY(-7px) rotate(30deg); }
+        }
+      `}</style>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { AlertTriangle, CheckCircle2, Download, Package, Plus, ShieldAlert, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   CartesianGrid,
   Cell,
@@ -51,8 +52,8 @@ export function DashboardPage() {
     quantity: 50,
     expiry_date: new Date(Date.now() + 180 * 86400_000).toISOString().slice(0, 10),
     category: 'General',
-    unit_price: 5.0,
-    cost_price: 3.0,
+    unit_price: 35.0,
+    cost_price: 20.0,
     lead_time_days: 3,
     supplier: 'Standard Pharma Dist.',
   });
@@ -413,11 +414,12 @@ export function DashboardPage() {
         </div>
       )}
 
-      {/* Manual Stock Entry Modal */}
-      {addOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px]" onClick={() => setAddOpen(false)} />
-          <div className="relative bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-lg p-6 z-10 space-y-4">
+      {/* Manual Stock Entry Modal (Portaled to body so viewport centering never clips) */}
+      {addOpen &&
+        createPortal(
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+            <div className="fixed inset-0 bg-slate-900/45 backdrop-blur-xs" onClick={() => setAddOpen(false)} />
+            <div className="relative bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-lg p-6 z-10 space-y-4 my-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h2 className="font-display font-bold text-lg text-slate-900">Add Medicine Stock / Batch</h2>
               <button
@@ -547,8 +549,9 @@ export function DashboardPage() {
               </div>
             </form>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </AppLayout>
   );
 }

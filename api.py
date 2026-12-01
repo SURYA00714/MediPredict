@@ -96,16 +96,30 @@ def require_roles(*allowed_roles: str):
     return _guard
 
 
+_BUNDLE_CACHE: dict[str, Any] = {"mtime": None, "data": None}
+_CLEAN_CACHE: dict[str, Any] = {"mtime": None, "data": None}
+
+
 def _get_bundle() -> dict[str, Any]:
     if not MODEL_PATH.exists():
         raise HTTPException(status_code=503, detail="Model artifact missing. Run train_model.py.")
-    return joblib.load(MODEL_PATH)
+    mtime = MODEL_PATH.stat().st_mtime
+    if _BUNDLE_CACHE["mtime"] != mtime or _BUNDLE_CACHE["data"] is None:
+        _BUNDLE_CACHE["data"] = joblib.load(MODEL_PATH)
+        _BUNDLE_CACHE["mtime"] = mtime
+    return _BUNDLE_CACHE["data"]
 
 
 def _get_clean_df() -> pd.DataFrame | None:
     if not CLEAN_DATA_PATH.exists():
+        _CLEAN_CACHE["mtime"] = None
+        _CLEAN_CACHE["data"] = None
         return None
-    return pd.read_csv(CLEAN_DATA_PATH, parse_dates=["date"])
+    mtime = CLEAN_DATA_PATH.stat().st_mtime
+    if _CLEAN_CACHE["mtime"] != mtime or _CLEAN_CACHE["data"] is None:
+        _CLEAN_CACHE["data"] = pd.read_csv(CLEAN_DATA_PATH, parse_dates=["date"])
+        _CLEAN_CACHE["mtime"] = mtime
+    return _CLEAN_CACHE["data"]
 
 
 def _avg_demand_map(cdf: pd.DataFrame | None) -> dict[str, float]:
